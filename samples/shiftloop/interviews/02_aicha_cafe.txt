@@ -1,0 +1,15 @@
+Interviewer: Can you describe your business?
+Aicha: Small cafe near the university. Six employees, I work the counter myself most days.
+Interviewer: How do schedule changes happen at your place?
+Aicha: Honestly the team sorts it out between themselves. They swap in our group chat and just tell me who's coming.
+Interviewer: How much of your time does that take?
+Aicha: Me? Maybe twenty minutes a week, checking that the swaps make sense. It's not a big deal.
+Interviewer: When was the last time a swap went wrong?
+Aicha: I can't really remember one. Maybe last winter, someone forgot, and I just did the shift myself.
+Interviewer: How do you feel about using the group chat for this?
+Aicha: It works fine. Everyone already has it on their phone, nobody needs to learn anything.
+Aicha: My staff would never download another app just for work. They complain enough about the payroll site.
+Interviewer: Do you currently pay for any software for the cafe?
+Aicha: The till system and accounting, that's it. I wouldn't add a subscription for something that already works.
+Interviewer: What is the hardest part of running the cafe right now?
+Aicha: Finding staff at all. Hiring is the nightmare, not the schedule.

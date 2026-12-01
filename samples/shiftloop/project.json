@@ -1,0 +1,9 @@
+{
+  "idea": "ShiftLoop: an app that lets staff at independent restaurants swap shifts with one tap, with the owner approving in seconds.",
+  "customer": "Owners and managers of independent restaurants, cafes and bakeries with 5-40 staff.",
+  "hypotheses": [
+    {"id": "H1", "text": "Independent restaurant owners spend 3+ hours per week handling last-minute shift changes."},
+    {"id": "H2", "text": "Owners find their current way of coordinating shift swaps (group chats, texts) painful."},
+    {"id": "H3", "text": "Owners would pay 30 EUR per month for a tool that handles shift swaps."}
+  ]
+}

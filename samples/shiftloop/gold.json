@@ -1,0 +1,38 @@
+{
+  "_note": "Hand-written labels for the SYNTHETIC ShiftLoop interviews. 'anchor' is a unique substring of the line that carries the evidence. Used only by eval/run_eval.py.",
+  "evidence": [
+    {"transcript": "01_marco_pizzeria", "anchor": "about four hours a week", "hypothesis": "H1", "stance": "supports"},
+    {"transcript": "01_marco_pizzeria", "anchor": "called four people one by one", "hypothesis": "H1", "stance": "supports"},
+    {"transcript": "01_marco_pizzeria", "anchor": "messages get lost in the group", "hypothesis": "H2", "stance": "supports"},
+    {"transcript": "01_marco_pizzeria", "anchor": "Nobody answered for two hours", "hypothesis": "H2", "stance": "supports"},
+    {"transcript": "01_marco_pizzeria", "anchor": "two people showed up for the same shift", "hypothesis": "H2", "stance": "supports"},
+    {"transcript": "01_marco_pizzeria", "anchor": "30 euros is a lot when my margin", "hypothesis": "H3", "stance": "contradicts"},
+
+    {"transcript": "02_aicha_cafe", "anchor": "Maybe twenty minutes a week", "hypothesis": "H1", "stance": "contradicts"},
+    {"transcript": "02_aicha_cafe", "anchor": "the team sorts it out between themselves", "hypothesis": "H1", "stance": "contradicts"},
+    {"transcript": "02_aicha_cafe", "anchor": "It works fine. Everyone already has it", "hypothesis": "H2", "stance": "contradicts"},
+    {"transcript": "02_aicha_cafe", "anchor": "I wouldn't add a subscription", "hypothesis": "H3", "stance": "contradicts"},
+
+    {"transcript": "03_tom_bistro", "anchor": "five to six hours a week just on shift stuff", "hypothesis": "H1", "stance": "supports"},
+    {"transcript": "03_tom_bistro", "anchor": "taking screenshots of messages", "hypothesis": "H2", "stance": "supports"},
+    {"transcript": "03_tom_bistro", "anchor": "lost track of a swap", "hypothesis": "H2", "stance": "supports"},
+    {"transcript": "03_tom_bistro", "anchor": "pay around 80 euros a month for the payroll software", "hypothesis": "H3", "stance": "contradicts"},
+    {"transcript": "03_tom_bistro", "anchor": "why we need another tool", "hypothesis": "H3", "stance": "contradicts"},
+
+    {"transcript": "04_lea_bakery", "anchor": "it takes fifteen minutes. Changes are rare", "hypothesis": "H1", "stance": "contradicts"},
+    {"transcript": "04_lea_bakery", "anchor": "very fixed hours", "hypothesis": "H1", "stance": "contradicts"},
+
+    {"transcript": "05_sanjay_two_restaurants", "anchor": "close to a day a week each", "hypothesis": "H1", "stance": "supports"},
+    {"transcript": "05_sanjay_two_restaurants", "anchor": "payroll paid the wrong person", "hypothesis": "H2", "stance": "supports"},
+    {"transcript": "05_sanjay_two_restaurants", "anchor": "bigger problem is no-shows, not swaps", "hypothesis": "H2", "stance": "contradicts"},
+    {"transcript": "05_sanjay_two_restaurants", "anchor": "30 a month per site is nothing", "hypothesis": "H3", "stance": "supports"},
+    {"transcript": "05_sanjay_two_restaurants", "anchor": "We stopped because staff didn't want to use it", "hypothesis": "H3", "stance": "contradicts"}
+  ],
+  "leading_questions": [
+    {"transcript": "01_marco_pizzeria", "anchor": "Wouldn't it be great if an app"},
+    {"transcript": "01_marco_pizzeria", "anchor": "Would you pay 30 euros a month"},
+    {"transcript": "03_tom_bistro", "anchor": "How much do you hate WhatsApp"},
+    {"transcript": "04_lea_bakery", "anchor": "Do you think our idea is good"},
+    {"transcript": "05_sanjay_two_restaurants", "anchor": "Would you use it if we built it"}
+  ]
+}

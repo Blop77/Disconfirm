@@ -1,0 +1,14 @@
+Interviewer: Can you tell me about your restaurants?
+Sanjay: I own two Indian restaurants in the same city, about thirty staff in total. I have one manager per site.
+Interviewer: How are shifts handled?
+Sanjay: Each manager does a spreadsheet and posts it in a group chat. When people swap they just write it in the chat.
+Interviewer: When did this last cause a problem?
+Sanjay: Last Thursday. A swap was agreed in the chat but the spreadsheet wasn't updated, and payroll paid the wrong person. Took an hour to fix with the accountant.
+Interviewer: How much time goes into shifts across both sites?
+Sanjay: My managers tell me it's close to a day a week each, between the swaps, the no-shows and redoing the plan.
+Sanjay: Honestly, for me the bigger problem is no-shows, not swaps. A swap at least means someone is coming.
+Interviewer: What do you pay for today?
+Sanjay: We tried a scheduling app last year, about 60 euros a month for both sites. We stopped because staff didn't want to use it.
+Sanjay: If something made the swap and the approval simple for the staff, I would pay for it, yes. 30 a month per site is nothing compared to one payroll mistake.
+Interviewer: Would you use it if we built it?
+Sanjay: I would try it. But my staff decide if it lives or dies, not me.

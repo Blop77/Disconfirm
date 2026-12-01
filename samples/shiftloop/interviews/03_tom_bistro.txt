@@ -1,0 +1,15 @@
+Interviewer: Tell me about your role.
+Tom: I'm the manager of a bistro, the owner is rarely there. We have about twenty people between kitchen and floor.
+Interviewer: Talk me through the last week, schedule-wise.
+Tom: Rough week. Three people asked to swap, one called in sick, and the new cook doesn't know the rules yet.
+Tom: I'd say I spend five to six hours a week just on shift stuff. Messages, checking hours so nobody goes over the legal limit, updating the sheet.
+Interviewer: How much do you hate WhatsApp for this?
+Tom: Ha. It's not WhatsApp exactly, it's that I end up taking screenshots of messages to remember who agreed to what.
+Tom: Twice this year I lost track of a swap and we were short in the kitchen on a Friday.
+Interviewer: What tools do you use today?
+Tom: We pay around 80 euros a month for the payroll software and it has a scheduling module. Nobody uses it, it's too clunky on the phone.
+Tom: So we pay for scheduling already and still do everything in the chat.
+Interviewer: Who decides on buying software?
+Tom: The owner. And he'll ask why we need another tool when the payroll one supposedly does it.
+Interviewer: If you could change one thing, what would it be?
+Tom: Make the swap approval happen in one place so I stop chasing screenshots.
