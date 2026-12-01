@@ -41,9 +41,10 @@ def init() -> None:
 
 
 def get_llm() -> LLM:
-    sig = (S.provider, S.model, bool(S.byo_key))
+    model = S.get(f"model_{S.provider}")
+    sig = (S.provider, model, bool(S.byo_key))
     if S.llm is None or S.llm_sig != sig:
-        S.llm = LLM(S.provider, S.model or None, api_key=S.byo_key or None)
+        S.llm = LLM(S.provider, model or None, api_key=S.byo_key or None)
         S.llm_sig = sig
     return S.llm
 
@@ -66,7 +67,7 @@ def sidebar() -> None:
         default = next((p for p in ("groq", "gemini", "ollama") if p in ready), "ollama")
         st.selectbox("Free model provider", opts, index=opts.index(default), key="provider",
                      format_func=lambda p: PROVIDERS[p]["label"] + ("" if p in ready else " (needs key)"))
-        st.text_input("Model", value=PROVIDERS[S.provider]["model"], key="model")
+        st.text_input("Model", value=PROVIDERS[S.provider]["model"], key=f"model_{S.provider}")  # per-provider key: switching provider must not keep another provider's model id
         if PROVIDERS[S.provider]["key_env"]:
             st.text_input("Your free API key (optional, kept only in this browser session)", type="password", key="byo_key",
                           help=f"Leave empty to use {PROVIDERS[S.provider]['key_env']} from the server's environment.")
@@ -82,9 +83,9 @@ def sidebar() -> None:
             c2.metric("Tokens", f"{u.total_tokens:,}")
             st.caption(f"Model time {u.seconds:.0f}s · retries {u.retries} · cached {u.cached_calls}")
         st.divider()
-        if st.button("Start over", use_container_width=True):
+        if st.button("Start over", width="stretch"):
             for k in list(S.keys()):
-                if k not in ("provider", "model", "byo_key"):
+                if k not in ("provider", "byo_key") and not k.startswith("model_"):
                     del S[k]
             st.rerun()
 
@@ -104,7 +105,7 @@ def step_hypotheses() -> None:
 
     c1, c2 = st.columns([3, 1])
     with c2:
-        if st.button("📂 Load sample project", help="Fictional startup 'ShiftLoop' with 5 synthetic interviews", use_container_width=True):
+        if st.button("📂 Load sample project", help="Fictional startup 'ShiftLoop' with 5 synthetic interviews", width="stretch"):
             p = json.loads((SAMPLE / "project.json").read_text())
             S.idea, S.customer = p["idea"], p["customer"]
             S.hyps = [Hypothesis(**h) for h in p["hypotheses"]]
@@ -127,7 +128,7 @@ def step_hypotheses() -> None:
     st.caption("Edit freely. These are yours, not the agent's. Add a number where you can (\"3+ hours per week\").")
     rows = st.data_editor(
         [{"Hypothesis": h.text} for h in S.hyps] or [{"Hypothesis": ""}],
-        num_rows="dynamic", use_container_width=True, key=f"hyp_editor_{len(S.hyps)}_{S.sample}",
+        num_rows="dynamic", width="stretch", key=f"hyp_editor_{len(S.hyps)}_{S.sample}",
         column_config={"Hypothesis": st.column_config.TextColumn(width="large")},
     )
     texts = [r["Hypothesis"].strip() for r in rows if r.get("Hypothesis") and r["Hypothesis"].strip()]
@@ -154,10 +155,19 @@ def step_interviews() -> None:
     with c1:
         files = st.file_uploader("Upload interviews", type=["txt", "md", "vtt"], accept_multiple_files=True)
         if files:
-            S.transcripts = [load_transcript(f.name, f.getvalue()) for f in files]
+            loaded, seen = [], {}
+            for f in files:
+                t = load_transcript(f.name, f.getvalue())
+                seen[t.id] = seen.get(t.id, 0) + 1
+                if seen[t.id] > 1:  # same filename uploaded twice: keep ids unique
+                    t = t.model_copy(update={"id": f"{t.id}_{seen[t.id]}", "name": f"{t.name} ({seen[t.id]})"})
+                if len(t.text.split()) < 20:
+                    st.warning(f"{f.name} has almost no text. It will add little evidence.")
+                loaded.append(t)
+            S.transcripts = loaded
             S.sample = False
     with c2:
-        if st.button("📂 Use the 5 sample interviews", use_container_width=True):
+        if st.button("📂 Use the 5 sample interviews", width="stretch"):
             S.transcripts = [load_transcript(p.name, p.read_text()) for p in sorted((SAMPLE / "interviews").glob("*.txt"))]
             S.sample = True
             st.rerun()
@@ -167,7 +177,7 @@ def step_interviews() -> None:
             st.caption("🧪 Sample data: these interviews are **synthetic** and written by the Disconfirm team for the demo.")
         words = sum(len(t.text.split()) for t in S.transcripts)
         st.dataframe([{"Interview": t.name, "Lines": len(t.lines), "Words": len(t.text.split())} for t in S.transcripts],
-                     use_container_width=True, hide_index=True)
+                     width="stretch", hide_index=True)
         est_calls = len(S.transcripts) + len(S.hyps)
         st.caption(f"Estimated cost: about {est_calls} model calls and ~{int(words * 1.4 * 2 + est_calls * 900):,} tokens on a free tier.")
     else:

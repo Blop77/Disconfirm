@@ -5,3 +5,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
+
+# local copy of the team subagent pack (installed copies live in .claude/agents)
+hackathon-agents/
+hackathon-agents.zip

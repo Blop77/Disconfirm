@@ -1,4 +1,4 @@
-streamlit>=1.40
+streamlit>=1.50,<2
 openai>=1.50
 pydantic>=2.7
 rapidfuzz>=3.9
