@@ -66,11 +66,13 @@ Founders run customer interviews to test their assumptions, then spend hours re-
 
 ## 👀 See it
 
+<p align="center"><img src="docs/assets/screen-board.jpg" alt="Evidence board: contradicting quotes first, each verified against its line" width="100%"></p>
+<p align="center"><sub><b>Evidence board</b>: contradicting quotes first, each one verified against its transcript line. You can override any of them.</sub></p>
+
 <table>
 <tr>
-<td width="33%" align="center"><img src="docs/assets/screen-hypotheses.jpg" alt="Step 1: write and approve hypotheses"><br><sub><b>1 · Hypotheses</b>: checkpoint 1, you approve</sub></td>
-<td width="33%" align="center"><img src="docs/assets/screen-board.jpg" alt="Step 3: evidence board with contradicting quotes first"><br><sub><b>3 · Evidence board</b>: contradicting quotes first</sub></td>
-<td width="33%" align="center"><img src="docs/assets/screen-verdict.jpg" alt="Checkpoint 2: the founder writes the verdict"><br><sub><b>Checkpoint 2</b>: your verdict, your reasons</sub></td>
+<td width="50%" align="center"><img src="docs/assets/screen-hypotheses.jpg" alt="Step 1: write and approve hypotheses"><br><sub><b>Checkpoint 1</b>: you write and approve the hypotheses</sub></td>
+<td width="50%" align="center"><img src="docs/assets/screen-verdict.jpg" alt="Checkpoint 2: the founder writes the verdict"><br><sub><b>Checkpoint 2</b>: your verdict and your reasons. The agent has no vote.</sub></td>
 </tr>
 </table>
 
@@ -80,7 +82,7 @@ Founders run customer interviews to test their assumptions, then spend hours re-
 
 ```mermaid
 %%{init: {'theme':'dark','themeVariables':{'primaryColor':'#15151C','primaryTextColor':'#EDEDF2','primaryBorderColor':'#FF5A47','lineColor':'#9A9AA8','fontFamily':'Inter, sans-serif'}}}%%
-flowchart LR
+flowchart TD
     A[Idea + customer] -->|LLM drafts| B[Hypotheses]
     B --> C{{"🧑‍⚖️ Checkpoint 1<br/>founder edits & approves"}}
     C --> D[Upload interviews<br/>.txt / .md / .vtt]
