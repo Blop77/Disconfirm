@@ -1,0 +1,133 @@
+# CLAUDE.md: Disconfirm project context
+
+Read this first. It tells you what has been built, what is still open, the decisions already made, and **when to run which subagent**. Keep it up to date: add a line to the log at the end of every session that changes the project.
+
+## The project in one paragraph
+
+**Disconfirm** is our entry for the **AI Agents for Founders Challenge, HETIC 2026** (Devpost: https://ai-agents-founders-hetic-26.devpost.com/). It is a customer-discovery agent. A founder writes hypotheses (**checkpoint 1**: the founder approves them) and uploads interview transcripts. The agent extracts quotes, and **code verifies each one word-for-word** against the transcript. It maps quotes as supporting or contradicting each hypothesis, with **contradicting evidence shown first**, and flags the founder's own leading questions. The **founder then overrides links and writes every verdict with a reason** (**checkpoint 2**; the agent never proposes a verdict). Output: a Markdown decision log and a next-interview guide.
+
+- Repo: https://github.com/Blop77/Disconfirm (public, `main` branch)
+- Live landing page: https://blop77.github.io/Disconfirm/ (GitHub Pages, deployed by `.github/workflows/pages.yml` on pushes that touch `site/`)
+- Event facts and rubric: `HACKATHON_BRIEF.md`. Idea selection: `IDEAS.md`. Original build plan and timeline: `PLAN.md`.
+
+## Hard rules from the event (breaking these risks disqualification)
+
+- **Deadline: Thu 2026-12-18, 17:00 Paris time.** Internal target: submitted by Wed 2026-12-17, 20:00.
+- **Runtime models must be free**: open-weight models or free API tiers only. **Never add OpenAI, xAI/Grok or any other paid API** as a runtime provider, even if a key is available.
+- **AI-assisted building must be declared.** Claude Code is declared in `docs/SUBMISSION.md`; add any other tool the team uses.
+- **No secrets** in the repo, video or exports. `.env` is gitignored. Never print or commit key values.
+- At least one human checkpoint, shown in the ≤3-minute demo video.
+- **Synthetic or public data only**: the sample interviews are synthetic and must stay labelled as such everywhere.
+
+## Honesty rules we follow (judges reward this; don't break it)
+
+- Never present unmeasured numbers. Anything not measured stays `[TODO]` in `docs/SUBMISSION.md`.
+- Evaluation numbers are **in-sample** (prompts were tuned on the same set). Always quote them with that caveat.
+- Never invent users, testimonials, logos, adoption or time savings.
+
+## Current state (as of 2026-12-01)
+
+**Built and working**
+- `app.py`: Streamlit 4-step wizard with both checkpoints, a dark/ember theme (`.streamlit/config.toml`) and CSS animations that respect reduced motion.
+- `disconfirm/`
+  - `llm.py`: OpenAI-compatible client for Gemini, Groq and Ollama, with a usage counter, disk cache in `.cache/llm`, JSON repair, and retries on 429, 503 and timeouts.
+  - `pipeline.py`: the agent steps.
+  - `verify.py`: verbatim quote check and rule-based leading-question detector.
+  - `report.py`: the decision log.
+- `samples/shiftloop/`: 5 synthetic interviews plus `gold.json` labels (22 evidence items, 5 leading questions).
+- `eval/run_eval.py` plus every result in `eval/results/` (see its README for each prompt version).
+- `tests/test_pipeline.py`: 17 offline tests with a fake LLM, all passing.
+- `site/index.html`: GSAP landing page. Also `docs/assets/`: banner, logo, social card, screenshots.
+- `tools/check-site-overlap.js`: browser layout check, described below.
+- `.claude/agents/`: the team's 8 hackathon subagents.
+
+**Measured (Gemini free tier, `gemini-3.5-flash-lite`, 3 uncached runs, synthetic set, in-sample)**
+- Labelled evidence found: 19–22/22, all in the right direction.
+- Contradicting evidence found: 9–11/11.
+- Leading questions flagged: 5/5. Invented quotes shown: 0.
+- Cost per analysis: 8–9 calls, 17.5k–22.6k tokens.
+- Off-topic links: up to 8–13 of 28–35 judged links; most are H1/H2 overlap.
+
+**Not done yet (priority order)**
+1. **Timed manual baseline** for the Time-Saved Report (25% of the score). At least 3 people, ideally outside the core team, time a manual synthesis against using Disconfirm. Needs humans.
+2. **Holdout set**: 3–4 interviews written and labelled by a teammate who hasn't seen the prompts. Report the results separately from the in-sample numbers.
+3. Evaluate **Groq** and **Ollama** (currently "supported, not evaluated").
+4. **"Predict first" checkpoint**, suggested by judge-simulator: the founder records a gut verdict before seeing evidence, and the log shows whether it changed. Offered once; not started.
+5. **Free hosted demo for judges.** Only the landing page is hosted, not the Streamlit app. Options: a Hugging Face Space or Streamlit Community Cloud with a pre-warmed sample cache, labelled "replayed run". Turn off the server-side cache for uploaded files before deploying (privacy).
+6. **Submission writeup and video** (pitch-writer). The video is ≤3 min, uploaded to YouTube/Vimeo, and must show checkpoint 2.
+7. Fill the remaining `[TODO]`s in `docs/SUBMISSION.md`: AI tools list, code-review confirmation, provider free-tier data terms and limits.
+8. **Upload `docs/assets/social-preview.png`** in repo Settings → General → Social preview. There's no API for it, so a human has to do it.
+9. Smaller items flagged by demo-tester:
+   - Show "retrying…" during rate-limit backoff (it can sit about 90 s silently).
+   - Refreshing the browser resets the wizard.
+   - There's no app-level end-to-end test in the repo yet; the scripted `AppTest` flow lived outside it.
+
+## Decisions already made (don't re-litigate without a reason)
+
+- **Stack:** Python 3.12 venv in `.venv`, with Streamlit, pydantic, rapidfuzz and the `openai` SDK pointed at OpenAI-compatible endpoints. There's no database.
+- **Default provider is Gemini.** The model is pinned to `gemini-3.5-flash-lite`: on 2026-12-01, `gemini-2.5-flash` returned 404 on our free key, and the larger models returned 503 or timed out. The app prefers Gemini when several keys are set.
+- **Line numbers come from code, never the model.** Quotes not found verbatim are dropped and counted.
+- **The agent never suggests a verdict.** A verdict without a written rationale can't be saved.
+- **Stop tuning prompts on `samples/shiftloop/`**: it is our test set, and more tuning would overfit. Use the holdout set for any further prompt work.
+- **Design system:** background `#0B0B0F`, surface `#15151C`, border `#26262F`, text `#EDEDF2`, muted `#9A9AA8`. Ember `#FF5A47` means contradicts or primary; green `#3DD68C` means supports. Fonts: Inter, plus Instrument Serif italic for accent words.
+- **Git:** commit straight to `main` on top of the remote (never force-push). Commits use the repo-local identity "Ishaan Singh" with the GitHub noreply email. End commit messages with the `Co-Authored-By` line for Claude.
+
+## Gotchas we hit
+
+- **Streamlit does not reload imported modules.** After editing anything in `disconfirm/`, restart the server (`lsof -ti tcp:8501 -sTCP:LISTEN | xargs kill`). Otherwise the app silently runs old prompts.
+- **The LLM cache replays answers.** "Analysis time: cached" means 0 new tokens. Use `--no-cache` for real measurements.
+- **Grok ≠ Groq.** `GROQ_API_KEY` must be a Groq key (console.groq.com). A Grok/xAI key there gives a 401 and isn't allowed at runtime anyway.
+- **Animations in the in-app browser pane** run on a slow clock, so screenshots can catch mid-animation frames. Settle them (see the overlap tool) before judging layout.
+- **GitHub README SVGs** render via `<img>`: CSS animations play, but web fonts don't load and nothing can loop to blank. The banner plays once and holds.
+- **Rendering PNGs on this Mac:** `qlmanage` crops and zooms SVGs incorrectly. AppKit (`NSImage` → `NSBitmapImageRep`) via a small Swift script renders exact sizes.
+
+## How to run and check things
+
+```bash
+.venv/bin/streamlit run app.py
+```
+
+```bash
+.venv/bin/pytest -q
+```
+
+```bash
+.venv/bin/python -m eval.run_eval --provider gemini --no-cache
+```
+
+```bash
+.venv/bin/python -m eval.run_eval --rules-only
+```
+
+- **Site layout check:** serve `site/` locally, open the page at 375, 768, 1024, 1280 and 1440 px wide, and run `tools/check-site-overlap.js` in the page. The expected result is `overlapCount: 0` and `horizontalOverflow: 0`.
+
+## When to run which subagent (`.claude/agents/`)
+
+Subagents only run when someone invokes them; nothing runs them automatically. **Claude: follow this table without being asked.**
+
+| After you… | Run | What it checks |
+|---|---|---|
+| change `site/` | `tools/check-site-overlap.js` at 5 widths, plus a visual look | overlaps, horizontal scroll, broken animation states |
+| change `app.py` or `disconfirm/` | `pytest`, a server restart, then **demo-tester** | demo path, edge cases, error messages, secrets |
+| change prompts | `eval.run_eval --no-cache` ×3, then update `eval/results/README.md` | recall, contradicting recall, off-topic links |
+| change the UI noticeably | **frontend-polisher**, then re-run the checks above | consistency, states, reduced motion |
+| reach a milestone (feature freeze, pre-video, pre-submit) | **judge-simulator** | rubric score and the top 5 fixes |
+| write submission material (final stretch) | **pitch-writer**, using measured numbers only | Devpost page, video script, pitch |
+
+Brief every subagent with: the files it may touch, the files it must not touch (`.env`, git, `hackathon-agents/`), and that it must report the commands it ran and their real output. Review its diff before committing. Agents haven't committed anything themselves.
+
+Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausible 7.5–8 once the TODOs are filled honestly. demo-tester (2026-12-01) found and fixed a provider/model mismatch bug. frontend-polisher (2026-12-01) restyled the app.
+
+## Session log
+
+- **2026-12-01**
+  - **Setup:** read the event rules. Picked Disconfirm over 4 other ideas (`IDEAS.md`) and wrote `PLAN.md`. Moved the project out of `~/Trade` into its own repo.
+  - **Build:** built the pipeline, the quote verifier, the app, the synthetic sample with gold labels, the eval script and the tests.
+  - **Agent reviews:** ran judge-simulator and demo-tester and fixed what they found.
+  - **First real eval on Gemini:**
+    - Contradicting recall was 4/11. Rewrote the prompts, bringing it to 9–11/11 (v2).
+    - v2 linked far too much (89 links from 32 quotes), so v3 added a "stay on topic" rule.
+    - Added retries on 503 and timeouts, with a regression test.
+  - **Site and repo page:** added the GSAP landing page and GitHub Pages deploy. Restyled the app (frontend-polisher). Redesigned the repo page: logo, social card, screenshots, description, topics.
+  - **Overlap fix:** fixed overlapping stance labels on the site, made overridden quotes move columns, and added `tools/check-site-overlap.js`.
+  - **This file:** added `CLAUDE.md` so future sessions know the state and when to run subagents.
