@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="#run-it"><b>Run it free</b></a> ·
-  <a href="site/index.html">Landing page</a> ·
+  <a href="https://blop77.github.io/Disconfirm/"><b>Live landing page</b></a> ·
   <a href="eval/results/README.md">Measured results</a> ·
   <a href="docs/SUBMISSION.md">AI disclosure &amp; limits</a>
 </p>
