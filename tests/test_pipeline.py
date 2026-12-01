@@ -178,3 +178,28 @@ def test_vtt_is_converted_to_speaker_lines():
 @pytest.mark.parametrize("text", ['```json\n{"a": 1}\n```', 'Sure! {"a": 1} hope this helps', '{"a": 1}'])
 def test_parse_json_object_tolerates_wrapping(text):
     assert parse_json_object(text) == {"a": 1}
+
+
+def test_llm_retries_overloaded_provider_then_succeeds(monkeypatch, tmp_path):
+    """Free tiers return 503 when overloaded; the client must back off and retry, not fail the run."""
+    import httpx2 as httpx
+    from types import SimpleNamespace
+    from openai import InternalServerError
+    from disconfirm import llm as llm_mod
+
+    monkeypatch.setattr(llm_mod, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(llm_mod.time, "sleep", lambda s: None)
+    client = llm_mod.LLM("ollama", use_cache=False)
+    calls = {"n": 0}
+
+    def create(**kw):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            req = httpx.Request("POST", "http://x")
+            raise InternalServerError("overloaded", response=httpx.Response(503, request=req), body=None)
+        msg = SimpleNamespace(content='{"ok": true}')
+        return SimpleNamespace(choices=[SimpleNamespace(message=msg)], usage=SimpleNamespace(prompt_tokens=3, completion_tokens=2))
+
+    monkeypatch.setattr(client._client.chat.completions, "create", create)
+    assert client.json("s", "u", step="t") == {"ok": True}
+    assert calls["n"] == 2 and client.usage.retries == 1 and client.usage.total_tokens == 5

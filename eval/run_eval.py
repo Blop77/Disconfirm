@@ -67,6 +67,19 @@ def score(res, ts, gold) -> dict:
         else:
             misses.append({**g, "got": "not found"})
 
+    # Precision proxy: a link from an observation on a gold-labelled line to a hypothesis that line is NOT
+    # labelled for is off-topic. (Links on unlabelled lines are not judged, so this is a lower bound on errors.)
+    gold_by_line: dict[tuple[str, int], set[str]] = {}
+    for g in gold["evidence"]:
+        gold_by_line.setdefault((g["transcript"], anchor_line(lines[g["transcript"]], g["anchor"])), set()).add(g["hypothesis"])
+    judged = off_topic = 0
+    for m in res.mappings:
+        o = res.observation(m.observation_id)
+        hs = set().union(*[gold_by_line.get((o.transcript_id, n), set()) for n in range(o.line_start, o.line_end + 1)]) if o else set()
+        if hs:
+            judged += 1
+            off_topic += m.hypothesis_id not in hs
+
     flagged = {(q.transcript_id, q.line) for q in res.leading_questions}
     lq_hits = sum((g["transcript"], anchor_line(lines[g["transcript"]], g["anchor"])) in flagged for g in gold["leading_questions"])
     total = len(gold["evidence"])
@@ -78,6 +91,8 @@ def score(res, ts, gold) -> dict:
         "supporting_found_correct": f"{by_stance['supports'][0]}/{by_stance['supports'][1]}",
         "leading_questions_flagged": f"{lq_hits}/{len(gold['leading_questions'])}",
         "leading_flags_total": len(res.leading_questions),
+        "links_judged": judged,
+        "links_off_topic": off_topic,
         "observations": len(res.observations),
         "mappings": len(res.mappings),
         "quotes_rejected_unverifiable": res.rejected_quotes,
@@ -122,6 +137,8 @@ def main() -> None:
           f"(right direction: {s['evidence_correct_stance']})")
     print(f"Contradicting evidence surfaced correctly: {s['contradicting_found_correct']}")
     print(f"Supporting evidence surfaced correctly:    {s['supporting_found_correct']}")
+    print(f"Off-topic links (on labelled lines): {s['links_off_topic']}/{s['links_judged']}  "
+          f"(total links {s['mappings']} from {s['observations']} quotes)")
     print(f"Leading questions flagged: {s['leading_questions_flagged']}  (total flags {s['leading_flags_total']})")
     print(f"Unverifiable quotes discarded: {s['quotes_rejected_unverifiable']}")
     print(f"{u.calls} LLM calls ({u.cached_calls} cached), {u.prompt_tokens + u.completion_tokens} tokens, {s['seconds_wall']} s")

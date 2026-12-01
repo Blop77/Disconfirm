@@ -24,7 +24,7 @@ PROVIDERS: dict[str, dict[str, str]] = {
     "gemini": {
         "label": "Google Gemini (free tier)",
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-        "model": "gemini-2.5-flash",
+        "model": "gemini-3.5-flash-lite",  # pinned: fast and reliable on the free tier (checked 2026-12-01)
         "key_env": "GEMINI_API_KEY",
     },
     "ollama": {
@@ -117,8 +117,9 @@ class LLM:
             self.usage.log.append({"step": step, "cached": True})
             return json.loads(cache_file.read_text())["text"]
 
-        from openai import APIConnectionError, APIStatusError, RateLimitError
+        from openai import APIConnectionError, APIStatusError, APITimeoutError, InternalServerError, RateLimitError
 
+        label = PROVIDERS[self.provider]["label"]
         delay = 4.0
         for attempt in range(3):
             started = time.time()
@@ -131,12 +132,17 @@ class LLM:
                     response_format={"type": "json_object"},
                 )
                 break
-            except RateLimitError as exc:
+            except (RateLimitError, InternalServerError, APITimeoutError) as exc:
+                # free tiers rate-limit and are sometimes overloaded (503) or slow: back off and retry
                 if attempt == 2:
-                    raise LLMError(
-                        f"{PROVIDERS[self.provider]['label']} rate limit reached. Wait a minute, or switch "
-                        "provider in the sidebar. Results already computed are cached."
-                    ) from exc
+                    if isinstance(exc, RateLimitError):
+                        msg = f"{label} rate limit reached."
+                    elif isinstance(exc, APITimeoutError):
+                        msg = f"{label} did not answer in time."
+                    else:
+                        msg = f"{label} is temporarily overloaded ({exc.status_code})."
+                    raise LLMError(msg + " Wait a minute, or switch provider or model in the sidebar. "
+                                         "Results already computed are cached.") from exc
                 self.usage.retries += 1
                 time.sleep(delay)
                 delay *= 2

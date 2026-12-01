@@ -7,9 +7,12 @@
 ### Runtime (what the agent uses when a founder runs it)
 | Model | Provider | Role in the agent | Plan | Calls per run (5 interviews, 3 hypotheses) | Tokens per run |
 |---|---|---|---|---|---|
-| `llama-3.3-70b-versatile` (Meta Llama, open-weight) | Groq | draft hypotheses, extract evidence, map evidence, next-interview questions | Groq **free tier** | about 10 (1 draft + 5 extract + 3 map + 1 questions) | `[TODO: from eval/results/*.json]` |
-| `gemini-2.5-flash` | Google AI Studio | same role (alternative provider) | Gemini API **free tier** | about 10 | `[TODO]` |
-| `llama3.1:8b` (open-weight) | Ollama, local | same role, fully offline | free, open-weight | about 10 | `[TODO]` |
+| **`gemini-3.5-flash-lite`** (tested, default for Gemini) | Google AI Studio | draft hypotheses, extract evidence, map evidence, next-interview questions | Gemini API **free tier** | **measured: 8–9 for analysis + 1 for the interview guide** (+1 if the founder asks for drafted hypotheses) | **measured: 17.5k–22.6k for analysis + about 0.8k for the guide** (3 runs, see `eval/results/`) |
+| `llama-3.3-70b-versatile` (Meta Llama, open-weight) | Groq | same role (alternative provider) | Groq **free tier** | about 10 (estimate) | `[TODO: not yet run]` |
+| `llama3.1:8b` (open-weight) | Ollama, local | same role, fully offline | free, open-weight | about 10 (estimate) | `[TODO: not yet run]` |
+
+Measured on 2026-12-01, uncached, on the synthetic sample: analysis took 38–57 s of wall time (including free-tier latency and retries).
+Model availability note: `gemini-2.5-flash` returned 404 for our free key on 2026-12-01, and the larger Gemini and Gemma models returned 503 (overloaded) or timed out in that test, so we pinned `gemini-3.5-flash-lite`. The client retries on 429, 503 and timeouts with backoff, then shows a clear message.
 
 Non-AI components: quote verification (RapidFuzz string matching), rule-based leading-question detection (regular expressions), Streamlit UI. **No paid credits, paid plans or subscriptions are used at runtime.**
 `[TODO: confirm each provider's free-tier limits and model availability on the provider pages on the day of submission]`
@@ -29,7 +32,7 @@ Non-AI components: quote verification (RapidFuzz string matching), rule-based le
 | Time saved | `[TODO]` | |
 
 **Method:** `[TODO: who did the manual baseline (≥ 2 people), with a timer, on the same 5 synthetic interviews. Then the same people used Disconfirm. Report every individual time, not only the best.]`
-**Quality check:** the evaluation script scores how much labelled evidence the agent surfaces, so the time saved isn't bought with missed evidence: `[TODO: paste headline from eval/run_eval.py]`.
+**Quality check:** the evaluation script scores how much labelled evidence the agent surfaces, so the time saved isn't bought with missed evidence. Over 3 runs on the synthetic sample (in-sample, see caveats in `eval/results/README.md`), the agent found **19–22 of 22** labelled evidence items, all of them in the right direction, including **9–11 of 11 contradicting** items. It invented **0** quotes.
 
 ## Human Judgment
 
@@ -53,7 +56,8 @@ Non-AI components: quote verification (RapidFuzz string matching), rule-based le
 **Privacy.** Real interview transcripts contain personal data about interviewees. Founders should get consent and remove names or identifying details before uploading. Text sent to Groq or Gemini is processed under that provider's terms, and free tiers may have different data-use terms than paid plans: `[TODO: check and summarise each provider's free-tier data-use terms]`. For sensitive interviews, use **Ollama mode**: nothing leaves the founder's machine.
 
 **Known limitations and failure cases.**
-- **Missed evidence:** the model can overlook relevant quotes. Measured recall on the sample: `[TODO]`. The founder should still skim transcripts for anything critical.
+- **Missed evidence:** the model can overlook relevant quotes. It found 19–22 of 22 labelled items over 3 runs (in-sample, on synthetic data; the first prompt version found only 12). The founder should still skim transcripts for anything critical.
+- **Over-linking:** the model sometimes links a quote to a hypothesis it doesn't really bear on. In the current version, up to 8–13 of 28–35 judged links went to a hypothesis our labels did not assign. Most of these are where two hypotheses overlap, but some are real errors. That is why every link can be marked "Not relevant".
 - **Wrong direction:** the model can call evidence "supporting" when it is partial or hedged ("Maybe… I don't know"). The prompt pushes toward treating partial evidence as contradicting, and the founder can flip any link.
 - **Quote verification is a guarantee of *existence*, not of *meaning*:** a verified quote can still be taken out of context. Each quote shows its line number so the founder can check it.
 - **Small samples:** 5 interviews are not a market. The thin-evidence warning appears below 3 interviewees, but even 3 is a weak basis for a decision.

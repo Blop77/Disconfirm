@@ -39,8 +39,8 @@ Requires Python 3.10+ and **one free model option**:
 
 | Option | Cost | Setup |
 |---|---|---|
-| Groq free tier (default) | free tier | Create a key at console.groq.com and set `GROQ_API_KEY` |
-| Google Gemini free tier | free tier | Create a key at aistudio.google.com and set `GEMINI_API_KEY` |
+| **Google Gemini free tier (tested, default)** | free tier | Create a key at aistudio.google.com and set `GEMINI_API_KEY`. Uses `gemini-3.5-flash-lite` |
+| Groq free tier (not yet evaluated) | free tier | Create a key at console.groq.com and set `GROQ_API_KEY` |
 | Ollama, local | free, open-weight, offline | Install Ollama, then `ollama pull llama3.1:8b` |
 
 ```bash
@@ -64,11 +64,11 @@ In the app, click **Load sample project**, then **Approve**, then **Use the 5 sa
 ### Tests and evaluation
 
 ```bash
-.venv/bin/pytest -q                                   # 16 offline tests, fake LLM, no key
+.venv/bin/pytest -q                                   # 17 offline tests, fake LLM, no key
 ```
 
 ```bash
-.venv/bin/python -m eval.run_eval --provider groq     # scores the agent against hand-written labels
+.venv/bin/python -m eval.run_eval --provider gemini   # scores the agent against hand-written labels
 ```
 
 `eval/run_eval.py` compares the agent's output on the synthetic interviews with `samples/shiftloop/gold.json` (22 labelled evidence items, 5 leading questions). It reports evidence found, the share with the right direction (supporting or contradicting), questions flagged, discarded quotes, calls and tokens. The label set is small and was written by the team, so treat it as a sanity check, not a benchmark.

@@ -64,7 +64,7 @@ def sidebar() -> None:
         st.caption("Turns customer interviews into evidence for **and against** your hypotheses. You make every call.")
         ready = available_providers()
         opts = list(PROVIDERS)
-        default = next((p for p in ("groq", "gemini", "ollama") if p in ready), "ollama")
+        default = next((p for p in ("gemini", "groq", "ollama") if p in ready), "ollama")
         st.selectbox("Free model provider", opts, index=opts.index(default), key="provider",
                      format_func=lambda p: PROVIDERS[p]["label"] + ("" if p in ready else " (needs key)"))
         st.text_input("Model", value=PROVIDERS[S.provider]["model"], key=f"model_{S.provider}")  # per-provider key: switching provider must not keep another provider's model id

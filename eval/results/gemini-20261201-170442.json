@@ -1,0 +1,46 @@
+{
+  "evidence_total": 22,
+  "evidence_found": 19,
+  "evidence_correct_stance": 19,
+  "contradicting_found_correct": "9/11",
+  "supporting_found_correct": "10/11",
+  "leading_questions_flagged": "5/5",
+  "leading_flags_total": 6,
+  "links_judged": 28,
+  "links_off_topic": 9,
+  "observations": 33,
+  "mappings": 41,
+  "quotes_rejected_unverifiable": 0,
+  "errors": [],
+  "misses": [
+    {
+      "transcript": "02_aicha_cafe",
+      "anchor": "the team sorts it out between themselves",
+      "hypothesis": "H1",
+      "stance": "contradicts",
+      "got": "not found"
+    },
+    {
+      "transcript": "03_tom_bistro",
+      "anchor": "taking screenshots of messages",
+      "hypothesis": "H2",
+      "stance": "supports",
+      "got": "not found"
+    },
+    {
+      "transcript": "05_sanjay_two_restaurants",
+      "anchor": "bigger problem is no-shows, not swaps",
+      "hypothesis": "H2",
+      "stance": "contradicts",
+      "got": "not found"
+    }
+  ],
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "seconds_wall": 37.7,
+  "llm_calls": 8,
+  "cached_calls": 0,
+  "prompt_tokens": 9115,
+  "completion_tokens": 8385,
+  "retries": 1
+}
