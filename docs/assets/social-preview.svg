@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="18%" r="65%">
+      <stop offset="0" stop-color="#FF5A47" stop-opacity=".30"/>
+      <stop offset=".55" stop-color="#FF5A47" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#0B0B0F" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#26262F" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" x2="1">
+      <stop offset="0" stop-color="#0B0B0F"/><stop offset=".5" stop-color="#0B0B0F" stop-opacity=".3"/><stop offset="1" stop-color="#0B0B0F" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A6A"/><stop offset="1" stop-color="#E8432F"/></linearGradient>
+    <clipPath id="lens"><circle cx="110" cy="110" r="52"/></clipPath>
+  </defs>
+  <rect width="1280" height="640" fill="#0B0B0F"/>
+  <rect width="1280" height="640" fill="url(#grid)" opacity=".4"/>
+  <rect width="1280" height="640" fill="url(#fade)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <!-- logo -->
+  <g transform="translate(80 86) scale(.32)">
+    <rect width="256" height="256" rx="58" fill="#15151C" stroke="#26262F" stroke-width="4"/>
+    <g clip-path="url(#lens)">
+      <rect x="58" y="58" width="104" height="104" fill="#101016"/>
+      <rect x="76" y="88" width="50" height="12" rx="6" fill="#FF5A47"/><rect x="132" y="88" width="14" height="12" rx="6" fill="#3DD68C"/>
+      <rect x="76" y="108" width="38" height="12" rx="6" fill="#FF5A47" opacity=".75"/><rect x="120" y="108" width="26" height="12" rx="6" fill="#3DD68C" opacity=".75"/>
+      <rect x="76" y="128" width="58" height="12" rx="6" fill="#FF5A47" opacity=".5"/>
+    </g>
+    <circle cx="110" cy="110" r="60" fill="none" stroke="url(#ring)" stroke-width="16"/>
+    <path d="M155 155l46 46" stroke="url(#ring)" stroke-width="22" stroke-linecap="round"/>
+  </g>
+  <text x="182" y="128" font-family="-apple-system,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="34" font-weight="600" fill="#EDEDF2">Disconfirm</text>
+
+  <text x="80" y="290" font-family="-apple-system,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="74" font-weight="700" fill="#EDEDF2" letter-spacing="-2.5">Your interviews said no.</text>
+  <text x="80" y="378" font-family="Georgia,Times New Roman,serif" font-style="italic" font-size="74" fill="#FF5A47">You just didn't hear it.</text>
+  <text x="80" y="456" font-family="-apple-system,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="26" fill="#9A9AA8">A customer-discovery agent: evidence against your hypotheses first.</text>
+  <text x="80" y="494" font-family="-apple-system,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="26" fill="#9A9AA8">Every verdict stays yours.</text>
+
+  <g font-family="-apple-system,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="17" font-weight="600" letter-spacing="1.5">
+    <rect x="80" y="540" width="214" height="42" rx="21" fill="#15151C" stroke="#26262F"/><circle cx="104" cy="561" r="5" fill="#3DD68C"/><text x="118" y="567" fill="#EDEDF2">FREE MODELS</text>
+    <rect x="308" y="540" width="250" height="42" rx="21" fill="#15151C" stroke="#26262F"/><circle cx="332" cy="561" r="5" fill="#FF5A47"/><text x="346" y="567" fill="#EDEDF2">VERIFIED QUOTES</text>
+    <rect x="572" y="540" width="236" height="42" rx="21" fill="#15151C" stroke="#26262F"/><circle cx="596" cy="561" r="5" fill="#FF5A47"/><text x="610" y="567" fill="#EDEDF2">HUMAN DECIDES</text>
+  </g>
+  <text x="1200" y="574" text-anchor="end" font-family="-apple-system,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="18" fill="#6B6B78">HETIC 2026 · AI Agents for Founders</text>
+</svg>
