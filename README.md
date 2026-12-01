@@ -1,8 +1,26 @@
-# 🔎 Disconfirm
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Disconfirm: your interviews said no. You just didn't hear it." width="100%">
+</p>
 
-**A customer-discovery evidence agent that leaves every verdict to the founder.**
+<p align="center">
+  <b>A customer-discovery evidence agent that leaves every verdict to the founder.</b><br>
+  Built for the <a href="https://ai-agents-founders-hetic-26.devpost.com/">AI Agents for Founders Challenge, HETIC 2026</a>.
+</p>
 
-Built for the [AI Agents for Founders Challenge, HETIC 2026](https://ai-agents-founders-hetic-26.devpost.com/).
+<p align="center">
+  <img alt="Runtime: free models only" src="https://img.shields.io/badge/runtime-free%20models%20only-3DD68C?style=flat-square&labelColor=15151C">
+  <img alt="Gemini free tier, tested" src="https://img.shields.io/badge/Gemini%20free%20tier-tested-FF5A47?style=flat-square&labelColor=15151C">
+  <img alt="Ollama offline mode" src="https://img.shields.io/badge/Ollama-offline%20mode-9A9AA8?style=flat-square&labelColor=15151C">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-9A9AA8?style=flat-square&labelColor=15151C">
+  <img alt="Human checkpoints: 2" src="https://img.shields.io/badge/human%20checkpoints-2-FF5A47?style=flat-square&labelColor=15151C">
+</p>
+
+<p align="center">
+  <a href="#run-it"><b>Run it free</b></a> ·
+  <a href="site/index.html">Landing page</a> ·
+  <a href="eval/results/README.md">Measured results</a> ·
+  <a href="docs/SUBMISSION.md">AI disclosure &amp; limits</a>
+</p>
 
 Founders run customer interviews to test their assumptions, then spend hours re-reading notes. They also tend to remember the quotes that agree with them. Disconfirm reads the interviews and pulls out **verified, word-for-word quotes**. It lays out the evidence **for and against** each hypothesis, with *contradicting evidence first*, and flags the founder's own leading questions. Then it stops: **the founder reviews every link and writes every verdict.**
 
@@ -59,7 +77,7 @@ cp .env.example .env   # then put ONE free key in .env (or use Ollama: no key)
 .venv/bin/streamlit run app.py
 ```
 
-In the app, click **Load sample project**, then **Approve**, then **Use the 5 sample interviews**, then **Analyse**. You can also paste your own free key in the sidebar; it is kept only in your browser session.
+In the app, click **Try the sample**, then **Approve hypotheses**, then **Use sample interviews**, then **Analyse**. You can also paste your own free key in the sidebar; it is kept only in your browser session.
 
 ### Tests and evaluation
 

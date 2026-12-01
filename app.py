@@ -1,6 +1,7 @@
 """Disconfirm: Streamlit UI. Run with:  streamlit run app.py"""
 from __future__ import annotations
 
+import html
 import json
 import time
 from pathlib import Path
@@ -28,6 +29,76 @@ load_dotenv(ROOT / ".env")
 st.set_page_config(page_title="Disconfirm", page_icon="🔎", layout="wide")
 S = st.session_state
 STEPS = ["1 · Hypotheses", "2 · Interviews", "3 · Evidence & verdicts", "4 · Decision log"]
+
+
+CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
+:root{--bg:#0B0B0F;--surface:#15151C;--border:#26262F;--text:#EDEDF2;--muted:#9A9AA8;--accent:#FF5A47;--green:#3DD68C;--ease:cubic-bezier(.2,.7,.2,1)}
+html,body,[data-testid="stApp"]{font-family:'Inter',system-ui,sans-serif}
+[data-testid="stApp"]{background:radial-gradient(1200px 520px at 50% -10%,rgba(255,90,71,.10),transparent 60%),var(--bg)}
+[data-testid="stHeader"]{background:transparent}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em}
+[data-testid="stMain"] h2{font-size:2.5rem;line-height:1.1;font-style:italic}
+[data-testid="stMain"] h3{font-size:1.7rem}
+[data-testid="stCaptionContainer"],.stCaption{color:var(--muted)!important}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes sheen{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes pulseRing{0%,100%{box-shadow:0 0 0 0 rgba(255,90,71,.45)}50%{box-shadow:0 0 0 6px rgba(255,90,71,0)}}
+[data-testid="stMain"] h2,[data-testid="stMain"] h3,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stAlert"],[data-testid="stExpander"],[data-testid="stDataFrame"]{animation:fadeUp .6s var(--ease) both}
+[data-testid="stMain"] h2{animation-delay:.02s}
+/* stepper */
+.dc-steps{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 1.2rem;padding:0 0 1.1rem;border-bottom:1px solid var(--border)}
+.dc-step{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--muted);font-size:.9rem;animation:fadeUp .55s var(--ease) both;transition:border-color .25s,color .25s}
+.dc-step:nth-child(2){animation-delay:.06s}.dc-step:nth-child(3){animation-delay:.12s}.dc-step:nth-child(4){animation-delay:.18s}
+.dc-dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:600;background:#20202a;color:var(--muted)}
+.dc-step.done{color:var(--text)}.dc-step.done .dc-dot{background:rgba(61,214,140,.16);color:var(--green)}
+.dc-step.now{color:#fff;border-color:var(--accent);background:rgba(255,90,71,.10);font-weight:600}
+.dc-step.now .dc-dot{background:var(--accent);color:#0B0B0F;animation:pulseRing 2.4s ease-in-out infinite}
+/* metrics */
+[data-testid="stMain"] [data-testid="stMetric"]{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;animation:fadeUp .7s var(--ease) both;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+[data-testid="stMain"] [data-testid="stColumn"]:nth-child(2) [data-testid="stMetric"]{animation-delay:.08s}
+[data-testid="stMain"] [data-testid="stColumn"]:nth-child(3) [data-testid="stMetric"]{animation-delay:.16s}
+[data-testid="stMain"] [data-testid="stColumn"]:nth-child(4) [data-testid="stMetric"]{animation-delay:.24s}
+[data-testid="stMetric"]:hover{transform:translateY(-3px);border-color:rgba(255,90,71,.5);box-shadow:0 8px 28px rgba(255,90,71,.10)}
+[data-testid="stMetricValue"]{font-family:'Instrument Serif',Georgia,serif;font-size:2.6rem;line-height:1.1}
+[data-testid="stMetricLabel"]{color:var(--muted)}
+/* expanders */
+[data-testid="stExpander"]{border:1px solid var(--border)!important;border-radius:14px!important;background:var(--surface);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+[data-testid="stExpander"]:hover{border-color:rgba(255,90,71,.45)!important;box-shadow:0 8px 28px rgba(255,90,71,.08)}
+[data-testid="stExpander"]:nth-of-type(2){animation-delay:.1s}
+/* quote cards */
+.q-card{position:relative;margin:.4rem 0 .3rem;padding:16px 20px 16px 22px;background:#0F0F15;border:1px solid var(--border);border-radius:12px;font-size:1.02rem;line-height:1.55;color:var(--text);animation:fadeUp .6s var(--ease) both;animation-delay:calc(var(--i,0)*70ms + .25s);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.q-card::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--muted)}
+.q-card.contradicts::before{background:var(--accent)}.q-card.supports::before{background:var(--green)}
+.q-card.contradicts:hover{transform:translateY(-3px);border-color:rgba(255,90,71,.6);box-shadow:0 10px 30px rgba(255,90,71,.15)}
+.q-card.supports:hover{transform:translateY(-3px);border-color:rgba(61,214,140,.5);box-shadow:0 10px 30px rgba(61,214,140,.12)}
+.q-card.irrelevant:hover{transform:translateY(-2px);border-color:#3a3a46}
+.q-card .q-tag{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:6px;color:var(--muted)}
+.q-card.contradicts .q-tag{color:var(--accent)}.q-card.supports .q-tag{color:var(--green)}
+blockquote{border-left:4px solid var(--accent)!important;background:var(--surface);border-radius:0 10px 10px 0;padding:.6rem 1rem!important}
+/* buttons */
+[data-testid="stButton"] button,[data-testid="stDownloadButton"] button{border-radius:10px;border:1px solid var(--border);transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+[data-testid="stButton"] button:hover,[data-testid="stDownloadButton"] button:hover{transform:translateY(-2px);border-color:rgba(255,90,71,.6)}
+[data-testid="stButton"] button[kind="primary"]{border:0;color:#fff;font-weight:600;background:linear-gradient(110deg,#E8402F 0%,#FF5A47 30%,#FF8A6B 50%,#FF5A47 70%,#E8402F 100%);background-size:200% 100%;animation:sheen 4s linear infinite;box-shadow:0 6px 22px rgba(255,90,71,.28)}
+[data-testid="stButton"] button[kind="primary"]:hover{box-shadow:0 10px 30px rgba(255,90,71,.4)}
+[data-testid="stButton"] button[kind="primary"]:disabled{animation:none;opacity:.45;box-shadow:none}
+[data-testid="stSidebar"]{background:var(--surface);border-right:1px solid var(--border)}
+[data-testid="stSidebar"] [data-testid="stMetric"]{animation:none;padding:10px 12px}
+[data-testid="stSidebar"] [data-testid="stMetricValue"]{font-size:1.8rem}
+:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ [data-testid="stMetric"]:hover,.q-card:hover,[data-testid="stButton"] button:hover{transform:none!important}
+}
+</style>
+"""
+
+
+def inject_css() -> None:
+    st.markdown(CSS, unsafe_allow_html=True)
 
 
 def init() -> None:
@@ -91,11 +162,13 @@ def sidebar() -> None:
 
 
 def stepper() -> None:
-    cols = st.columns(len(STEPS))
-    for i, (c, label) in enumerate(zip(cols, STEPS)):
-        mark = "✅" if i < S.step else ("👉" if i == S.step else "⬜")
-        c.markdown(f"{mark} **{label}**" if i == S.step else f"{mark} {label}")
-    st.divider()
+    items = []
+    for i, label in enumerate(STEPS):
+        cls = "done" if i < S.step else ("now" if i == S.step else "")
+        dot = "&#10003;" if i < S.step else str(i + 1)
+        aria = ' aria-current="step"' if i == S.step else ""
+        items.append(f'<div class="dc-step {cls}"{aria}><span class="dc-dot">{dot}</span>{html.escape(label.split("· ", 1)[1])}</div>')
+    st.markdown('<div class="dc-steps">' + "".join(items) + "</div>", unsafe_allow_html=True)
 
 
 # ------------------------------------------------------------------ step 1
@@ -105,7 +178,7 @@ def step_hypotheses() -> None:
 
     c1, c2 = st.columns([3, 1])
     with c2:
-        if st.button("📂 Load sample project", help="Fictional startup 'ShiftLoop' with 5 synthetic interviews", width="stretch"):
+        if st.button("📂 Try the sample", help="Fictional startup 'ShiftLoop' with 5 synthetic interviews", width="stretch"):
             p = json.loads((SAMPLE / "project.json").read_text())
             S.idea, S.customer = p["idea"], p["customer"]
             S.hyps = [Hypothesis(**h) for h in p["hypotheses"]]
@@ -167,7 +240,7 @@ def step_interviews() -> None:
             S.transcripts = loaded
             S.sample = False
     with c2:
-        if st.button("📂 Use the 5 sample interviews", width="stretch"):
+        if st.button("📂 Use sample interviews", width="stretch"):
             S.transcripts = [load_transcript(p.name, p.read_text()) for p in sorted((SAMPLE / "interviews").glob("*.txt"))]
             S.sample = True
             st.rerun()
@@ -218,7 +291,9 @@ def step_board() -> None:
     m1.metric("Verified quotes", len(res.observations))
     m2.metric("Proposed evidence links", len(res.mappings))
     m3.metric("Quotes discarded", res.rejected_quotes, help="The model quoted something that is not in your transcripts word-for-word, so it was dropped.")
-    m4.metric("Analysis time", f"{res.seconds:.0f}s")
+    cached = res.seconds < 1 and S.llm is not None and S.llm.usage.cached_calls > 0
+    m4.metric("Analysis time", "cached" if cached else f"{res.seconds:.0f}s",
+              help="Answers replayed from the local cache: 0 new tokens." if cached else None)
     for e in res.errors:
         st.warning(f"Skipped: {e}. The rest of the analysis is still valid.")
 
@@ -234,14 +309,16 @@ def step_board() -> None:
             ms.sort(key=lambda m: S.overrides.get(f"{h.id}|{m.observation_id}", m.stance) != "contradicts")
             if not ms:
                 st.caption("No evidence found for this hypothesis in these interviews.")
-            for m in ms:
+            for qi, m in enumerate(ms):
                 o = res.observation(m.observation_id)
                 if not o:
                     continue
                 key = f"{h.id}|{m.observation_id}"
                 q1, q2 = st.columns([4, 1.4])
                 with q1:
-                    st.markdown(f"> “{o.quote}”")
+                    stance_now = S.overrides.get(key, m.stance)
+                    st.markdown(f'<div class="q-card {stance_now}" style="--i:{min(qi, 8)}"><span class="q-tag">{stance_now}</span>“{html.escape(o.quote)}”</div>',
+                                unsafe_allow_html=True)
                     st.caption(f"{nm.get(o.transcript_id, o.speaker)} · line {o.line_start} · {o.type.replace('_', ' ')}"
                                + (" · approximate match" if o.match == "fuzzy" else "")
                                + f" — agent: {stance_badge(m.stance)}. {m.rationale}")
@@ -319,6 +396,7 @@ def step_log() -> None:
 
 # ------------------------------------------------------------------ main
 init()
+inject_css()
 sidebar()
 stepper()
 if S.step >= 1 and not S.approved:
