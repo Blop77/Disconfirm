@@ -111,6 +111,14 @@ def init() -> None:
         S.setdefault(k, v)
 
 
+def is_untouched_sample() -> bool:
+    """True only if the loaded interviews and hypotheses are exactly the synthetic sample's."""
+    p = json.loads((SAMPLE / "project.json").read_text())
+    ts = sorted((SAMPLE / "interviews").glob("*.txt"))
+    return ([t.text for t in S.transcripts] == [load_transcript(f.name, f.read_text()).text for f in ts]
+            and [h.text for h in S.hyps] == [h["text"] for h in p["hypotheses"]])
+
+
 def get_llm() -> LLM:
     model = S.get(f"model_{S.provider}")
     sig = (S.provider, model, bool(S.byo_key))
@@ -118,7 +126,9 @@ def get_llm() -> LLM:
         S.llm = LLM(S.provider, model or None, api_key=S.byo_key or None)
         S.llm_sig = sig
         S.llm.on_retry = st.toast
-    S.llm.use_cache = bool(S.sample)  # only the synthetic sample is cached to disk; uploaded interviews never are
+    # Only the untouched synthetic sample is cached to disk. Check the content, not just the flag:
+    # the flag can be stale (e.g. uploads, then "Try the sample" again, leaves the uploads loaded).
+    S.llm.use_cache = bool(S.sample) and is_untouched_sample()
     return S.llm
 
 
@@ -193,7 +203,11 @@ def step_hypotheses() -> None:
     if st.button("✨ Draft hypotheses for me", disabled=not (S.idea and S.customer)):
         with st.spinner("Drafting…"):
             try:
-                S.hyps = draft_hypotheses(get_llm(), S.idea, S.customer)
+                llm = get_llm()
+                # Only the untouched sample idea may hit the disk cache; a founder's own idea never does.
+                p = json.loads((SAMPLE / "project.json").read_text())
+                llm.use_cache = bool(S.sample) and (S.idea, S.customer) == (p["idea"], p["customer"])
+                S.hyps = draft_hypotheses(llm, S.idea, S.customer)
                 if not S.hyps:
                     st.warning("The model returned no hypotheses. Try again or write them yourself.")
             except LLMError as e:

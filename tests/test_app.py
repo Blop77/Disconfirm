@@ -60,3 +60,35 @@ def test_full_wizard_with_sample(monkeypatch):
     click(at, "← Back to evidence")
     click(at, "← Back")
     assert at.radio(key="pred_H3").disabled  # the gut call can't be edited after seeing evidence
+
+
+def test_drafting_a_real_idea_is_never_cached(monkeypatch):
+    monkeypatch.setattr(llm_mod, "LLM", FakeClient)
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    click(at, "📂 Try the sample")
+    click(at, "✨ Draft hypotheses for me")
+    assert FakeClient.instances[-1].use_cache  # the untouched synthetic idea may be cached
+
+    idea = next(t for t in at.text_input if t.label.startswith("Your idea"))
+    idea.input("My real startup idea: a tool for dental clinics.").run()
+    click(at, "✨ Draft hypotheses for me")
+    assert FakeClient.instances[-1].use_cache is False  # a founder's own idea never hits the disk cache
+
+
+def test_uploads_stay_uncached_after_clicking_try_the_sample(monkeypatch):
+    from disconfirm.models import Transcript
+
+    monkeypatch.setattr(llm_mod, "LLM", FakeClient)
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    click(at, "📂 Try the sample")
+    click(at, "Approve hypotheses")
+    at.session_state["transcripts"] = [Transcript(id="own", name="own", text="Dana: private words about my clinic.")]
+    at.session_state["sample"] = False  # as if the founder had uploaded their own interviews
+    at.run()
+    at.session_state["step"] = 0  # ...then went back and clicked "Try the sample" again: the flag is True, the uploads remain
+    at.run()
+    click(at, "📂 Try the sample")
+    click(at, "Approve hypotheses")
+    assert at.session_state["sample"] and [t.id for t in at.session_state["transcripts"]] == ["own"]
+    click(at, "🔎 Analyse interviews")
+    assert FakeClient.instances[-1].use_cache is False  # stale flag must not send private interviews to the disk cache

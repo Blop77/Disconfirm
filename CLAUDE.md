@@ -36,9 +36,9 @@ Read this first. It tells you what has been built, what is still open, the decis
   - `report.py`: the decision log.
 - `samples/shiftloop/`: 5 synthetic interviews plus `gold.json` labels (22 evidence items, 5 leading questions).
 - `eval/run_eval.py` plus every result in `eval/results/` (see its README for each prompt version).
-- `tests/test_pipeline.py` (18 tests) and `tests/test_app.py` (a full `AppTest` run of the wizard): offline, fake LLM, all passing.
+- `tests/test_pipeline.py` (20 tests) and `tests/test_app.py` (3 tests, including a full `AppTest` run of the wizard): 23 tests in all, offline, fake LLM, all passing.
 - Optional **gut-call** step before analysis (locked afterwards); the decision log reports whether the evidence changed the founder's mind.
-- Disk cache is used for the synthetic sample only; uploaded interviews are never cached. Backoff shows a "retrying" toast.
+- Disk cache is used for the synthetic sample only. Uploaded interviews are never cached, and neither is a drafted-hypotheses call once the founder has edited the sample idea or customer. Backoff shows a "retrying" toast. The give-up message only mentions the cache when caching is on.
 - `site/index.html`: static landing page, no GSAP (plain CSS plus a little vanilla JS for the quote override, the scroll-driven steps preview and the mobile menu). Also `docs/assets/`: banner, logo, social card, screenshots.
 - `tools/check-site-overlap.js`: browser layout check, described below.
 - `.claude/agents/`: the team's 8 hackathon subagents.
@@ -141,3 +141,4 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
   - Filled the Gemini/Groq data-use terms in `docs/SUBMISSION.md`. Found the Gemini EEA clause that rules out hosting the demo on the free Gemini key.
   - Evaluated Ollama `llama3.1:8b` (3 runs). Results are in `eval/results/README.md`.
   - Redesigned `site/` (unslop and impeccable passes): transcript-excerpt hero, Gemini-vs-Ollama results table, flat logo, GSAP removed. Overlap check: 0 overlaps and 0 overflow at 500 (headless minimum), 768, 1024, 1280 and 1440.
+  - Review (Ishaan + Claude) of the 6 commits above: 19/19 tests passed, the Ollama table matches its raw files, the Gemini EEA quote is verbatim on the live terms page, and the site has 0 overlaps and 0 overflow at 375/768/1024/1280/1440 with every site quote verbatim at the right line. Fixed three leaks: a drafted real idea could hit the disk cache; the give-up message promised caching for uploads; and (found by demo-tester) uploads followed by "Try the sample" were cached because the sample flag went stale. Caching now checks the loaded content (`is_untouched_sample()`), not the flag. Added 4 regression tests (23 total). **Open: Faaz should list any AI tools he used (e.g. for the "unslop/impeccable" passes) in the AI Disclosure.**

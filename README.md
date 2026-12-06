@@ -152,7 +152,7 @@ In the app, click **Try the sample**, then **Approve hypotheses**, then **Use sa
 <br>
 
 ```bash
-.venv/bin/pytest -q                                   # 19 offline tests (incl. a full app run), fake LLM, no key
+.venv/bin/pytest -q                                   # 23 offline tests (incl. a full app run), fake LLM, no key
 ```
 
 ```bash

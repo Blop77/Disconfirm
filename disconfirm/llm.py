@@ -142,8 +142,8 @@ class LLM:
                         msg = f"{label} did not answer in time."
                     else:
                         msg = f"{label} is temporarily overloaded ({exc.status_code})."
-                    raise LLMError(msg + " Wait a minute, or switch provider or model in the sidebar. "
-                                         "Results already computed are cached.") from exc
+                    hint = " Steps that already finished are cached, so trying again won't repeat them." if self.use_cache else ""
+                    raise LLMError(msg + " Wait a minute, or switch provider or model in the sidebar." + hint) from exc
                 self.usage.retries += 1
                 if self.on_retry:
                     self.on_retry(f"{label} is busy or rate-limited. Retrying in {delay:.0f} s…")

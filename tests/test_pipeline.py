@@ -215,3 +215,25 @@ def test_llm_retries_overloaded_provider_then_succeeds(monkeypatch, tmp_path):
     assert client.json("s", "u", step="t") == {"ok": True}
     assert calls["n"] == 2 and client.usage.retries == 1 and client.usage.total_tokens == 5
     assert shown and "Retrying" in shown[0]  # the founder sees why the app is waiting
+
+
+@pytest.mark.parametrize("use_cache", [True, False])
+def test_give_up_message_only_mentions_cache_when_caching(monkeypatch, tmp_path, use_cache):
+    import httpx2 as httpx
+    from openai import RateLimitError
+    from disconfirm import llm as llm_mod
+    from disconfirm.llm import LLMError
+
+    monkeypatch.setattr(llm_mod, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(llm_mod.time, "sleep", lambda s: None)
+    client = llm_mod.LLM("ollama", use_cache=use_cache)
+
+    def create(**kw):
+        req = httpx.Request("POST", "http://x")
+        raise RateLimitError("slow down", response=httpx.Response(429, request=req), body=None)
+
+    monkeypatch.setattr(client._client.chat.completions, "create", create)
+    with pytest.raises(LLMError) as err:
+        client.json("s", "u", step="t")
+    assert "rate limit" in str(err.value)
+    assert ("cached" in str(err.value)) is use_cache  # uploads aren't cached, so don't promise they are
