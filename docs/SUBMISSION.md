@@ -40,6 +40,7 @@ Non-AI components: quote verification (RapidFuzz string matching), rule-based le
 
 **What the founder decides:**
 1. **Which hypotheses to test** (Checkpoint 1). Nothing is analysed until they are approved.
+   - Optionally, a **gut call on each hypothesis before seeing any evidence**. It locks once the analysis runs, and the decision log shows whether the evidence changed the founder's mind ("changed on 1 of 3").
 2. **Whether each piece of evidence is relevant and in which direction.** Every link can be flipped or rejected, and the number of overrides is recorded in the decision log.
 3. **The verdict on every hypothesis** (Checkpoint 2): validated, invalidated or need more data, with a **written rationale** and an optional "what would change my mind".
 
@@ -48,12 +49,17 @@ Non-AI components: quote verification (RapidFuzz string matching), rule-based le
 - *The agent never proposes a verdict.* A suggested verdict would anchor the founder. Deciding whether a market is worth pursuing is a judgment call about risk, which the founder must own.
 - *It also critiques the founder's own interview questions*, because "Would you pay for this?" produces polite answers, not evidence.
 - *The rationale is required* so the decision log records the founder's reasoning, not only a click.
+- *The gut call comes first and can't be edited afterwards*, so a founder can see whether they actually updated on the evidence or just confirmed what they already believed.
 
 ## Responsible AI
 
-**Data used.** Only the transcripts the founder uploads. The sample project is entirely **synthetic** (fictional people and businesses, written by the team). Disconfirm has no database. Analysis results live in the browser session. **However, model responses (which contain quotes from the transcripts) are cached on the disk of the machine running the app (`.cache/llm`).** On your own laptop that is your disk. On a shared deployment it would be the host's disk. `[TODO: before deploying, disable the cache for uploaded files (keep it for the synthetic sample) and update this paragraph]`
+**Data used.** Only the transcripts the founder uploads. The sample project is entirely **synthetic** (fictional people and businesses, written by the team). Disconfirm has no database. Analysis results live in the browser session. **Uploaded interviews are never written to disk:** the response cache (`.cache/llm`) is only used for the synthetic sample, so the demo can replay it without spending free-tier quota. An automated test checks that a run on uploaded interviews has the cache turned off.
 
-**Privacy.** Real interview transcripts contain personal data about interviewees. Founders should get consent and remove names or identifying details before uploading. Text sent to Groq or Gemini is processed under that provider's terms, and free tiers may have different data-use terms than paid plans: `[TODO: check and summarise each provider's free-tier data-use terms]`. For sensitive interviews, use **Ollama mode**: nothing leaves the founder's machine.
+**Privacy.** Real interview transcripts contain personal data about interviewees. Founders should get consent and remove names or identifying details before uploading. Text sent to Groq or Gemini is processed under that provider's terms, and the free tiers differ (checked 2026-12-06 on the provider pages):
+- **Gemini API, unpaid tier** ([terms](https://ai.google.dev/gemini-api/terms), effective 2026-03-23): Google uses prompts and responses "to provide, improve, and develop Google products and services and machine learning technologies", and "human reviewers may read, annotate, and process your API input and output" (after disconnecting it from the account). Google's own advice: "Do not submit sensitive, confidential, or personal information to the Unpaid Services." In the EEA, Switzerland and the UK, the paid data-use terms apply even to free usage, so prompts are not used to improve products there.
+- **Groq** ([your data](https://console.groq.com/docs/your-data)): by default Groq does not keep inference inputs or outputs. It may log them for up to 30 days only when troubleshooting errors or investigating abuse, and any account can turn on Zero Data Retention in Data Controls. The page does not mention training on customer data.
+
+So for real interviews, **Groq with Zero Data Retention or Ollama** is the safer choice, and Gemini's free tier is only suitable for the synthetic sample or fully anonymised notes. For sensitive interviews, use **Ollama mode**: nothing leaves the founder's machine.
 
 **Known limitations and failure cases.**
 - **Missed evidence:** the model can overlook relevant quotes. It found 19–22 of 22 labelled items over 3 runs (in-sample, on synthetic data; the first prompt version found only 12). The founder should still skim transcripts for anything critical.
@@ -63,4 +69,4 @@ Non-AI components: quote verification (RapidFuzz string matching), rule-based le
 - **Small samples:** 5 interviews are not a market. The thin-evidence warning appears below 3 interviewees, but even 3 is a weak basis for a decision.
 - **Language and format:** tested on English, `Speaker: text` transcripts. The leading-question rules are English-only. Other languages depend on the model.
 - **Bias:** the model may weigh articulate or emphatic interviewees more heavily, and it inherits biases from its training data. The evidence counts show how many distinct interviewees support each side so one loud voice is visible.
-- **Availability:** free tiers have rate limits. The app shows a clear message, caches results, and lets you switch provider or run locally.
+- **Availability:** free tiers have rate limits. The app shows a "retrying" notice during backoff, then a clear message, and lets you switch provider or run locally.
