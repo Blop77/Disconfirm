@@ -24,4 +24,14 @@ Across all v3 runs: every evidence item found had the right direction (supports 
 - **These are in-sample numbers.** The prompts were revised after looking at misses on this same labelled set, and the same team wrote the transcripts, the labels and the prompts. A holdout set written and labelled by someone else is the next step.
 - **Small set:** 5 short interviews (about 1,100 words in total), 22 labelled items.
 - **Not deterministic:** results vary from run to run (temperature 0.1), which is why we report ranges over 3 runs, not the best run.
-- Groq and Ollama were **not** evaluated yet.
+- Groq was **not** evaluated yet (no key).
+
+## Ollama, local (`llama3.1:8b`, offline), 2026-12-06
+
+Same script, same prompts (v3), same synthetic set, 3 uncached runs: `ollama-20261206-223214`, `…223702`, `…224215`. Hardware: Apple M5 Pro laptop.
+
+| Evidence found (/22) | Right direction | Contradicting found (/11) | Supporting found (/11) | Total links | Off-topic links* | Leading questions flagged | Invented quotes shown | Calls | Tokens | Wall time |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 16–18 | 15–18 | **6–8** | 8–11 | 38–48 | 12–19 of 30–35 judged | 5/5 (13–14 flags in total) | 0 | 8 | 13.8k–15.7k | 257–313 s |
+
+**What this means:** the offline mode works end to end and never showed an invented quote, but the small local model finds clearly less evidence than Gemini, and above all **less contradicting evidence (6–8 of 11 vs 9–11)**, which is the evidence this product exists to surface. It also links more off-topic and raises 13–14 leading-question flags against 5 labelled ones (Gemini: 6), so more of its flags are noise. It is about 5–7× slower on a laptop. Recommendation: use Ollama for privacy-sensitive interviews, and skim the transcripts yourself for objections the model missed. The prompts were not tuned for this model.

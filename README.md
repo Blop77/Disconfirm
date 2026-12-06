@@ -126,7 +126,7 @@ Requires Python 3.10+ and **one free model option**:
 |---|---|---|
 | **Google Gemini free tier** (tested, default) | free tier | Create a key at aistudio.google.com and set `GEMINI_API_KEY`. Uses `gemini-3.5-flash-lite` |
 | Groq free tier (not yet evaluated) | free tier | Create a key at console.groq.com and set `GROQ_API_KEY` |
-| Ollama, local (not yet evaluated) | free, open-weight, offline | Install Ollama, then `ollama pull llama3.1:8b` |
+| Ollama, local (tested: lower recall than Gemini, ~5 min per run on a laptop, [results](eval/results/README.md)) | free, open-weight, offline | Install Ollama, then `ollama pull llama3.1:8b` |
 
 ```bash
 git clone https://github.com/Blop77/Disconfirm.git && cd Disconfirm

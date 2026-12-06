@@ -25,7 +25,7 @@ Read this first. It tells you what has been built, what is still open, the decis
 - Evaluation numbers are **in-sample** (prompts were tuned on the same set). Always quote them with that caveat.
 - Never invent users, testimonials, logos, adoption or time savings.
 
-## Current state (as of 2026-12-01)
+## Current state (as of 2026-12-06)
 
 **Built and working**
 - `app.py`: Streamlit 4-step wizard with both checkpoints, a dark/ember theme (`.streamlit/config.toml`) and CSS animations that respect reduced motion.
@@ -36,7 +36,9 @@ Read this first. It tells you what has been built, what is still open, the decis
   - `report.py`: the decision log.
 - `samples/shiftloop/`: 5 synthetic interviews plus `gold.json` labels (22 evidence items, 5 leading questions).
 - `eval/run_eval.py` plus every result in `eval/results/` (see its README for each prompt version).
-- `tests/test_pipeline.py`: 17 offline tests with a fake LLM, all passing.
+- `tests/test_pipeline.py` (18 tests) and `tests/test_app.py` (a full `AppTest` run of the wizard): offline, fake LLM, all passing.
+- Optional **gut-call** step before analysis (locked afterwards); the decision log reports whether the evidence changed the founder's mind.
+- Disk cache is used for the synthetic sample only; uploaded interviews are never cached. Backoff shows a "retrying" toast.
 - `site/index.html`: GSAP landing page. Also `docs/assets/`: banner, logo, social card, screenshots.
 - `tools/check-site-overlap.js`: browser layout check, described below.
 - `.claude/agents/`: the team's 8 hackathon subagents.
@@ -48,19 +50,19 @@ Read this first. It tells you what has been built, what is still open, the decis
 - Cost per analysis: 8–9 calls, 17.5k–22.6k tokens.
 - Off-topic links: up to 8–13 of 28–35 judged links; most are H1/H2 overlap.
 
+**Measured (Ollama `llama3.1:8b`, local, 3 uncached runs, 2026-12-06):** evidence 16–18/22, contradicting 6–8/11, leading 5/5 (13–14 flags), 0 invented quotes, 8 calls, 13.8k–15.7k tokens, 257–313 s on an M5 Pro. Works offline, but weaker on contradicting evidence.
+
 **Not done yet (priority order)**
 1. **Timed manual baseline** for the Time-Saved Report (25% of the score). At least 3 people, ideally outside the core team, time a manual synthesis against using Disconfirm. Needs humans.
 2. **Holdout set**: 3–4 interviews written and labelled by a teammate who hasn't seen the prompts. Report the results separately from the in-sample numbers.
-3. Evaluate **Groq** and **Ollama** (currently "supported, not evaluated").
-4. **"Predict first" checkpoint**, suggested by judge-simulator: the founder records a gut verdict before seeing evidence, and the log shows whether it changed. Offered once; not started.
-5. **Free hosted demo for judges.** Only the landing page is hosted, not the Streamlit app. Options: a Hugging Face Space or Streamlit Community Cloud with a pre-warmed sample cache, labelled "replayed run". Turn off the server-side cache for uploaded files before deploying (privacy).
-6. **Submission writeup and video** (pitch-writer). The video is ≤3 min, uploaded to YouTube/Vimeo, and must show checkpoint 2.
-7. Fill the remaining `[TODO]`s in `docs/SUBMISSION.md`: AI tools list, code-review confirmation, provider free-tier data terms and limits.
-8. **Upload `docs/assets/social-preview.png`** in repo Settings → General → Social preview. There's no API for it, so a human has to do it.
-9. Smaller items flagged by demo-tester:
-   - Show "retrying…" during rate-limit backoff (it can sit about 90 s silently).
+3. Evaluate **Groq** (needs a Groq key). Ollama: see `eval/results/README.md`.
+4. **Free hosted demo for judges.** Only the landing page is hosted, not the Streamlit app. Options: a Hugging Face Space or Streamlit Community Cloud with a pre-warmed sample cache, labelled "replayed run". Uploads are already kept off the disk cache.
+   - ⚠️ **Don't host it on the free Gemini key.** Gemini's terms (checked 2026-12-06) say: "You may use only Paid Services when making API Clients available to users in the European Economic Area, Switzerland, or the United Kingdom." The judges are at a Paris school. Use a Groq key for the hosted app, or serve only the replayed sample run.
+5. **Submission writeup and video** (pitch-writer). The video is ≤3 min, uploaded to YouTube/Vimeo, and must show checkpoint 2.
+6. Fill the remaining `[TODO]`s in `docs/SUBMISSION.md`: AI tools list, code-review confirmation, provider free-tier rate limits on submission day. (Data-use terms are done.)
+7. **Upload `docs/assets/social-preview.png`** in repo Settings → General → Social preview. There's no API for it, so a human has to do it.
+8. Smaller items flagged by demo-tester:
    - Refreshing the browser resets the wizard.
-   - There's no app-level end-to-end test in the repo yet; the scripted `AppTest` flow lived outside it.
 
 ## Decisions already made (don't re-litigate without a reason)
 
@@ -70,7 +72,7 @@ Read this first. It tells you what has been built, what is still open, the decis
 - **The agent never suggests a verdict.** A verdict without a written rationale can't be saved.
 - **Stop tuning prompts on `samples/shiftloop/`**: it is our test set, and more tuning would overfit. Use the holdout set for any further prompt work.
 - **Design system:** background `#0B0B0F`, surface `#15151C`, border `#26262F`, text `#EDEDF2`, muted `#9A9AA8`. Ember `#FF5A47` means contradicts or primary; green `#3DD68C` means supports. Fonts: Inter, plus Instrument Serif italic for accent words.
-- **Git:** commit straight to `main` on top of the remote (never force-push). Commits use the repo-local identity "Ishaan Singh" with the GitHub noreply email. End commit messages with the `Co-Authored-By` line for Claude.
+- **Git:** commit straight to `main` on top of the remote (never force-push). Each teammate commits under their own repo-local identity with their GitHub noreply email. Ishaan's commits end with the `Co-Authored-By` line; Faaz's (Faaz Khan Mohammad, `233754959+faazkhn@users.noreply.github.com`) have no trailer.
 
 ## Gotchas we hit
 
@@ -131,3 +133,8 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
   - **Site and repo page:** added the GSAP landing page and GitHub Pages deploy. Restyled the app (frontend-polisher). Redesigned the repo page: logo, social card, screenshots, description, topics.
   - **Overlap fix:** fixed overlapping stance labels on the site, made overridden quotes move columns, and added `tools/check-site-overlap.js`.
   - **This file:** added `CLAUDE.md` so future sessions know the state and when to run subagents.
+- **2026-12-06**
+  - Added the gut-call step (before evidence, locked after; the decision log reports whether the founder's mind changed).
+  - Uploaded interviews no longer hit the disk cache; the retry backoff shows a toast; added `tests/test_app.py` (full wizard via `AppTest`).
+  - Filled the Gemini/Groq data-use terms in `docs/SUBMISSION.md`. Found the Gemini EEA clause that rules out hosting the demo on the free Gemini key.
+  - Evaluated Ollama `llama3.1:8b` (3 runs). Results are in `eval/results/README.md`.

@@ -1,0 +1,67 @@
+{
+  "evidence_total": 22,
+  "evidence_found": 16,
+  "evidence_correct_stance": 16,
+  "contradicting_found_correct": "8/11",
+  "supporting_found_correct": "8/11",
+  "leading_questions_flagged": "5/5",
+  "leading_flags_total": 13,
+  "links_judged": 34,
+  "links_off_topic": 18,
+  "observations": 30,
+  "mappings": 46,
+  "quotes_rejected_unverifiable": 0,
+  "errors": [],
+  "misses": [
+    {
+      "transcript": "01_marco_pizzeria",
+      "anchor": "called four people one by one",
+      "hypothesis": "H1",
+      "stance": "supports",
+      "got": "not found"
+    },
+    {
+      "transcript": "01_marco_pizzeria",
+      "anchor": "messages get lost in the group",
+      "hypothesis": "H2",
+      "stance": "supports",
+      "got": "not found"
+    },
+    {
+      "transcript": "03_tom_bistro",
+      "anchor": "taking screenshots of messages",
+      "hypothesis": "H2",
+      "stance": "supports",
+      "got": "not found"
+    },
+    {
+      "transcript": "03_tom_bistro",
+      "anchor": "pay around 80 euros a month for the payroll software",
+      "hypothesis": "H3",
+      "stance": "contradicts",
+      "got": "not found"
+    },
+    {
+      "transcript": "03_tom_bistro",
+      "anchor": "why we need another tool",
+      "hypothesis": "H3",
+      "stance": "contradicts",
+      "got": "not found"
+    },
+    {
+      "transcript": "05_sanjay_two_restaurants",
+      "anchor": "We stopped because staff didn't want to use it",
+      "hypothesis": "H3",
+      "stance": "contradicts",
+      "got": "not found"
+    }
+  ],
+  "provider": "ollama",
+  "model": "llama3.1:8b",
+  "seconds_wall": 257.1,
+  "llm_calls": 8,
+  "cached_calls": 0,
+  "prompt_tokens": 7794,
+  "completion_tokens": 6011,
+  "retries": 0
+}
