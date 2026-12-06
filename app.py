@@ -105,7 +105,7 @@ def init() -> None:
     defaults = {
         "step": 0, "idea": "", "customer": "", "hyps": [], "approved": False, "transcripts": [],
         "result": None, "overrides": {}, "verdicts": {}, "questions": [], "llm": None, "llm_sig": None,
-        "sample": False, "t_analysis_done": None, "t_export": None,
+        "sample": False, "t_analysis_done": None, "t_export": None, "predictions": {},
     }
     for k, v in defaults.items():
         S.setdefault(k, v)
@@ -117,6 +117,8 @@ def get_llm() -> LLM:
     if S.llm is None or S.llm_sig != sig:
         S.llm = LLM(S.provider, model or None, api_key=S.byo_key or None)
         S.llm_sig = sig
+        S.llm.on_retry = st.toast
+    S.llm.use_cache = bool(S.sample)  # only the synthetic sample is cached to disk; uploaded interviews never are
     return S.llm
 
 
@@ -210,7 +212,7 @@ def step_hypotheses() -> None:
     if st.button("Approve hypotheses →", type="primary", disabled=not texts):
         S.hyps = [Hypothesis(id=f"H{i}", text=t) for i, t in enumerate(texts, 1)]
         S.approved = True
-        S.result, S.overrides, S.verdicts, S.questions = None, {}, {}, []
+        S.result, S.overrides, S.verdicts, S.questions, S.predictions = None, {}, {}, [], {}
         go(1)
         st.rerun()
 
@@ -255,6 +257,16 @@ def step_interviews() -> None:
         st.caption(f"Estimated cost: about {est_calls} model calls and ~{int(words * 1.4 * 2 + est_calls * 900):,} tokens on a free tier.")
     else:
         st.info("No interviews yet. Upload files or use the sample.")
+
+    st.subheader("Before you see the evidence: your gut call")
+    st.caption("Optional. Write down what you believe now. The decision log will show whether the evidence changed your mind."
+               + (" Locked: you have already seen the evidence." if S.result else ""))
+    labels = list(LABELS)
+    for h in S.hyps:
+        pick = st.radio(f"**{h.id}** {h.text}", labels, index=labels.index(S.predictions[h.id]) if h.id in S.predictions else None,
+                        horizontal=True, key=f"pred_{h.id}", format_func=LABELS.get, disabled=S.result is not None)
+        if pick and S.result is None:
+            S.predictions[h.id] = pick
 
     b1, b2 = st.columns([1, 5])
     b1.button("← Back", on_click=go, args=(0,))
@@ -335,6 +347,8 @@ def step_board() -> None:
 
             st.markdown("---")
             st.markdown("🧑‍⚖️ **Checkpoint 2: your verdict.** The agent has no vote.")
+            if h.id in S.predictions:
+                st.caption(f"Your gut call before seeing the evidence: {LABELS[S.predictions[h.id]]}")
             labels = list(LABELS)
             label = st.radio("Verdict", labels, index=labels.index(verdict.label) if verdict else None, horizontal=True,
                              key=f"vl_{h.id}", format_func=LABELS.get)
@@ -388,7 +402,7 @@ def step_log() -> None:
         "Elapsed time from analysis to this page (includes any idle time)": f"{review_min:.1f} min",
         "Interviews": str(len(S.transcripts)) + (" (synthetic sample)" if S.sample else ""),
     }
-    md = decision_log(S.idea or "My startup", S.hyps, res, eff, S.verdicts, names(), override_count(res, S.overrides), S.questions, stats)
+    md = decision_log(S.idea or "My startup", S.hyps, res, eff, S.verdicts, names(), override_count(res, S.overrides), S.questions, stats, S.predictions)
     st.download_button("⬇️ Download decision log (Markdown)", md, file_name="decision-log.md", mime="text/markdown")
     st.markdown(md)
     st.button("← Back to evidence", on_click=go, args=(2,))

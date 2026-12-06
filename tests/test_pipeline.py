@@ -161,6 +161,15 @@ def test_report_contains_founder_verdict_and_contradicting_first():
     assert h3.index("Contradicting") < h3.index("Supporting")
 
 
+def test_report_shows_gut_call_and_whether_evidence_changed_it():
+    hyps, _ = sample()
+    v = {h: Verdict(hypothesis_id=h, label="invalidated", rationale="Price objections everywhere.") for h in ("H1", "H3")}
+    md = decision_log("ShiftLoop", hyps, analyze(FakeLLM({}), hyps, []), [], v, {}, 0, [], {},
+                      predictions={"H1": "invalidated", "H3": "validated"})
+    assert "changed the founder's mind on **1 of 2** hypotheses they called before seeing it (H3)." in md
+    assert md.split("## H3")[1].index("Gut call") < md.split("## H3")[1].index("**Verdict:**")
+
+
 # ----------------------------------------------------------------- misc
 def test_chunking_keeps_all_lines():
     lines = [f"A: line {i} " + "x" * 50 for i in range(500)]
@@ -190,6 +199,8 @@ def test_llm_retries_overloaded_provider_then_succeeds(monkeypatch, tmp_path):
     monkeypatch.setattr(llm_mod, "CACHE_DIR", tmp_path)
     monkeypatch.setattr(llm_mod.time, "sleep", lambda s: None)
     client = llm_mod.LLM("ollama", use_cache=False)
+    shown: list[str] = []
+    client.on_retry = shown.append
     calls = {"n": 0}
 
     def create(**kw):
@@ -203,3 +214,4 @@ def test_llm_retries_overloaded_provider_then_succeeds(monkeypatch, tmp_path):
     monkeypatch.setattr(client._client.chat.completions, "create", create)
     assert client.json("s", "u", step="t") == {"ok": True}
     assert calls["n"] == 2 and client.usage.retries == 1 and client.usage.total_tokens == 5
+    assert shown and "Retrying" in shown[0]  # the founder sees why the app is waiting

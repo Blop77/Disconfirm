@@ -12,7 +12,7 @@ import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, Callable, Optional
 
 PROVIDERS: dict[str, dict[str, str]] = {
     "groq": {
@@ -77,6 +77,7 @@ class LLM:
         self.temperature = temperature
         self.use_cache = use_cache
         self.usage = Usage()
+        self.on_retry: Optional[Callable[[str], None]] = None  # lets the UI say "retrying…" instead of sitting silent
         key = api_key or (os.getenv(cfg["key_env"]) if cfg["key_env"] else "ollama")
         if not key:
             raise LLMError(
@@ -144,6 +145,8 @@ class LLM:
                     raise LLMError(msg + " Wait a minute, or switch provider or model in the sidebar. "
                                          "Results already computed are cached.") from exc
                 self.usage.retries += 1
+                if self.on_retry:
+                    self.on_retry(f"{label} is busy or rate-limited. Retrying in {delay:.0f} s…")
                 time.sleep(delay)
                 delay *= 2
             except APIConnectionError as exc:

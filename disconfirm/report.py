@@ -18,26 +18,36 @@ def decision_log(
     overrides: int,
     questions: list[dict[str, str]],
     stats: dict[str, str],
+    predictions: dict[str, str] | None = None,
 ) -> str:
+    predictions = predictions or {}
     out = [
         f"# Decision log: {project}",
         f"_Generated {datetime.now():%Y-%m-%d %H:%M} with Disconfirm. Verdicts and rationales were written by the founder; "
         "the agent only proposed evidence._",
         "",
         "## Summary",
-        "| Hypothesis | Founder verdict | Supporting | Contradicting |",
-        "|---|---|---|---|",
+        "| Hypothesis | Gut call before evidence | Founder verdict | Supporting | Contradicting |",
+        "|---|---|---|---|---|",
     ]
     for h in hypotheses:
         ms = [m for m in mappings if m.hypothesis_id == h.id]
         v = verdicts.get(h.id)
-        out.append(f"| **{h.id}** {h.text} | {LABELS[v.label] if v else '—'} | "
+        p = predictions.get(h.id)
+        out.append(f"| **{h.id}** {h.text} | {LABELS[p] if p else '—'} | {LABELS[v.label] if v else '—'} | "
                    f"{sum(m.stance == 'supports' for m in ms)} | {sum(m.stance == 'contradicts' for m in ms)} |")
+    called = [h.id for h in hypotheses if h.id in predictions and h.id in verdicts]
+    if called:
+        changed = [hid for hid in called if predictions[hid] != verdicts[hid].label]
+        out += ["", f"The evidence changed the founder's mind on **{len(changed)} of {len(called)}** hypotheses "
+                    f"they called before seeing it" + (f" ({', '.join(changed)})." if changed else ".")]
     out += ["", f"The founder changed or rejected **{overrides}** of the agent's {len(res.mappings)} proposed evidence links.", ""]
 
     for h in hypotheses:
         v = verdicts.get(h.id)
         out += [f"## {h.id}: {h.text}", ""]
+        if h.id in predictions:
+            out += [f"**Gut call before seeing evidence:** {LABELS[predictions[h.id]]}", ""]
         if v:
             out += [f"**Verdict:** {LABELS[v.label]}", "", f"**Founder's reasoning:** {v.rationale}"]
             if v.change_my_mind:

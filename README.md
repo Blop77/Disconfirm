@@ -97,6 +97,7 @@ flowchart TD
 | Step | Who decides | Safeguard |
 |---|---|---|
 | Hypotheses | **Founder** approves (the agent can only draft) | Nothing runs before approval |
+| Gut call (optional) | **Founder** | Recorded before any evidence is shown and locked after. The decision log says whether the evidence changed the founder's mind. |
 | Evidence extraction | Agent | Quotes not found word-for-word in the transcript are **discarded and counted**. Line numbers come from code, not the model. Interviewer lines can't count as evidence. |
 | Evidence mapping | Agent proposes | Unknown IDs and labels are dropped. Contradicting evidence is shown first. A thin-evidence warning appears below 3 interviewees. |
 | Verdict | **Founder only** | The agent never pre-selects a verdict. A written rationale is required. "What would change your mind?" prompt. |
@@ -151,7 +152,7 @@ In the app, click **Try the sample**, then **Approve hypotheses**, then **Use sa
 <br>
 
 ```bash
-.venv/bin/pytest -q                                   # 17 offline tests, fake LLM, no key
+.venv/bin/pytest -q                                   # 19 offline tests (incl. a full app run), fake LLM, no key
 ```
 
 ```bash
@@ -189,7 +190,7 @@ docs/SUBMISSION.md      AI disclosure, time-saved report, human judgment, respon
 - **A verified quote can still be out of context.** Every quote shows its line number so you can check it.
 - **Five interviews aren't a market.** A thin-evidence warning appears below three interviewees.
 - **English, `Speaker: text` format.** The leading-question rules are English-only.
-- **Real transcripts contain personal data.** Get consent, remove names, or use Ollama so nothing leaves your machine.
+- **Real transcripts contain personal data.** Get consent, remove names, or use Ollama so nothing leaves your machine. Gemini's free tier may use your text to improve Google's products; uploaded interviews are never cached to disk by the app.
 
 More detail: [Responsible AI](docs/SUBMISSION.md#responsible-ai) · [AI Disclosure Statement](docs/SUBMISSION.md#ai-disclosure-statement). Built with AI assistance (Claude Code), as declared there. All sample data is synthetic.
 
