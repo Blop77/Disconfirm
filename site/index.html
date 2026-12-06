@@ -38,10 +38,12 @@ a{color:inherit;text-decoration:none}
 a.u{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2);transition:text-decoration-color .15s var(--ease)}
 a.u:hover{text-decoration-color:var(--text)}
 img,svg{display:block}
-:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+a:not(.btn):focus-visible{border-radius:4px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
 .i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .mono{font-family:var(--mono);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:16px;top:-48px;padding:8px 12px;border-radius:8px;background:var(--text);color:var(--bg);font-size:14px;z-index:60}
 .skip:focus{top:12px}
 
@@ -62,7 +64,7 @@ img,svg{display:block}
 .nav-links{display:flex;gap:4px;margin-left:auto;font-size:14px;color:var(--text-2)}
 .nav-links a{padding:8px 12px;border-radius:8px;transition:color .15s var(--ease),background-color .15s var(--ease)}
 .nav-links a:hover{color:var(--text);background:var(--surface)}
-.menu-btn{display:none;margin-left:auto;width:40px;height:40px;border-radius:8px;border:1px solid var(--line-2);background:transparent;color:var(--text);align-items:center;justify-content:center;cursor:pointer}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border-radius:8px;border:1px solid var(--line-2);background:transparent;color:var(--text);align-items:center;justify-content:center;cursor:pointer}
 .menu-btn .i{width:18px;height:18px}
 .menu{display:none}
 @media (max-width:960px){
@@ -139,10 +141,11 @@ mark{background:transparent;color:var(--text);text-decoration:underline;text-dec
 /* ---------- how ---------- */
 .steps-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
 .steps{list-style:none}
-.step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:32px 0;border-top:1px solid var(--line);transition:opacity .3s var(--ease)}
+.step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:32px 0;border-top:1px solid var(--line)}
+.step h3,.step p{transition:color .3s var(--ease)}
 .step:last-child{border-bottom:1px solid var(--line)}
-.js .step{opacity:.45}
-.js .step.on{opacity:1}
+.js .step:not(.on) h3{color:var(--text-2)}
+.js .step:not(.on) p{color:var(--muted)}
 .step .k{color:var(--muted);padding-top:4px}
 .step p{color:var(--text-2);font-size:15px;margin-top:4px}
 .step .by{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:var(--muted)}
@@ -162,7 +165,7 @@ mark{background:transparent;color:var(--text);text-decoration:underline;text-dec
 .choice{display:flex;gap:8px;flex-wrap:wrap}
 .choice span{padding:6px 12px;border-radius:8px;border:1px solid var(--line-2);font-size:14px;color:var(--text-2)}
 .choice span.sel{border-color:var(--text);color:var(--text);background:var(--raised)}
-@media (max-width:960px){.steps-wrap{grid-template-columns:1fr}.stage{display:none}.js .step{opacity:1}}
+@media (max-width:960px){.steps-wrap{grid-template-columns:1fr}.stage{display:none}.js .step:not(.on) h3{color:var(--text)}.js .step:not(.on) p{color:var(--text-2)}}
 
 /* ---------- evidence first ---------- */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
@@ -172,7 +175,7 @@ mark{background:transparent;color:var(--text);text-decoration:underline;text-dec
 .col-head .mono{color:var(--muted)}
 .q{display:block;width:100%;text-align:left;font:inherit;color:inherit;padding:16px;margin-top:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
 .q:hover{border-color:var(--line-2);background:#0E0E13}
-.q blockquote{margin-top:6px;font-size:15px;line-height:1.5}
+.q .qt{display:block;margin-top:6px;font-size:15px;line-height:1.5}
 .q .meta{display:block;margin-top:8px;color:var(--muted)}
 .q .meta .you{color:var(--text)}
 .empty{display:none;margin-top:8px;padding:16px;border-radius:8px;border:1px dashed var(--line-2);color:var(--muted);font-size:14px}
@@ -266,7 +269,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <h1 class="rise">Your interviews already said no. <span class="soft">You just didn't hear it.</span></h1>
+      <h1 class="rise">Your interviews already said no. <span class="soft">You just didn’t hear it.</span></h1>
       <p class="lede rise d1">Disconfirm reads your customer interviews on free AI models, pulls out word-for-word quotes, and shows you the evidence against your hypotheses first. Then it stops. Every verdict is yours.</p>
       <div class="ctas rise d2">
         <a class="btn primary" href="https://github.com/Blop77/Disconfirm#run-it">Run it free <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -291,7 +294,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
         <blockquote>“30 euros is a lot when my margin is four percent.”</blockquote>
         <div class="meta mono"><span>Marco, pizzeria · L16</span><span class="ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>found word-for-word</span></div>
       </div>
-      <div class="verdict"><span>Verdict on H3: owners would pay 30 EUR a month</span><span class="opts" aria-label="No verdict chosen yet"><span>Validated</span><span>Invalidated</span><span>Need more data</span></span></div>
+      <div class="verdict"><span>Verdict on H3: owners would pay 30 EUR a month</span><span class="opts" role="group" aria-label="Verdict options, none chosen yet"><span>Validated</span><span>Invalidated</span><span>Need more data</span></span></div>
     </figure>
   </div>
 </section>
@@ -300,13 +303,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 <section id="problem">
   <div class="wrap two">
     <div>
-      <h2>Founders don't lack interviews. <span class="soft">They lack the evidence they'd rather not see.</span></h2>
-      <p class="sub">Turning a stack of interview notes into honest decisions is slow, and it's tempting to remember the quotes that agree with you. Disconfirm is built against that bias instead of amplifying it.</p>
+      <h2>Founders don’t lack interviews. <span class="soft">They lack the evidence they’d rather not see.</span></h2>
+      <p class="sub">Turning a stack of interview notes into honest decisions is slow, and it’s tempting to remember the quotes that agree with you. Disconfirm is built against that bias instead of amplifying it.</p>
     </div>
     <ul class="rows">
-      <li><span class="k mono">1</span><div><h3>Synthesis is slow</h3><p>Re-reading every transcript, highlighting quotes, sorting them under each hypothesis. It's hours of work that gets skipped when you're busy.</p></div></li>
-      <li><span class="k mono">2</span><div><h3>"Yes" is louder than "no"</h3><p>Polite enthusiasm and hypothetical promises ("I'd buy it") stick. "It works fine for us" quietly disappears.</p></div></li>
-      <li><span class="k mono">3</span><div><h3>The questions lead the answers</h3><p>"Would you pay for this?" produces compliments, not evidence. Most founders never audit their own questions.</p></div></li>
+      <li><span class="k mono" aria-hidden="true">1</span><div><h3>Synthesis is slow</h3><p>Re-reading every transcript, highlighting quotes, sorting them under each hypothesis. It’s hours of work that gets skipped when you’re busy.</p></div></li>
+      <li><span class="k mono" aria-hidden="true">2</span><div><h3>“Yes” is louder than “no”</h3><p>Polite enthusiasm and hypothetical promises (“I’d buy it”) stick. “It works fine for us” quietly disappears.</p></div></li>
+      <li><span class="k mono" aria-hidden="true">3</span><div><h3>The questions lead the answers</h3><p>“Would you pay for this?” produces compliments, not evidence. Most founders never audit their own questions.</p></div></li>
     </ul>
   </div>
 </section>
@@ -317,10 +320,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
     <div class="head"><h2>Four steps. <span class="soft">Two of them are yours.</span></h2></div>
     <div class="steps-wrap">
       <ol class="steps">
-        <li class="step on" data-step="0"><span class="k mono">1</span><div><h3>Write what you believe</h3><p>Falsifiable hypotheses about the customer's problem, behaviour and willingness to pay. The agent can draft them; only you approve them. You can also log a gut call before seeing any evidence.</p><span class="by you mono">Checkpoint 1 · you approve</span></div></li>
-        <li class="step" data-step="1"><span class="k mono">2</span><div><h3>Add your interviews</h3><p>Plain text, Markdown or .vtt. One call per interview extracts observations, each tied to a quote.</p><span class="by mono">Agent</span></div></li>
-        <li class="step" data-step="2"><span class="k mono">3</span><div><h3>Code checks every quote</h3><p>If a quote isn't in your transcript word-for-word, it's thrown out and counted. Line numbers come from code, not the model.</p><span class="by mono">Deterministic, no AI</span></div></li>
-        <li class="step" data-step="3"><span class="k mono">4</span><div><h3>You give the verdict</h3><p>Flip or reject any link. Pick validated, invalidated or need more data, and write why. The agent never pre-selects an answer.</p><span class="by you mono">Checkpoint 2 · you decide</span></div></li>
+        <li class="step on" data-step="0"><span class="k mono" aria-hidden="true">1</span><div><h3>Write what you believe</h3><p>Falsifiable hypotheses about the customer’s problem, behaviour and willingness to pay. The agent can draft them; only you approve them. You can also log a gut call before seeing any evidence.</p><span class="by you mono">Checkpoint 1 · you approve</span></div></li>
+        <li class="step" data-step="1"><span class="k mono" aria-hidden="true">2</span><div><h3>Add your interviews</h3><p>Plain text, Markdown or .vtt. One call per interview extracts observations, each tied to a quote.</p><span class="by mono">Agent</span></div></li>
+        <li class="step" data-step="2"><span class="k mono" aria-hidden="true">3</span><div><h3>Code checks every quote</h3><p>If a quote isn’t in your transcript word-for-word, it’s thrown out and counted. Line numbers come from code, not the model.</p><span class="by mono">Deterministic, no AI</span></div></li>
+        <li class="step" data-step="3"><span class="k mono" aria-hidden="true">4</span><div><h3>You give the verdict</h3><p>Flip or reject any link. Pick validated, invalidated or need more data, and write why. The agent never pre-selects an answer.</p><span class="by you mono">Checkpoint 2 · you decide</span></div></li>
       </ol>
       <div class="stage" aria-hidden="true">
         <div class="panel on" data-panel="0">
@@ -361,23 +364,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
   <div class="wrap">
     <div class="head">
       <h2>Contradicting evidence goes on top. <span class="soft">The agent has no vote.</span></h2>
-      <p class="sub">Click any quote to override the agent's call, just like in the app. It moves to the other column, and your corrections are counted in the decision log.</p>
+      <p class="sub">Click any quote to override the agent’s call, just like in the app. It moves to the other column, and your corrections are counted in the decision log.</p>
     </div>
     <div class="split">
       <div class="col first" id="col-contra">
         <div class="col-head"><span class="stance">Against H1 · 3+ hours per week</span><span class="mono">shown first</span></div>
-        <button class="q" type="button" data-orig="contradicts"><span class="stance">Against</span><blockquote>“Maybe twenty minutes a week, checking that the swaps make sense.”</blockquote><span class="meta mono">Aicha, cafe · L6</span></button>
-        <button class="q" type="button" data-orig="contradicts"><span class="stance">Against</span><blockquote>“I write the schedule once a month, it takes fifteen minutes.”</blockquote><span class="meta mono">Lea, bakery · L6</span></button>
+        <button class="q" type="button" data-orig="contradicts"><span class="stance">Against</span><span class="qt">“Maybe twenty minutes a week, checking that the swaps make sense.”</span><span class="meta mono">Aicha, cafe · L6</span></button>
+        <button class="q" type="button" data-orig="contradicts"><span class="stance">Against</span><span class="qt">“I write the schedule once a month, it takes fifteen minutes.”</span><span class="meta mono">Lea, bakery · L6</span></button>
         <p class="empty">No contradicting quotes left. Are you sure?</p>
       </div>
       <div class="col" id="col-sup">
         <div class="col-head"><span class="stance for">For H1</span><span class="mono">shown second</span></div>
-        <button class="q" type="button" data-orig="supports"><span class="stance for">For</span><blockquote>“I'd say about four hours a week. Sometimes more in exam season.”</blockquote><span class="meta mono">Marco, pizzeria · L9</span></button>
-        <button class="q" type="button" data-orig="supports"><span class="stance for">For</span><blockquote>“I spend five to six hours a week just on shift stuff.”</blockquote><span class="meta mono">Tom, bistro · L5</span></button>
+        <button class="q" type="button" data-orig="supports"><span class="stance for">For</span><span class="qt">“I’d say about four hours a week. Sometimes more in exam season.”</span><span class="meta mono">Marco, pizzeria · L9</span></button>
+        <button class="q" type="button" data-orig="supports"><span class="stance for">For</span><span class="qt">“I spend five to six hours a week just on shift stuff.”</span><span class="meta mono">Tom, bistro · L5</span></button>
         <p class="empty">No supporting quotes left.</p>
       </div>
     </div>
-    <p class="note">All quotes on this page come from the project's synthetic sample interviews, written by the team for the demo. They are not real people.</p>
+    <p class="sr" aria-live="polite" id="live"></p>
+    <p class="note">All quotes on this page come from the project’s synthetic sample interviews, written by the team for the demo. They are not real people.</p>
   </div>
 </section>
 
@@ -391,11 +395,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
     <div class="results" role="table" aria-label="Evaluation results">
       <div class="tr th mono" role="row"><span role="columnheader">Measure</span><span role="columnheader">Gemini free tier<span class="sub-h">gemini-3.5-flash-lite</span></span><span role="columnheader">Ollama, on a laptop<span class="sub-h">llama3.1:8b, offline</span></span></div>
       <div class="tr" role="row"><span class="m" role="rowheader">Labelled evidence found<span class="mono">of 22</span></span>
-        <span role="cell"><span class="v">19–22</span><span class="range" style="--lo:19;--hi:22;--of:22"><i></i></span></span>
-        <span role="cell"><span class="v">16–18</span><span class="range" style="--lo:16;--hi:18;--of:22"><i></i></span></span></div>
+        <span role="cell"><span class="v">19–22</span><span class="range" aria-hidden="true" style="--lo:19;--hi:22;--of:22"><i></i></span></span>
+        <span role="cell"><span class="v">16–18</span><span class="range" aria-hidden="true" style="--lo:16;--hi:18;--of:22"><i></i></span></span></div>
       <div class="tr key" role="row"><span class="m" role="rowheader">Contradicting evidence found<span class="mono">of 11 · the evidence this tool exists for</span></span>
-        <span role="cell"><span class="v">9–11</span><span class="range" style="--lo:9;--hi:11;--of:11"><i></i></span></span>
-        <span role="cell"><span class="v">6–8</span><span class="range" style="--lo:6;--hi:8;--of:11"><i></i></span></span></div>
+        <span role="cell"><span class="v">9–11</span><span class="range" aria-hidden="true" style="--lo:9;--hi:11;--of:11"><i></i></span></span>
+        <span role="cell"><span class="v">6–8</span><span class="range" aria-hidden="true" style="--lo:6;--hi:8;--of:11"><i></i></span></span></div>
       <div class="tr" role="row"><span class="m" role="rowheader">Leading questions flagged<span class="mono">of 5</span></span>
         <span role="cell"><span class="v">5</span></span><span role="cell"><span class="v">5</span></span></div>
       <div class="tr" role="row"><span class="m" role="rowheader">Invented quotes shown<span class="mono">code drops anything not in the transcript</span></span>
@@ -414,8 +418,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
   <div class="wrap">
     <div class="head"><h2>Zero paid credits. <span class="soft">Runs offline if you need it to.</span></h2></div>
     <ul class="providers">
-      <li><h3>Gemini free tier</h3><span class="status tested mono">Tested · default</span><p>gemini-3.5-flash-lite through Google AI Studio's free tier, with retries and backoff when the provider is busy. Google may use free-tier text to improve its products, so keep it to anonymised notes.</p></li>
-      <li><h3>Groq free tier</h3><span class="status mono">Supported · not yet evaluated</span><p>Open-weight Llama models on Groq's free plan. Groq doesn't keep inference inputs by default.</p></li>
+      <li><h3>Gemini free tier</h3><span class="status tested mono">Tested · default</span><p>gemini-3.5-flash-lite through Google AI Studio’s free tier, with retries and backoff when the provider is busy. Google may use free-tier text to improve its products, so keep it to anonymised notes.</p></li>
+      <li><h3>Groq free tier</h3><span class="status mono">Supported · not yet evaluated</span><p>Open-weight Llama models on Groq’s free plan. Groq doesn’t keep inference inputs by default.</p></li>
       <li><h3>Ollama, fully local</h3><span class="status tested mono">Tested · offline</span><p>Open-weight models on your own machine, so sensitive interviews never leave your laptop. Slower, and it finds less contradicting evidence than Gemini.</p></li>
     </ul>
   </div>
@@ -424,14 +428,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 <!-- ================= LIMITS ================= -->
 <section id="limits">
   <div class="wrap">
-    <div class="head"><h2>What it won't do <span class="soft">for you.</span></h2></div>
+    <div class="head"><h2>What it won’t do <span class="soft">for you.</span></h2></div>
     <ul class="limits">
       <li><strong>It misses things</strong>Small free models overlook quotes. Skim your transcripts for anything critical.</li>
       <li><strong>A verified quote can still be out of context</strong>Every quote shows its line number so you can check.</li>
-      <li><strong>Five interviews aren't a market</strong>A thin-evidence warning appears below three interviewees.</li>
+      <li><strong>Five interviews aren’t a market</strong>A thin-evidence warning appears below three interviewees.</li>
       <li><strong>English, <code>Speaker: text</code> format</strong>Question rules are English-only.</li>
       <li><strong>Real transcripts hold personal data</strong>Get consent, remove names, or use local mode.</li>
-      <li><strong>It never decides</strong>That's the point.</li>
+      <li><strong>It never decides</strong>That’s the point.</li>
     </ul>
   </div>
 </section>
@@ -483,6 +487,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
       if (next !== q.dataset.orig) { var y = document.createElement("span"); y.className = "you"; y.textContent = " · overridden by you"; meta.append(y); }
       cols[next].insertBefore(q, cols[next].querySelector(".empty"));
       refreshEmpty();
+      document.getElementById("live").textContent = "Moved to " + (next === "supports" ? "for" : "against") + (next !== q.dataset.orig ? ", overridden by you" : ", back to the agent's call");
       q.focus({ preventScroll: true });
     }
     q.addEventListener("click", function () {
