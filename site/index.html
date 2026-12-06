@@ -6,292 +6,350 @@
 <title>Disconfirm</title>
 <meta name="description" content="A customer-discovery agent that shows founders the evidence against their own hypotheses first, and leaves every verdict to them. Runs on free models.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0B0B0F">
 <meta property="og:title" content="Disconfirm">
 <meta property="og:description" content="Your interviews said no. You just didn't hear it. A customer-discovery agent that shows the evidence against your hypotheses first.">
 <meta property="og:image" content="https://blop77.github.io/Disconfirm/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
-  --bg:#0B0B0F; --bg-2:#101016; --surface:#15151C; --surface-2:#1B1B24; --border:#26262F;
-  --text:#EDEDF2; --muted:#9A9AA8; --dim:#6B6B78;
-  --accent:#FF5A47; --accent-soft:rgba(255,90,71,.14); --good:#3DD68C; --good-soft:rgba(61,214,140,.12);
-  --radius:18px; --gutter:clamp(16px,4vw,40px); --max:1180px;
-  --serif:"Instrument Serif",Georgia,serif; --sans:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;
+  --bg:#0B0B0F; --surface:#121218; --raised:#1A1A22;
+  --line:rgba(237,237,242,.08); --line-2:rgba(237,237,242,.14);
+  --text:#EDEDF2; --text-2:#A3A3B0; --muted:#80808E;
+  --against:#FF5A47; --against-ink:#FF7A6A; --against-tint:rgba(255,90,71,.10);
+  --for:#3DD68C; --for-tint:rgba(61,214,140,.08);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --gutter:20px; --max:1200px;
 }
+@media (min-width:768px){:root{--gutter:40px}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px;scrollbar-color:#2A2A34 var(--bg)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(255,90,71,.32);color:var(--text)}
 a{color:inherit;text-decoration:none}
+a.u{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2);transition:text-decoration-color .15s var(--ease)}
+a.u:hover{text-decoration-color:var(--text)}
 img,svg{display:block}
-.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
-.serif{font-family:var(--serif);font-style:italic;font-weight:400}
-.tag{display:inline-flex;align-items:center;gap:.6em;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.tag::before{content:"";width:22px;height:1px;background:var(--accent)}
-.grain{pointer-events:none;position:fixed;inset:0;z-index:100;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:var(--mono);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:16px;top:-48px;padding:8px 12px;border-radius:8px;background:var(--text);color:var(--bg);font-size:14px;z-index:60}
+.skip:focus{top:12px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:10px;font-size:15px;font-weight:500;border:1px solid var(--line-2);background:var(--raised);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:#22222C;border-color:rgba(237,237,242,.22)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--text);border-color:var(--text);color:var(--bg);box-shadow:none}
+.btn.primary:hover{background:#fff}
+.btn.sm{height:36px;padding:0 14px;font-size:14px;border-radius:8px}
+.btn .i{transition:transform .15s var(--ease)}
+.btn:hover .i{transform:translateX(2px)}
 
 /* ---------- nav ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:14px 0;background:linear-gradient(var(--bg),rgba(11,11,15,.6) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
-.logo svg{width:26px;height:26px}
-.nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
-.nav-links a:hover{color:var(--text)}
-.pill{display:inline-flex;align-items:center;gap:.55em;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid var(--border);background:var(--surface);transition:border-color .3s,background .3s}
-.pill:hover{border-color:#3a3a46}
-.pill.primary{background:var(--accent);border-color:var(--accent);color:#120605}
-.pill.primary:hover{background:#ff6d5c}
-.pill .arr{transition:transform .3s}
-.pill:hover .arr{transform:translateX(3px)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(11,11,15,.94);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.nav-links{display:flex;gap:4px;margin-left:auto;font-size:14px;color:var(--text-2)}
+.nav-links a{padding:8px 12px;border-radius:8px;transition:color .15s var(--ease),background-color .15s var(--ease)}
+.nav-links a:hover{color:var(--text);background:var(--surface)}
+.menu-btn{display:none;margin-left:auto;width:40px;height:40px;border-radius:8px;border:1px solid var(--line-2);background:transparent;color:var(--text);align-items:center;justify-content:center;cursor:pointer}
+.menu-btn .i{width:18px;height:18px}
+.menu{display:none}
+@media (max-width:960px){
+  .nav-links{display:none}
+  .menu-btn{display:inline-flex}
+  .nav .btn{display:none}
+  .menu{position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px var(--gutter) 16px}
+  .menu.open{display:block}
+  .menu a{display:flex;align-items:center;height:44px;color:var(--text-2);border-bottom:1px solid var(--line);font-size:15px}
+  .menu a:last-child{border-bottom:0;color:var(--text)}
+}
 
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
-.hero-glow{position:absolute;width:900px;height:900px;left:50%;top:-260px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,90,71,.20),rgba(255,90,71,.05) 55%,transparent);filter:blur(10px);pointer-events:none}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 55% at 50% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 40%,#000 20%,transparent 75%);opacity:.35;pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(42px,6.4vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:600;margin:22px 0 0}
-.hero h1 .serif{display:block;font-size:1.04em;letter-spacing:-.01em;color:var(--accent);margin-top:.08em}
-.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
-.hero h1 .line > span{display:inline-block}
-.hero p.lede{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:520px;margin:26px 0 34px}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero-note{margin-top:22px;font-size:13px;color:var(--dim)}
-
-/* board mock */
-.board{position:relative;background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--border);border-radius:22px;padding:20px;box-shadow:0 40px 120px -40px rgba(255,90,71,.35),0 0 0 1px rgba(255,255,255,.02) inset}
-.board-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:12px;color:var(--muted)}
-.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#2c2c36}
-.hyp{padding:14px 16px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);font-size:14px;margin-bottom:14px}
-.hyp b{color:var(--accent);font-weight:600;margin-right:6px}
-.hyp .counts{display:flex;gap:14px;margin-top:8px;font-size:12px;color:var(--muted)}
-.hyp .counts span{display:inline-flex;align-items:center;gap:6px}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.dot.r{background:var(--accent)}.dot.g{background:var(--good)}
-.q{position:relative;padding:12px 14px 12px 16px;border-radius:12px;background:var(--bg-2);border:1px solid var(--border);margin-top:10px;font-size:13.5px}
-.q::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--accent)}
-.q.sup::before{background:var(--good)}
-.q em{font-style:normal;color:var(--text)}
-.q small{display:block;margin-top:6px;color:var(--dim);font-size:11.5px}
-.q .badge{display:block;margin-bottom:5px;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.q em{display:block}
-.col .empty{margin-top:12px;padding:16px;border-radius:12px;border:1px dashed #3a3a46;color:var(--dim);font-size:13px;display:none}
-.col .empty.show{display:block}
-.q.sup .badge{color:var(--good)}
-.verdict{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;border:1px dashed #3a3a46;font-size:13px;color:var(--muted)}
-.verdict .you{color:var(--text);font-weight:600}
-.cursor{width:7px;height:16px;background:var(--accent);display:inline-block;vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
+/* ---------- type ---------- */
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(44px,5vw,64px);line-height:1.04}
+h2{font-size:clamp(34px,4vw,52px);line-height:1.08;max-width:26ch}
+h1 .soft,h2 .soft{color:var(--text-2)}
+h1 .soft{display:block}
+h3{font-size:17px;font-weight:500;line-height:1.4;letter-spacing:-.005em}
+.lede{font-size:19px;line-height:1.55;color:var(--text-2);max-width:34rem}
+.sub{font-size:17px;line-height:1.6;color:var(--text-2);max-width:36rem;margin-top:20px}
 
 /* ---------- sections ---------- */
-section{position:relative;padding:clamp(80px,12vw,150px) 0}
-.h2{font-size:clamp(32px,4.4vw,58px);line-height:1.04;letter-spacing:-.03em;font-weight:600;margin-top:18px;max-width:900px}
-.h2 .serif{color:var(--accent)}
-.sub{color:var(--muted);font-size:18px;max-width:640px;margin-top:20px}
+section{padding:128px 0;border-top:1px solid var(--line)}
+@media (max-width:768px){section{padding:80px 0}}
+.head{margin-bottom:64px}
+@media (max-width:768px){.head{margin-bottom:40px}}
 
-/* problem */
-.problem{border-top:1px solid var(--border)}
-.bias{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
-.bias .c{padding:28px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border)}
-.bias .c .n{font-family:var(--serif);font-style:italic;font-size:44px;color:var(--dim);line-height:1}
-.bias .c h3{font-size:19px;margin:18px 0 8px;letter-spacing:-.01em}
-.bias .c p{color:var(--muted);font-size:15px}
+/* ---------- hero ---------- */
+.hero{border-top:0;padding:96px 0 112px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center}
+.hero .lede{margin:28px 0 36px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:1024px){.hero .wrap{grid-template-columns:1fr;gap:56px}.hero{padding:64px 0 80px}}
 
-/* steps (pinned on desktop) */
-.how{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.steps-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;margin-top:56px;align-items:start}
-.steps-list{display:flex;flex-direction:column;gap:6px}
-.step{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--border);opacity:.38;transition:opacity .4s}
-.step.on{opacity:1}
-.step .num{font-family:var(--serif);font-style:italic;font-size:40px;line-height:1;color:var(--accent)}
-.step h3{font-size:20px;letter-spacing:-.01em}
-.step p{color:var(--muted);font-size:15px;margin-top:6px}
-.step .who{display:inline-block;margin-top:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
-.step .who.human{border-color:rgba(255,90,71,.5);color:var(--accent);background:var(--accent-soft)}
-.stage{position:sticky;top:110px;height:440px;border-radius:22px;border:1px solid var(--border);background:var(--surface);overflow:hidden}
-.stage .panel{position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden}
-.stage .panel.on{opacity:1;visibility:visible}
-.stage .label{font-size:12px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
-.progress{position:absolute;left:0;top:0;height:3px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
-.field{padding:12px 14px;border-radius:12px;background:var(--bg-2);border:1px solid var(--border);font-size:14px;margin-top:8px}
-.btn-fake{align-self:flex-start;margin-top:18px;padding:10px 16px;border-radius:999px;background:var(--accent);color:#120605;font-weight:600;font-size:13px}
-.file{display:flex;justify-content:space-between;padding:10px 14px;border-radius:10px;background:var(--bg-2);border:1px solid var(--border);font-size:13.5px;margin-top:8px}
-.file span:last-child{color:var(--dim)}
-.check{color:var(--good)}
-.radio{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.radio span{padding:8px 12px;border-radius:999px;border:1px solid var(--border);font-size:13px;color:var(--muted)}
-.radio span.sel{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+/* the transcript, the one bright element */
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 64px -24px rgba(0,0,0,.7)}
+.doc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;padding:0 16px;border-bottom:1px solid var(--line);color:var(--muted)}
+.doc-head .file{display:flex;align-items:center;gap:8px;color:var(--text-2)}
+.lines{padding:12px 0;font-size:14px;line-height:22px}
+.ln{display:grid;grid-template-columns:40px minmax(0,1fr);padding:4px 16px 4px 8px}
+.ln .n{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;padding-right:16px;user-select:none;font-variant-numeric:tabular-nums}
+.ln .who{color:var(--muted)}
+.ln.ask{color:var(--text-2)}
+.ln.ask .flag{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:0 6px;border-radius:4px;border:1px solid var(--line-2);font-family:var(--mono);font-size:11px;line-height:18px;color:var(--text-2);vertical-align:1px;white-space:nowrap}
+.ln.ask .flag .i{width:12px;height:12px}
+.ln.hit{background:var(--against-tint);box-shadow:inset 2px 0 0 var(--against)}
+.ln.hit .n{color:var(--against-ink)}
+.ln.hit .who{color:var(--text-2)}
+mark{background:transparent;color:var(--text);text-decoration:underline;text-decoration-color:var(--against);text-decoration-thickness:2px;text-underline-offset:4px}
+.ev{margin:4px 16px 16px;padding:16px;border-radius:10px;border:1px solid rgba(255,90,71,.28);background:var(--bg)}
+.ev-top{display:flex;justify-content:space-between;gap:12px;color:var(--text-2)}
+.stance{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:20px;color:var(--text-2)}
+.stance::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--against)}
+.stance.for::before{background:var(--for)}
+.ev blockquote{margin-top:8px;font-size:15px;line-height:1.5}
+.ev .meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;color:var(--muted)}
+.ev .meta .ok{display:inline-flex;align-items:center;gap:4px;color:var(--for)}
+.ev .meta .ok .i{width:14px;height:14px}
+.verdict{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.opts{display:flex;gap:8px}
+.opts span{padding:4px 10px;border-radius:6px;border:1px solid var(--line-2);color:var(--text-2)}
+@media (max-width:640px){.ln.extra{display:none}.lines{font-size:13px}}
 
-/* split: contradicting first */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
-.col{padding:22px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);min-height:100%}
-.col h4{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-bottom:6px}
-.col.first{border-color:rgba(255,90,71,.45);box-shadow:0 30px 80px -50px rgba(255,90,71,.6)}
-.col .order{margin-left:auto;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.col.first .order{color:var(--accent)}
-.flip{cursor:pointer;user-select:none}
-.flip:hover{border-color:#3a3a46}
-.flip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.synthetic{margin-top:16px;font-size:12.5px;color:var(--dim)}
+/* ---------- problem ---------- */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.rows{list-style:none}
+.rows li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:24px 0;border-top:1px solid var(--line)}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows .k{color:var(--muted);padding-top:4px}
+.rows p{color:var(--text-2);font-size:15px;margin-top:4px}
+@media (max-width:960px){.two{grid-template-columns:1fr;gap:40px}}
 
-/* numbers */
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
-.num-card{padding:26px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);position:relative;overflow:hidden}
-.num-card .big{font-size:clamp(38px,4.4vw,56px);font-weight:600;letter-spacing:-.04em;line-height:1}
-.num-card .big small{font-size:.45em;color:var(--muted);font-weight:500;letter-spacing:0}
-.num-card p{color:var(--muted);font-size:14px;margin-top:12px}
-.caveat{margin-top:22px;padding:18px 20px;border-radius:14px;border:1px dashed #3a3a46;color:var(--muted);font-size:14px;max-width:900px}
-.caveat b{color:var(--text)}
+/* ---------- how ---------- */
+.steps-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.steps{list-style:none}
+.step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:32px 0;border-top:1px solid var(--line);transition:opacity .3s var(--ease)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.js .step{opacity:.45}
+.js .step.on{opacity:1}
+.step .k{color:var(--muted);padding-top:4px}
+.step p{color:var(--text-2);font-size:15px;margin-top:4px}
+.step .by{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:var(--muted)}
+.step .by.you{color:var(--text)}
+.step .by.you::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--text)}
+.stage{position:sticky;top:112px;height:440px;border-radius:16px;border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.panel{position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:center;gap:8px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
+.panel.on{opacity:1;visibility:visible;transition:opacity .3s var(--ease)}
+.panel .label{color:var(--muted);margin-bottom:8px}
+.field{padding:12px 14px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:14px;line-height:20px}
+.field .mono{color:var(--muted);margin-right:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 14px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:14px;line-height:20px}
+.row .r{display:inline-flex;align-items:center;gap:6px;flex:none;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.row .r.ok{color:var(--for)}
+.row .r.bad{color:var(--against-ink)}
+.fake{align-self:flex-start;margin-top:12px;height:36px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;border-radius:8px;background:var(--text);color:var(--bg);font-size:14px;font-weight:500}
+.choice{display:flex;gap:8px;flex-wrap:wrap}
+.choice span{padding:6px 12px;border-radius:8px;border:1px solid var(--line-2);font-size:14px;color:var(--text-2)}
+.choice span.sel{border-color:var(--text);color:var(--text);background:var(--raised)}
+@media (max-width:960px){.steps-wrap{grid-template-columns:1fr}.stage{display:none}.js .step{opacity:1}}
 
-/* frugal */
-.free{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
-.free .c{padding:28px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface)}
-.free .c .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--good)}
-.free .c .k.todo{color:var(--dim)}
-.free .c h3{font-size:20px;margin:14px 0 6px}
-.free .c p{color:var(--muted);font-size:15px}
+/* ---------- evidence first ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.col{padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.col.first{border-color:rgba(255,90,71,.28)}
+.col-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.col-head .mono{color:var(--muted)}
+.q{display:block;width:100%;text-align:left;font:inherit;color:inherit;padding:16px;margin-top:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.q:hover{border-color:var(--line-2);background:#0E0E13}
+.q blockquote{margin-top:6px;font-size:15px;line-height:1.5}
+.q .meta{display:block;margin-top:8px;color:var(--muted)}
+.q .meta .you{color:var(--text)}
+.empty{display:none;margin-top:8px;padding:16px;border-radius:8px;border:1px dashed var(--line-2);color:var(--muted);font-size:14px}
+.empty.show{display:block}
+.note{margin-top:20px;font-size:13px;color:var(--muted)}
+@media (max-width:768px){.split{grid-template-columns:1fr}}
 
-/* spotlight hover */
-.spot{position:relative;isolation:isolate}
-.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,90,71,.10),transparent 60%)}
-.spot:hover::after{opacity:1}
-
-/* limits + cta */
-.limits{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px;margin-top:44px}
-.limits li{list-style:none;padding:16px 0;border-top:1px solid var(--border);color:var(--muted);font-size:15px}
-.limits li b{color:var(--text);font-weight:600}
-.cta{text-align:center;border-top:1px solid var(--border);overflow:hidden}
-.cta .h2{margin:18px auto 0}
-.cta .hero-ctas{justify-content:center;margin-top:36px}
-footer{padding:40px 0;border-top:1px solid var(--border);color:var(--dim);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-/* ---------- responsive ---------- */
-@media (max-width:960px){
-  .hero .wrap,.steps-wrap{grid-template-columns:1fr}
-  .stage{display:none}
-  .step{opacity:1}
-  .nums{grid-template-columns:repeat(2,1fr)}
-  .bias,.free{grid-template-columns:1fr}
-  .nav-links{display:none}
+/* ---------- measured ---------- */
+.results{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.tr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:20px 24px;border-top:1px solid var(--line)}
+.tr:first-child{border-top:0}
+.tr.th{padding:14px 24px;color:var(--muted);background:var(--bg)}
+.tr.th .sub-h{display:block;color:var(--muted)}
+.tr .m{font-size:15px;color:var(--text-2)}
+.tr .m .mono{display:block;margin-top:2px;color:var(--muted)}
+.tr [role=cell]{display:block;min-width:0}
+.v{display:block;font-size:22px;line-height:28px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.v small{font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:4px}
+.tr.key .v{color:var(--against-ink)}
+.range{display:block;position:relative;height:4px;margin-top:10px;border-radius:2px;background:var(--line)}
+.range i{display:block;position:absolute;top:0;bottom:0;left:calc(var(--lo) / var(--of) * 100%);width:calc((var(--hi) - var(--lo)) / var(--of) * 100%);min-width:4px;border-radius:2px;background:var(--text-2)}
+.tr.key .range i{background:var(--against)}
+.caveat{margin-top:24px;max-width:48rem;font-size:14px;color:var(--text-2)}
+.caveat strong{color:var(--text);font-weight:500}
+@media (max-width:768px){
+  .tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px;padding:16px}
+  .tr .m{grid-column:1 / -1}
+  .tr.th{padding:12px 16px}
+  .tr.th > :first-child{display:none}
 }
-@media (max-width:640px){
-  .split,.limits,.nums{grid-template-columns:1fr}
-  .hero{padding-top:100px}
-  .board{padding:14px}
-  .nav .pill{padding:9px 14px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+
+/* ---------- equal access ---------- */
+.providers{list-style:none}
+.providers li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.6fr);gap:24px;padding:24px 0;border-top:1px solid var(--line);align-items:baseline}
+.providers li:last-child{border-bottom:1px solid var(--line)}
+.providers .status{display:inline-flex;align-items:center;gap:8px;color:var(--text-2)}
+.providers .status::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid var(--muted)}
+.providers .status.tested::before{background:var(--for);border-color:var(--for)}
+.providers p{font-size:15px;color:var(--text-2)}
+@media (max-width:768px){.providers li{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- limits ---------- */
+.limits{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}
+.limits li{padding:20px 0;border-top:1px solid var(--line);color:var(--text-2);font-size:15px}
+.limits li strong{display:block;color:var(--text);font-weight:500;margin-bottom:4px}
+.limits code{font-family:var(--mono);font-size:13px;color:var(--text)}
+@media (max-width:768px){.limits{grid-template-columns:1fr}}
+
+/* ---------- cta + footer ---------- */
+.cta{text-align:center}
+.cta h2{margin:0 auto}
+.cta .ctas{justify-content:center;margin-top:40px}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
+
+/* one entrance, hero only */
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise .5s var(--ease) both}
+  .rise.d1{animation-delay:.06s}.rise.d2{animation-delay:.12s}.rise.d3{animation-delay:.18s}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 }
 </style>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.33 2q2 0 3.67-1.33a1 1 0 0 1 1.6.8v9.33a1 1 0 0 1-.4.8A6 6 0 0 1 16 14c-3 0-5-2-8-2a6 6 0 0 0-4 1.53"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="Disconfirm home">
-      <img src="logo.svg" alt="" width="28" height="28">
-      Disconfirm
-    </a>
+    <a href="#top" class="logo" aria-label="Disconfirm home"><img src="logo.svg" alt="" width="24" height="24">Disconfirm</a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#evidence">Evidence first</a><a href="#numbers">Measured</a><a href="#limits">Limits</a>
     </nav>
-    <a class="pill magnetic" href="https://github.com/Blop77/Disconfirm">GitHub <span class="arr">→</span></a>
+    <a class="btn sm" href="https://github.com/Blop77/Disconfirm">GitHub</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
+  <nav class="menu" id="menu" aria-label="Sections">
+    <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#evidence">Evidence first</a><a href="#numbers">Measured</a><a href="#limits">Limits</a><a href="https://github.com/Blop77/Disconfirm">GitHub</a>
+  </nav>
 </header>
 
-<main id="top">
+<main id="main">
 <!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-grid" aria-hidden="true"></div>
+<section class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="tag hero-eyebrow">Customer-discovery agent · AI Agents for Founders, HETIC 2026</span>
-      <h1>
-        <span class="line"><span>Your interviews</span></span>
-        <span class="line"><span>already said no.</span></span>
-        <span class="line"><span class="serif">You just didn't hear it.</span></span>
-      </h1>
-      <p class="lede">Disconfirm reads your customer interviews, pulls out word-for-word quotes, and shows you the evidence <strong>against</strong> your hypotheses first. Then it stops. Every verdict is yours.</p>
-      <div class="hero-ctas">
-        <a class="pill primary magnetic" href="https://github.com/Blop77/Disconfirm#run-it">Run it free <span class="arr">→</span></a>
-        <a class="pill magnetic" href="#how">See how it works</a>
+      <h1 class="rise">Your interviews already said no. <span class="soft">You just didn't hear it.</span></h1>
+      <p class="lede rise d1">Disconfirm reads your customer interviews on free AI models, pulls out word-for-word quotes, and shows you the evidence against your hypotheses first. Then it stops. Every verdict is yours.</p>
+      <div class="ctas rise d2">
+        <a class="btn primary" href="https://github.com/Blop77/Disconfirm#run-it">Run it free <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="#how">How it works</a>
       </div>
-      <p class="hero-note">Runs on free models only: Gemini free tier, Groq free tier, or Ollama on your laptop.</p>
     </div>
 
-    <div class="board" aria-label="Example evidence board from the synthetic sample">
-      <div class="board-head"><div class="dots"><i></i><i></i><i></i></div><span>Evidence board · synthetic sample</span></div>
-      <div class="hyp b-item"><b>H3</b>Owners would pay 30 EUR per month for a tool that handles shift swaps.
-        <div class="counts"><span><i class="dot r"></i>Contradicting first</span><span><i class="dot g"></i>Supporting after</span></div>
+    <figure class="doc rise d3" aria-label="Example from the synthetic sample: a transcript line marked as evidence against hypothesis H3">
+      <div class="doc-head">
+        <span class="file mono"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>01_marco_pizzeria.txt</span>
+        <span class="mono">synthetic sample</span>
       </div>
-      <div class="q b-item"><span class="badge">Contradicts</span><em>"30 euros is a lot when my margin is four percent."</em><small>Marco, pizzeria · line 16 · verified quote</small></div>
-      <div class="q b-item"><span class="badge">Contradicts</span><em>"We stopped because staff didn't want to use it."</em><small>Sanjay, 2 restaurants · line 11 · verified quote</small></div>
-      <div class="q sup b-item"><span class="badge">Supports</span><em>"30 a month per site is nothing compared to one payroll mistake."</em><small>Sanjay, 2 restaurants · line 12 · verified quote</small></div>
-      <div class="verdict b-item"><span>Verdict</span><span class="you">Founder decides<span class="cursor" aria-hidden="true"></span></span></div>
-    </div>
+      <div class="lines">
+        <div class="ln ask extra"><span class="n">13</span><span><span class="who">Interviewer:</span> Wouldn't it be great if an app did all of that for you? <span class="flag"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg>leading</span></span></div>
+        <div class="ln extra"><span class="n">14</span><span><span class="who">Marco:</span> Yeah, sure, it would be nice.</span></div>
+        <div class="ln ask"><span class="n">15</span><span><span class="who">Interviewer:</span> Would you pay 30 euros a month for it? <span class="flag"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg>hypothetical</span></span></div>
+        <div class="ln hit"><span class="n">16</span><span><span class="who">Marco:</span> Maybe... I don't know. <mark>30 euros is a lot when my margin is four percent.</mark> I pay nothing for WhatsApp.</span></div>
+        <div class="ln extra"><span class="n">17</span><span><span class="who">Marco:</span> If it was free for a few months and I saw it actually saved time, then we could talk.</span></div>
+      </div>
+      <div class="ev">
+        <div class="ev-top"><span class="stance">Against H3</span><span class="mono">H3 · 2 against · 1 for</span></div>
+        <blockquote>“30 euros is a lot when my margin is four percent.”</blockquote>
+        <div class="meta mono"><span>Marco, pizzeria · L16</span><span class="ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>found word-for-word</span></div>
+      </div>
+      <div class="verdict"><span>Verdict on H3: owners would pay 30 EUR a month</span><span class="opts" aria-label="No verdict chosen yet"><span>Validated</span><span>Invalidated</span><span>Need more data</span></span></div>
+    </figure>
   </div>
 </section>
 
 <!-- ================= PROBLEM ================= -->
-<section class="problem" id="problem">
-  <div class="wrap">
-    <span class="tag reveal">01 / The problem</span>
-    <h2 class="h2 reveal">Founders don't lack interviews. <span class="serif">They lack the evidence they'd rather not see.</span></h2>
-    <p class="sub reveal">Turning a stack of interview notes into honest decisions is slow, and it's tempting to remember the quotes that agree with you. Disconfirm is built against that bias instead of amplifying it.</p>
-    <div class="bias">
-      <div class="c spot stagger"><div class="n">i.</div><h3>Synthesis is slow</h3><p>Re-reading every transcript, highlighting quotes, sorting them under each hypothesis. It's hours of work that gets skipped when you're busy.</p></div>
-      <div class="c spot stagger"><div class="n">ii.</div><h3>"Yes" is louder than "no"</h3><p>Polite enthusiasm and hypothetical promises ("I'd buy it") stick. "It works fine for us" quietly disappears.</p></div>
-      <div class="c spot stagger"><div class="n">iii.</div><h3>The questions lead the answers</h3><p>"Would you pay for this?" produces compliments, not evidence. Most founders never audit their own questions.</p></div>
+<section id="problem">
+  <div class="wrap two">
+    <div>
+      <h2>Founders don't lack interviews. <span class="soft">They lack the evidence they'd rather not see.</span></h2>
+      <p class="sub">Turning a stack of interview notes into honest decisions is slow, and it's tempting to remember the quotes that agree with you. Disconfirm is built against that bias instead of amplifying it.</p>
     </div>
+    <ul class="rows">
+      <li><span class="k mono">1</span><div><h3>Synthesis is slow</h3><p>Re-reading every transcript, highlighting quotes, sorting them under each hypothesis. It's hours of work that gets skipped when you're busy.</p></div></li>
+      <li><span class="k mono">2</span><div><h3>"Yes" is louder than "no"</h3><p>Polite enthusiasm and hypothetical promises ("I'd buy it") stick. "It works fine for us" quietly disappears.</p></div></li>
+      <li><span class="k mono">3</span><div><h3>The questions lead the answers</h3><p>"Would you pay for this?" produces compliments, not evidence. Most founders never audit their own questions.</p></div></li>
+    </ul>
   </div>
 </section>
 
 <!-- ================= HOW ================= -->
-<section class="how" id="how">
+<section id="how">
   <div class="wrap">
-    <span class="tag reveal">02 / How it works</span>
-    <h2 class="h2 reveal">Four steps. <span class="serif">Two of them are yours.</span></h2>
+    <div class="head"><h2>Four steps. <span class="soft">Two of them are yours.</span></h2></div>
     <div class="steps-wrap">
-      <div class="steps-list">
-        <div class="step on" data-step="0"><div class="num">01</div><div><h3>Write what you believe</h3><p>Falsifiable hypotheses about the customer's problem, behaviour and willingness to pay. The agent can draft them; only you approve them.</p><span class="who human">Checkpoint 1 · you approve</span></div></div>
-        <div class="step" data-step="1"><div class="num">02</div><div><h3>Add your interviews</h3><p>Plain text, Markdown or .vtt. One call per interview extracts observations, each tied to a quote.</p><span class="who">Agent</span></div></div>
-        <div class="step" data-step="2"><div class="num">03</div><div><h3>Code checks every quote</h3><p>If a quote isn't in your transcript word-for-word, it's thrown out and counted. Line numbers come from code, not the model.</p><span class="who">Deterministic, no AI</span></div></div>
-        <div class="step" data-step="3"><div class="num">04</div><div><h3>You give the verdict</h3><p>Flip or reject any link. Pick validated, invalidated or need more data, and write why. The agent never pre-selects an answer.</p><span class="who human">Checkpoint 2 · you decide</span></div></div>
-      </div>
+      <ol class="steps">
+        <li class="step on" data-step="0"><span class="k mono">1</span><div><h3>Write what you believe</h3><p>Falsifiable hypotheses about the customer's problem, behaviour and willingness to pay. The agent can draft them; only you approve them. You can also log a gut call before seeing any evidence.</p><span class="by you mono">Checkpoint 1 · you approve</span></div></li>
+        <li class="step" data-step="1"><span class="k mono">2</span><div><h3>Add your interviews</h3><p>Plain text, Markdown or .vtt. One call per interview extracts observations, each tied to a quote.</p><span class="by mono">Agent</span></div></li>
+        <li class="step" data-step="2"><span class="k mono">3</span><div><h3>Code checks every quote</h3><p>If a quote isn't in your transcript word-for-word, it's thrown out and counted. Line numbers come from code, not the model.</p><span class="by mono">Deterministic, no AI</span></div></li>
+        <li class="step" data-step="3"><span class="k mono">4</span><div><h3>You give the verdict</h3><p>Flip or reject any link. Pick validated, invalidated or need more data, and write why. The agent never pre-selects an answer.</p><span class="by you mono">Checkpoint 2 · you decide</span></div></li>
+      </ol>
       <div class="stage" aria-hidden="true">
-        <div class="progress"></div>
         <div class="panel on" data-panel="0">
-          <div class="label">Step 1 · Hypotheses</div>
-          <div class="field">H1 · Owners spend 3+ hours per week on last-minute shift changes.</div>
-          <div class="field">H2 · Coordinating swaps in group chats is painful.</div>
-          <div class="field">H3 · Owners would pay 30 EUR per month for a tool.</div>
-          <div class="btn-fake">Approve hypotheses →</div>
+          <div class="label mono">Step 1 · hypotheses</div>
+          <div class="field"><span class="mono">H1</span>Owners spend 3+ hours per week on last-minute shift changes</div>
+          <div class="field"><span class="mono">H2</span>Coordinating swaps in group chats is painful</div>
+          <div class="field"><span class="mono">H3</span>Owners would pay 30 EUR per month for a tool</div>
+          <div class="fake">Approve hypotheses <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></div>
         </div>
         <div class="panel" data-panel="1">
-          <div class="label">Step 2 · Interviews</div>
-          <div class="file"><span>01 marco pizzeria</span><span>316 words</span></div>
-          <div class="file"><span>02 aicha cafe</span><span>205 words</span></div>
-          <div class="file"><span>03 tom bistro</span><span>231 words</span></div>
-          <div class="file"><span>04 lea bakery</span><span>115 words</span></div>
-          <div class="file"><span>05 sanjay two restaurants</span><span>233 words</span></div>
+          <div class="label mono">Step 2 · interviews</div>
+          <div class="row"><span>01 marco pizzeria</span><span class="r">316 words</span></div>
+          <div class="row"><span>02 aicha cafe</span><span class="r">205 words</span></div>
+          <div class="row"><span>03 tom bistro</span><span class="r">231 words</span></div>
+          <div class="row"><span>04 lea bakery</span><span class="r">115 words</span></div>
+          <div class="row"><span>05 sanjay two restaurants</span><span class="r">233 words</span></div>
         </div>
         <div class="panel" data-panel="2">
-          <div class="label">Step 3 · Verification</div>
-          <div class="file"><span>"about four hours a week"</span><span class="check">✓ line 9</span></div>
-          <div class="file"><span>"It works fine. Everyone already has it…"</span><span class="check">✓ line 10</span></div>
-          <div class="file"><span>"I would happily pay 50 euros every month"</span><span style="color:var(--accent)">✗ not in transcript</span></div>
-          <div class="file"><span>"Would you pay 30 euros a month for it?"</span><span style="color:var(--accent)">⚑ leading question</span></div>
+          <div class="label mono">Step 3 · verification</div>
+          <div class="row"><span>“about four hours a week”</span><span class="r ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>L9</span></div>
+          <div class="row"><span>“It works fine. Everyone already has it…”</span><span class="r ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>L10</span></div>
+          <div class="row"><span>“I would happily pay 50 euros every month”</span><span class="r bad"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>not in transcript</span></div>
+          <div class="row"><span>“Would you pay 30 euros a month for it?”</span><span class="r"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg>leading question</span></div>
         </div>
         <div class="panel" data-panel="3">
-          <div class="label">Step 4 · Your verdict on H3</div>
-          <div class="radio"><span>Validated</span><span class="sel">Invalidated</span><span>Need more data</span></div>
+          <div class="label mono">Step 4 · your verdict on H3</div>
+          <div class="choice"><span>Validated</span><span class="sel">Invalidated</span><span>Need more data</span></div>
           <div class="field">Nobody committed to 30 EUR without hedging; two already pay for, or abandoned, a scheduling tool.</div>
-          <div class="field" style="color:var(--muted)">What would change my mind: three owners describing what they spend on the problem today.</div>
+          <div class="field" style="color:var(--text-2)">What would change my mind: three owners describing what they spend on the problem today.</div>
         </div>
       </div>
     </div>
@@ -301,80 +359,90 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <!-- ================= EVIDENCE FIRST ================= -->
 <section id="evidence">
   <div class="wrap">
-    <span class="tag reveal">03 / Evidence first, the bad news first</span>
-    <h2 class="h2 reveal">Contradicting evidence goes on top. <span class="serif">The agent has no vote.</span></h2>
-    <p class="sub reveal">Click any quote to override the agent's call, just like in the app. It moves to the other column. Your corrections are counted in the decision log.</p>
+    <div class="head">
+      <h2>Contradicting evidence goes on top. <span class="soft">The agent has no vote.</span></h2>
+      <p class="sub">Click any quote to override the agent's call, just like in the app. It moves to the other column, and your corrections are counted in the decision log.</p>
+    </div>
     <div class="split">
-      <div class="col first spot stagger" id="col-contra">
-        <h4><i class="dot r"></i>Contradicts H1 · "3+ hours per week" <span class="order">shown first</span></h4>
-        <div class="q flip" data-orig="contradicts" tabindex="0" role="button"><span class="badge">Contradicts</span><em>"Maybe twenty minutes a week, checking that the swaps make sense."</em><small>Aicha, cafe · line 6</small></div>
-        <div class="q flip" data-orig="contradicts" tabindex="0" role="button"><span class="badge">Contradicts</span><em>"I write the schedule once a month, it takes fifteen minutes."</em><small>Lea, bakery · line 6</small></div>
+      <div class="col first" id="col-contra">
+        <div class="col-head"><span class="stance">Against H1 · 3+ hours per week</span><span class="mono">shown first</span></div>
+        <button class="q" type="button" data-orig="contradicts"><span class="stance">Against</span><blockquote>“Maybe twenty minutes a week, checking that the swaps make sense.”</blockquote><span class="meta mono">Aicha, cafe · L6</span></button>
+        <button class="q" type="button" data-orig="contradicts"><span class="stance">Against</span><blockquote>“I write the schedule once a month, it takes fifteen minutes.”</blockquote><span class="meta mono">Lea, bakery · L6</span></button>
         <p class="empty">No contradicting quotes left. Are you sure?</p>
       </div>
-      <div class="col spot stagger" id="col-sup">
-        <h4><i class="dot g"></i>Supports H1 <span class="order">shown second</span></h4>
-        <div class="q sup flip" data-orig="supports" tabindex="0" role="button"><span class="badge">Supports</span><em>"I'd say about four hours a week. Sometimes more in exam season."</em><small>Marco, pizzeria · line 9</small></div>
-        <div class="q sup flip" data-orig="supports" tabindex="0" role="button"><span class="badge">Supports</span><em>"I spend five to six hours a week just on shift stuff."</em><small>Tom, bistro · line 5</small></div>
+      <div class="col" id="col-sup">
+        <div class="col-head"><span class="stance for">For H1</span><span class="mono">shown second</span></div>
+        <button class="q" type="button" data-orig="supports"><span class="stance for">For</span><blockquote>“I'd say about four hours a week. Sometimes more in exam season.”</blockquote><span class="meta mono">Marco, pizzeria · L9</span></button>
+        <button class="q" type="button" data-orig="supports"><span class="stance for">For</span><blockquote>“I spend five to six hours a week just on shift stuff.”</blockquote><span class="meta mono">Tom, bistro · L5</span></button>
         <p class="empty">No supporting quotes left.</p>
       </div>
     </div>
-    <p class="synthetic reveal">All quotes on this page come from the project's synthetic sample interviews, written by the team for the demo. They are not real people.</p>
+    <p class="note">All quotes on this page come from the project's synthetic sample interviews, written by the team for the demo. They are not real people.</p>
   </div>
 </section>
 
-<!-- ================= NUMBERS ================= -->
-<section id="numbers" class="how">
+<!-- ================= MEASURED ================= -->
+<section id="numbers">
   <div class="wrap">
-    <span class="tag reveal">04 / Measured, not claimed</span>
-    <h2 class="h2 reveal">We scored it against labelled evidence. <span class="serif">Then wrote down the caveats.</span></h2>
-    <div class="nums">
-      <div class="num-card spot stagger"><div class="big"><span class="count" data-from="0" data-to="19">19</span>–<span class="count" data-to="22">22</span><small>/22</small></div><p>labelled evidence items found, every one in the right direction (3 runs)</p></div>
-      <div class="num-card spot stagger"><div class="big"><span class="count" data-to="9">9</span>–<span class="count" data-to="11">11</span><small>/11</small></div><p>contradicting items surfaced. The first prompt found only 4.</p></div>
-      <div class="num-card spot stagger"><div class="big"><span class="count" data-to="0">0</span></div><p>invented quotes shown. Code drops anything not in the transcript.</p></div>
-      <div class="num-card spot stagger"><div class="big">~<span class="count" data-to="18">18</span><small>k tokens</small></div><p>per 5-interview analysis, 8–9 calls, on the Gemini API free tier</p></div>
+    <div class="head">
+      <h2>Scored against labelled evidence. <span class="soft">Caveats included.</span></h2>
+      <p class="sub">Three uncached runs per model on the 5 synthetic sample interviews, against 22 hand-labelled evidence items and 5 leading questions. Bars show the range across runs.</p>
     </div>
-    <div class="caveat reveal"><b>Read this before quoting the numbers:</b> they are in-sample. The prompts were revised after inspecting misses on this same small, synthetic set (5 interviews, 22 labelled items), and the same team wrote the interviews, labels and prompts. A holdout set and a timed manual baseline are still to come. Raw results are in <a href="https://github.com/Blop77/Disconfirm/tree/main/eval/results" style="text-decoration:underline">eval/results</a>.</div>
+    <div class="results" role="table" aria-label="Evaluation results">
+      <div class="tr th mono" role="row"><span role="columnheader">Measure</span><span role="columnheader">Gemini free tier<span class="sub-h">gemini-3.5-flash-lite</span></span><span role="columnheader">Ollama, on a laptop<span class="sub-h">llama3.1:8b, offline</span></span></div>
+      <div class="tr" role="row"><span class="m" role="rowheader">Labelled evidence found<span class="mono">of 22</span></span>
+        <span role="cell"><span class="v">19–22</span><span class="range" style="--lo:19;--hi:22;--of:22"><i></i></span></span>
+        <span role="cell"><span class="v">16–18</span><span class="range" style="--lo:16;--hi:18;--of:22"><i></i></span></span></div>
+      <div class="tr key" role="row"><span class="m" role="rowheader">Contradicting evidence found<span class="mono">of 11 · the evidence this tool exists for</span></span>
+        <span role="cell"><span class="v">9–11</span><span class="range" style="--lo:9;--hi:11;--of:11"><i></i></span></span>
+        <span role="cell"><span class="v">6–8</span><span class="range" style="--lo:6;--hi:8;--of:11"><i></i></span></span></div>
+      <div class="tr" role="row"><span class="m" role="rowheader">Leading questions flagged<span class="mono">of 5</span></span>
+        <span role="cell"><span class="v">5</span></span><span role="cell"><span class="v">5</span></span></div>
+      <div class="tr" role="row"><span class="m" role="rowheader">Invented quotes shown<span class="mono">code drops anything not in the transcript</span></span>
+        <span role="cell"><span class="v">0</span></span><span role="cell"><span class="v">0</span></span></div>
+      <div class="tr" role="row"><span class="m" role="rowheader">Tokens per analysis<span class="mono">8–9 model calls</span></span>
+        <span role="cell"><span class="v">17.5k–22.6k</span></span><span role="cell"><span class="v">13.8k–15.7k</span></span></div>
+      <div class="tr" role="row"><span class="m" role="rowheader">Time per analysis</span>
+        <span role="cell"><span class="v">38–57<small>s</small></span></span><span role="cell"><span class="v">257–313<small>s</small></span></span></div>
+    </div>
+    <p class="caveat"><strong>Read this before quoting the numbers.</strong> They are in-sample: the prompts were revised after inspecting misses on this same small, synthetic set, and the same team wrote the interviews, labels and prompts. The first prompt found only 4 of 11 contradicting items. A holdout set and a timed manual baseline are still to come. Raw results are in <a class="u" href="https://github.com/Blop77/Disconfirm/tree/main/eval/results">eval/results</a>.</p>
   </div>
 </section>
 
-<!-- ================= FRUGAL ================= -->
+<!-- ================= EQUAL ACCESS ================= -->
 <section>
   <div class="wrap">
-    <span class="tag reveal">05 / Equal access</span>
-    <h2 class="h2 reveal">Zero paid credits. <span class="serif">Runs offline if you need it to.</span></h2>
-    <div class="free">
-      <div class="c spot stagger"><span class="k">Tested · default</span><h3>Gemini free tier</h3><p>gemini-3.5-flash-lite through Google AI Studio's free tier, with retries and backoff when the provider is busy.</p></div>
-      <div class="c spot stagger"><span class="k todo">Supported · not yet evaluated</span><h3>Groq free tier</h3><p>Open-weight Llama and gpt-oss models served fast on Groq's free plan.</p></div>
-      <div class="c spot stagger"><span class="k todo">Supported · not yet evaluated</span><h3>Ollama, fully local</h3><p>Open-weight models on your own machine. Sensitive interviews never leave your laptop.</p></div>
-    </div>
+    <div class="head"><h2>Zero paid credits. <span class="soft">Runs offline if you need it to.</span></h2></div>
+    <ul class="providers">
+      <li><h3>Gemini free tier</h3><span class="status tested mono">Tested · default</span><p>gemini-3.5-flash-lite through Google AI Studio's free tier, with retries and backoff when the provider is busy. Google may use free-tier text to improve its products, so keep it to anonymised notes.</p></li>
+      <li><h3>Groq free tier</h3><span class="status mono">Supported · not yet evaluated</span><p>Open-weight Llama models on Groq's free plan. Groq doesn't keep inference inputs by default.</p></li>
+      <li><h3>Ollama, fully local</h3><span class="status tested mono">Tested · offline</span><p>Open-weight models on your own machine, so sensitive interviews never leave your laptop. Slower, and it finds less contradicting evidence than Gemini.</p></li>
+    </ul>
   </div>
 </section>
 
 <!-- ================= LIMITS ================= -->
-<section id="limits" class="how">
+<section id="limits">
   <div class="wrap">
-    <span class="tag reveal">06 / Honest limits</span>
-    <h2 class="h2 reveal">What it won't do <span class="serif">for you.</span></h2>
+    <div class="head"><h2>What it won't do <span class="soft">for you.</span></h2></div>
     <ul class="limits">
-      <li class="stagger"><b>It misses things.</b> Small free models overlook quotes. Skim your transcripts for anything critical.</li>
-      <li class="stagger"><b>A verified quote can still be out of context.</b> Every quote links to its line so you can check.</li>
-      <li class="stagger"><b>Five interviews aren't a market.</b> A thin-evidence warning appears below three interviewees.</li>
-      <li class="stagger"><b>English, <code>Speaker: text</code> format.</b> Question rules are English-only.</li>
-      <li class="stagger"><b>Real transcripts hold personal data.</b> Get consent, remove names, or use local mode.</li>
-      <li class="stagger"><b>It never decides.</b> That's the point.</li>
+      <li><strong>It misses things</strong>Small free models overlook quotes. Skim your transcripts for anything critical.</li>
+      <li><strong>A verified quote can still be out of context</strong>Every quote shows its line number so you can check.</li>
+      <li><strong>Five interviews aren't a market</strong>A thin-evidence warning appears below three interviewees.</li>
+      <li><strong>English, <code>Speaker: text</code> format</strong>Question rules are English-only.</li>
+      <li><strong>Real transcripts hold personal data</strong>Get consent, remove names, or use local mode.</li>
+      <li><strong>It never decides</strong>That's the point.</li>
     </ul>
   </div>
 </section>
 
 <!-- ================= CTA ================= -->
 <section class="cta">
-  <div class="hero-glow" aria-hidden="true" style="top:-120px"></div>
-  <div class="wrap" style="position:relative">
-    <span class="tag reveal" style="justify-content:center">Open source · free to run</span>
-    <h2 class="h2 reveal">Go find out <span class="serif">what your customers actually said.</span></h2>
-    <div class="hero-ctas reveal">
-      <a class="pill primary magnetic" href="https://github.com/Blop77/Disconfirm#run-it">Run it free <span class="arr">→</span></a>
-      <a class="pill magnetic" href="https://github.com/Blop77/Disconfirm">Star on GitHub</a>
+  <div class="wrap">
+    <h2>Go find out <span class="soft">what your customers actually said.</span></h2>
+    <div class="ctas">
+      <a class="btn primary" href="https://github.com/Blop77/Disconfirm#run-it">Run it free <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn" href="https://github.com/Blop77/Disconfirm">View on GitHub</a>
     </div>
   </div>
 </section>
@@ -382,139 +450,60 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>Disconfirm, built for the AI Agents for Founders Challenge (HETIC 2026). Built with AI assistance, as declared in the repo.</span>
-    <span>Sample data is synthetic.</span>
+    <span>Disconfirm, built for the AI Agents for Founders Challenge, HETIC 2026. Built with AI assistance, as declared in the repo.</span>
+    <span>Sample data is synthetic</span>
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 (function () {
-  // Overriding a quote works with or without motion: it's the same interaction as in the app.
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Mobile menu
+  var btn = document.querySelector(".menu-btn"), menu = document.getElementById("menu");
+  function setMenu(open) { menu.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); }
+  btn.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); btn.focus(); } });
+
+  // Overriding a quote: the same interaction as in the app
   var cols = { contradicts: document.getElementById("col-contra"), supports: document.getElementById("col-sup") };
   function refreshEmpty() {
-    Object.keys(cols).forEach(function (k) {
-      cols[k].querySelector(".empty").classList.toggle("show", !cols[k].querySelector(".q"));
-    });
+    Object.keys(cols).forEach(function (k) { cols[k].querySelector(".empty").classList.toggle("show", !cols[k].querySelector(".q")); });
   }
-  document.querySelectorAll(".flip").forEach(function (q) {
-    var small = q.querySelector("small"), base = small.textContent;
-    function place(stance) {
-      q.classList.toggle("sup", stance === "supports");
-      q.querySelector(".badge").textContent = stance === "supports" ? "Supports" : "Contradicts";
-      small.textContent = stance === q.dataset.orig ? base : base + " · overridden by you";
-      cols[stance].insertBefore(q, cols[stance].querySelector(".empty"));
+  document.querySelectorAll(".q").forEach(function (q) {
+    var meta = q.querySelector(".meta"), base = meta.textContent, stance = q.querySelector(".stance");
+    q.dataset.now = q.dataset.orig;
+    function place(next) {
+      q.dataset.now = next;
+      stance.classList.toggle("for", next === "supports");
+      stance.textContent = next === "supports" ? "For" : "Against";
+      meta.innerHTML = "";
+      meta.append(base);
+      if (next !== q.dataset.orig) { var y = document.createElement("span"); y.className = "you"; y.textContent = " · overridden by you"; meta.append(y); }
+      cols[next].insertBefore(q, cols[next].querySelector(".empty"));
       refreshEmpty();
+      q.focus({ preventScroll: true });
     }
-    function toggle() {
-      var next = q.classList.contains("sup") ? "contradicts" : "supports";
-      var motion = window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!motion) { place(next); q.focus(); return; }
-      gsap.to(q, { opacity: 0, y: -8, duration: .2, ease: "power2.in", onComplete: function () {
-        place(next); q.focus({ preventScroll: true });
-        gsap.fromTo(q, { opacity: 0, y: 14, scale: .97 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: "back.out(1.8)" });
-      } });
-    }
-    q.addEventListener("click", toggle);
-    q.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
-  });
-
-  // Cursor-tracking spotlight on cards (CSS variables only).
-  document.querySelectorAll(".spot").forEach(function (el) {
-    el.addEventListener("pointermove", function (e) {
-      var r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      el.style.setProperty("--my", (e.clientY - r.top) + "px");
+    q.addEventListener("click", function () {
+      var next = q.dataset.now === "supports" ? "contradicts" : "supports";
+      place(next);  // state first; the animation below is decoration and never gates it
+      if (!reduce && q.animate) q.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(.22,1,.36,1)" });
     });
   });
 
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!window.gsap || reduce) return; // static, fully readable page without motion
-  gsap.registerPlugin(ScrollTrigger);
-
-  // 1. Hero: masked line reveal, then the board assembles itself, bad news first.
-  var tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-  tl.from(".hero-eyebrow", { y: 16, opacity: 0, duration: .7 })
-    .from(".hero h1 .line > span", { yPercent: 110, duration: 1.1, stagger: .12 }, "-=.4")
-    .from(".hero .lede, .hero-ctas, .hero-note", { y: 24, opacity: 0, duration: .9, stagger: .1, ease: "power3.out" }, "-=.7")
-    .from(".board", { y: 60, opacity: 0, rotateX: 12, transformPerspective: 1200, duration: 1.2, ease: "expo.out" }, "-=1")
-    .from(".board .b-item", { y: 26, opacity: 0, duration: .7, stagger: .14, ease: "power3.out" }, "-=.7");
-
-  // Gentle float on the board, and a slow drift on the glow.
-  gsap.to(".board", { y: -10, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2 });
-  gsap.to(".hero .hero-glow", { yPercent: 30, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-
-  // 2. Section reveals.
-  gsap.utils.toArray(".reveal").forEach(function (el) {
-    gsap.from(el, { y: 44, opacity: 0, duration: 1, ease: "power3.out",
-      scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none reverse" } });
-  });
-
-  // 3. Staggered cards per group.
-  gsap.utils.toArray(".bias, .split, .nums, .free, .limits").forEach(function (group) {
-    gsap.from(group.querySelectorAll(".stagger"), { y: 40, opacity: 0, duration: .85, stagger: .12, ease: "power3.out",
-      scrollTrigger: { trigger: group, start: "top 80%", toggleActions: "play none none reverse" } });
-  });
-
-  // 4. Count-up numbers.
-  gsap.utils.toArray(".count").forEach(function (el) {
-    var to = parseFloat(el.dataset.to), obj = { v: 0 };
-    el.textContent = "0";
-    gsap.to(obj, { v: to, duration: 1.6, ease: "power2.out",
-      scrollTrigger: { trigger: el, start: "top 85%", once: true },
-      onUpdate: function () { el.textContent = Math.round(obj.v); } });
-  });
-
-  // 5. How it works: on desktop, pin the stage and scrub through the four steps.
-  var steps = gsap.utils.toArray(".step"), panels = gsap.utils.toArray(".stage .panel");
+  // How it works: the step crossing the middle of the screen drives the preview (desktop only)
+  var steps = document.querySelectorAll(".step"), panels = document.querySelectorAll(".panel");
   function show(i) {
     steps.forEach(function (s, k) { s.classList.toggle("on", k === i); });
-    panels.forEach(function (p, k) {
-      var on = k === i;
-      if (on && !p.classList.contains("on")) {
-        p.classList.add("on");
-        gsap.fromTo(p.children, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: .06, ease: "power3.out" });
-      } else if (!on) p.classList.remove("on");
-    });
+    panels.forEach(function (p, k) { p.classList.toggle("on", k === i); });
   }
-  ScrollTrigger.matchMedia({
-    "(min-width: 961px)": function () {
-      ScrollTrigger.create({
-        trigger: ".steps-wrap", start: "top 110px", end: "bottom 80%",
-        onUpdate: function (self) {
-          gsap.set(".stage .progress", { scaleX: self.progress });
-          show(Math.min(3, Math.floor(self.progress * 4)));
-        }
-      });
-    },
-    "(max-width: 960px)": function () {
-      // Mobile: the preview stage is hidden; steps simply slide in one by one.
-      gsap.from(steps, { x: -24, opacity: 0, duration: .7, stagger: .12, ease: "power3.out",
-        scrollTrigger: { trigger: ".steps-list", start: "top 80%" } });
-    }
-  });
-
-  // 6. Magnetic buttons (desktop pointers only).
-  if (window.matchMedia("(pointer: fine)").matches) {
-    document.querySelectorAll(".magnetic").forEach(function (btn) {
-      btn.addEventListener("mousemove", function (e) {
-        var r = btn.getBoundingClientRect();
-        gsap.to(btn, { x: (e.clientX - r.left - r.width / 2) * .25, y: (e.clientY - r.top - r.height / 2) * .3, duration: .3, ease: "power2.out" });
-      });
-      btn.addEventListener("mouseleave", function () { gsap.to(btn, { x: 0, y: 0, duration: .6, ease: "elastic.out(1, .4)" }); });
-    });
+  if ("IntersectionObserver" in window && window.matchMedia("(min-width: 961px)").matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) show(+e.target.dataset.step); });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    steps.forEach(function (s) { io.observe(s); });
   }
-
-  // 7. Navbar hides on scroll down, returns on scroll up.
-  var lastY = window.scrollY;
-  ScrollTrigger.create({ start: "top top", end: "max", onUpdate: function () {
-    var y = window.scrollY;
-    gsap.to(".nav", { yPercent: y > lastY && y > 120 ? -110 : 0, duration: .35, ease: "power2.out" });
-    lastY = y;
-  } });
-
-  window.addEventListener("load", function () { ScrollTrigger.refresh(); });
 })();
 </script>
 </body>

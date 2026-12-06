@@ -1,31 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Disconfirm logo">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1B1B24"/>
-      <stop offset="1" stop-color="#0B0B0F"/>
-    </linearGradient>
-    <radialGradient id="glow" cx=".35" cy=".3" r=".75">
-      <stop offset="0" stop-color="#FF5A47" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#FF5A47" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FF7A6A"/>
-      <stop offset="1" stop-color="#E8432F"/>
-    </linearGradient>
-    <clipPath id="lens"><circle cx="110" cy="110" r="52"/></clipPath>
-  </defs>
-  <rect width="256" height="256" rx="58" fill="url(#bg)"/>
-  <rect width="256" height="256" rx="58" fill="url(#glow)"/>
-  <rect x="1.5" y="1.5" width="253" height="253" rx="56.5" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="3"/>
+  <rect width="256" height="256" rx="56" fill="#15151C"/>
+  <rect x="2" y="2" width="252" height="252" rx="54" fill="none" stroke="#EDEDF2" stroke-opacity=".08" stroke-width="4"/>
   <!-- evidence inside the lens: against (ember) outweighs for (green) -->
+  <clipPath id="lens"><circle cx="110" cy="110" r="52"/></clipPath>
   <g clip-path="url(#lens)">
-    <rect x="58" y="58" width="104" height="104" fill="#101016"/>
-    <rect x="76" y="88" width="50" height="12" rx="6" fill="#FF5A47"/>
-    <rect x="132" y="88" width="14" height="12" rx="6" fill="#3DD68C"/>
-    <rect x="76" y="108" width="38" height="12" rx="6" fill="#FF5A47" opacity=".75"/>
-    <rect x="120" y="108" width="26" height="12" rx="6" fill="#3DD68C" opacity=".75"/>
-    <rect x="76" y="128" width="58" height="12" rx="6" fill="#FF5A47" opacity=".5"/>
+    <rect x="76" y="86" width="50" height="12" rx="6" fill="#FF5A47"/>
+    <rect x="132" y="86" width="14" height="12" rx="6" fill="#3DD68C"/>
+    <rect x="76" y="106" width="38" height="12" rx="6" fill="#FF5A47"/>
+    <rect x="120" y="106" width="26" height="12" rx="6" fill="#3DD68C"/>
+    <rect x="76" y="126" width="58" height="12" rx="6" fill="#FF5A47"/>
   </g>
-  <circle cx="110" cy="110" r="60" fill="none" stroke="url(#ring)" stroke-width="16"/>
-  <path d="M155 155l46 46" stroke="url(#ring)" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="110" cy="110" r="60" fill="none" stroke="#EDEDF2" stroke-width="16"/>
+  <path d="M155 155l46 46" stroke="#EDEDF2" stroke-width="22" stroke-linecap="round"/>
 </svg>

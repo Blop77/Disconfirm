@@ -39,7 +39,7 @@ Read this first. It tells you what has been built, what is still open, the decis
 - `tests/test_pipeline.py` (18 tests) and `tests/test_app.py` (a full `AppTest` run of the wizard): offline, fake LLM, all passing.
 - Optional **gut-call** step before analysis (locked afterwards); the decision log reports whether the evidence changed the founder's mind.
 - Disk cache is used for the synthetic sample only; uploaded interviews are never cached. Backoff shows a "retrying" toast.
-- `site/index.html`: GSAP landing page. Also `docs/assets/`: banner, logo, social card, screenshots.
+- `site/index.html`: static landing page, no GSAP (plain CSS plus a little vanilla JS for the quote override, the scroll-driven steps preview and the mobile menu). Also `docs/assets/`: banner, logo, social card, screenshots.
 - `tools/check-site-overlap.js`: browser layout check, described below.
 - `.claude/agents/`: the team's 8 hackathon subagents.
 
@@ -72,6 +72,7 @@ Read this first. It tells you what has been built, what is still open, the decis
 - **The agent never suggests a verdict.** A verdict without a written rationale can't be saved.
 - **Stop tuning prompts on `samples/shiftloop/`**: it is our test set, and more tuning would overfit. Use the holdout set for any further prompt work.
 - **Design system:** background `#0B0B0F`, surface `#15151C`, border `#26262F`, text `#EDEDF2`, muted `#9A9AA8`. Ember `#FF5A47` means contradicts or primary; green `#3DD68C` means supports. Fonts: Inter, plus Instrument Serif italic for accent words.
+  - **Landing page (since 2026-12-06):** ember means only "against" there; the primary button is off-white. Headlines are Instrument Serif roman (no italic), with the second sentence in secondary grey. JetBrains Mono is used only for line citations (`L16`) and figures. No eyebrows, glows, grain or looping motion.
 - **Git:** commit straight to `main` on top of the remote (never force-push). Each teammate commits under their own repo-local identity with their GitHub noreply email. Ishaan's commits end with the `Co-Authored-By` line; Faaz's (Faaz Khan Mohammad, `233754959+faazkhn@users.noreply.github.com`) have no trailer.
 
 ## Gotchas we hit
@@ -79,6 +80,7 @@ Read this first. It tells you what has been built, what is still open, the decis
 - **Streamlit does not reload imported modules.** After editing anything in `disconfirm/`, restart the server (`lsof -ti tcp:8501 -sTCP:LISTEN | xargs kill`). Otherwise the app silently runs old prompts.
 - **The LLM cache replays answers.** "Analysis time: cached" means 0 new tokens. Use `--no-cache` for real measurements.
 - **Grok ≠ Groq.** `GROQ_API_KEY` must be a Groq key (console.groq.com). A Grok/xAI key there gives a 401 and isn't allowed at runtime anyway.
+- **Headless Chrome with `--virtual-time-budget`** never fires `IntersectionObserver`, so the steps preview looks broken there. Test it in real time (a CDP script) instead.
 - **Animations in the in-app browser pane** run on a slow clock, so screenshots can catch mid-animation frames. Settle them (see the overlap tool) before judging layout.
 - **GitHub README SVGs** render via `<img>`: CSS animations play, but web fonts don't load and nothing can loop to blank. The banner plays once and holds.
 - **Rendering PNGs on this Mac:** `qlmanage` crops and zooms SVGs incorrectly. AppKit (`NSImage` → `NSBitmapImageRep`) via a small Swift script renders exact sizes.
@@ -138,3 +140,4 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
   - Uploaded interviews no longer hit the disk cache; the retry backoff shows a toast; added `tests/test_app.py` (full wizard via `AppTest`).
   - Filled the Gemini/Groq data-use terms in `docs/SUBMISSION.md`. Found the Gemini EEA clause that rules out hosting the demo on the free Gemini key.
   - Evaluated Ollama `llama3.1:8b` (3 runs). Results are in `eval/results/README.md`.
+  - Redesigned `site/` (unslop and impeccable passes): transcript-excerpt hero, Gemini-vs-Ollama results table, flat logo, GSAP removed. Overlap check: 0 overlaps and 0 overflow at 500 (headless minimum), 768, 1024, 1280 and 1440.
