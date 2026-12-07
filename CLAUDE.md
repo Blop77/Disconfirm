@@ -58,7 +58,7 @@ Read this first. It tells you what has been built, what is still open, the decis
 3. Evaluate **Groq** (needs a Groq key). Ollama: see `eval/results/README.md`.
 4. **Free hosted demo for judges.** Only the landing page is hosted, not the Streamlit app. Options: a Hugging Face Space or Streamlit Community Cloud with a pre-warmed sample cache, labelled "replayed run". Uploads are already kept off the disk cache.
    - ⚠️ **Don't host it on the free Gemini key.** Gemini's terms (checked 2026-12-06) say: "You may use only Paid Services when making API Clients available to users in the European Economic Area, Switzerland, or the United Kingdom." The judges are at a Paris school. Use a Groq key for the hosted app, or serve only the replayed sample run.
-5. **Submission writeup** (pitch-writer): the Devpost page is still to write. **Demo video: done** (`submission/disconfirm-demo.mp4`, 2:55); the user still has to watch it and upload it to YouTube or Vimeo. See `submission/video-work/NEXT.md`.
+5. **Submission writeup** (pitch-writer): the Devpost page is still to write. **Demo video: done** (`submission/disconfirm-demo.mp4`, 2:55); uploaded to YouTube as Unlisted on 2026-12-07: https://youtu.be/PMNwBKJ6c2I. See `submission/video-work/NEXT.md`.
 6. Fill the remaining `[TODO]`s in `docs/SUBMISSION.md`: AI tools list, code-review confirmation, provider free-tier rate limits on submission day. (Data-use terms are done.)
 7. **Upload `docs/assets/social-preview.png`** in repo Settings → General → Social preview. There's no API for it, so a human has to do it.
 8. Smaller items flagged by demo-tester:
@@ -154,3 +154,13 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
     - The user's local `openai/gpt-oss-20b` in LM Studio checked the subtitles and captions against the script and the measured facts, and found no issues.
   - **AI Disclosure** now lists ElevenLabs (video voiceover) and the local gpt-oss-20b (subtitle review).
   - **Local models on this Mac:** LM Studio serves `openai/gpt-oss-20b` at `localhost:1234` (OpenAI-compatible). Ollama has `gemma4` downloaded but isn't on `PATH`. The user wants local models used for help where they fit, such as text review, to save Claude usage.
+  - **Uploaded to YouTube (Unlisted):** https://youtu.be/PMNwBKJ6c2I
+    - Uploaded by Claude through Claude in Chrome.
+    - The extension can only send files under 10.4 MB, so a 9.9 MB 1080p two-pass encode was uploaded (`submission/Disconfirm-demo-HETIC-2026.mp4`, gitignored). A frame comparison showed it indistinguishable from the 25 MB master.
+    - Settings:
+      - title and description from `submission/youtube.md`;
+      - not made for kids;
+      - YouTube's "AI use" question answered **Yes** (the voiceover is an AI voice);
+      - language English (US);
+      - English subtitles uploaded from the `.srt`.
+    - The link was checked while signed out: oEmbed and the watch page both return 200.

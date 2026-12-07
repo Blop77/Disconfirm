@@ -17,9 +17,12 @@
   - The user's local `openai/gpt-oss-20b` (LM Studio) checked the subtitles and captions against the script and the measured facts. It found no number mismatches, no time-saved claims, and no timing problems: every cue lasts 0.5–5 s with no overlaps.
 - **AI Disclosure** (`docs/SUBMISSION.md`) now lists ElevenLabs and the local gpt-oss-20b review.
 
+## Uploaded
+- YouTube, Unlisted: https://youtu.be/PMNwBKJ6c2I. Uploaded 2026-12-07 by Claude via Claude in Chrome, with the user's go-ahead, as a 9.9 MB 1080p encode.
+
 ## Left for the user
-- Watch the whole video once with sound.
-- Upload it to YouTube (Unlisted or Public) or Vimeo, and put the link on Devpost. Claude doesn't upload.
+- Watch it once with sound on YouTube.
+- Put the link on the Devpost page.
 - The video files aren't committed to git: the MP4 is 25 MB and the voiceover MP3s are excluded on purpose.
 
 ## Optional polish

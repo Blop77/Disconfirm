@@ -1,5 +1,7 @@
 # Submission sections (required by the challenge)
 
+**Demo video (≤3 min, shows both checkpoints):** https://youtu.be/PMNwBKJ6c2I (YouTube, Unlisted, uploaded 2026-12-07)
+
 > Items marked `[TODO]` must be filled with **real, measured** values before submitting. Do not estimate them from this file.
 
 ## AI Disclosure Statement
