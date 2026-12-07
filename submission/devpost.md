@@ -1,0 +1,120 @@
+## Inspiration
+
+Founders interview customers to test their assumptions, then re-read the notes and remember the quotes that agree with them. A generic AI summary can make this worse: it smooths over the objections and suggests what to do.
+
+We wanted an agent that does the slow part, finding and sorting quotes, shows the evidence **against** the founder first, and leaves every decision to the founder.
+
+## What it does
+
+**The user:** a first-time founder with 5 interview transcripts and 3 beliefs about their customers, deciding whether to keep going.
+
+1. **Checkpoint 1.** The founder writes hypotheses (or asks the agent to draft them). Nothing runs until they approve.
+2. **Gut call (optional).** A verdict per hypothesis *before* any evidence. It locks when analysis starts.
+3. **Verified evidence.** The agent extracts quotes. **Code checks each one word-for-word** against the transcript and computes its line number. Invented quotes are dropped and counted.
+4. **Evidence board.** Contradicting quotes first, then supporting. The founder's own leading questions ("Would you pay 30 euros a month?") are flagged with a rewrite.
+5. **Checkpoint 2.** The founder flips or rejects any link, picks a verdict and **must write why**. The agent never proposes a verdict.
+6. **Output.** A Markdown decision log (verdicts, reasons, quotes, overrides, whether the gut call changed) and a next-interview guide checked by the same leading-question rules.
+
+The demo uses ShiftLoop: a **synthetic** startup with 5 **synthetic** interviews written by our team.
+
+## How we built it
+
+**See the architecture diagram in the image gallery.** Compact flow:
+
+```
+Idea + customer --(LLM, optional)--> draft hypotheses
+  -> CHECKPOINT 1: founder approves   [+ gut call, locked]
+  -> 1 LLM call per interview: extract quotes + interviewer questions
+  -> verify.py (no LLM): verbatim check, line numbers, regex question rules
+  -> 1 LLM call per hypothesis: supports / contradicts
+  -> CHECKPOINT 2: founder overrides links, writes verdict + reason
+  -> 1 LLM call: next-interview guide -> decision log (.md)
+```
+
+Python, Streamlit, pydantic, RapidFuzz, and the `openai` SDK pointed at OpenAI-compatible endpoints (Gemini, Groq, Ollama). No database. Retries on 429, 503 and timeouts with a visible notice; JSON repair; unknown IDs dropped. 23 offline tests with a fake LLM, including a full wizard run. `eval/run_eval.py` scores the agent against 22 hand-labelled evidence items and 5 leading questions.
+
+## Human Judgment by design
+
+| The agent does | The founder decides | Why |
+|---|---|---|
+| Drafts hypotheses, if asked | Which to test (Checkpoint 1) | The founder owns the question |
+| Finds, verifies and links quotes | Each link's relevance and direction | The model errs; overrides are counted |
+| Nothing | The verdict and a written reason (Checkpoint 2) | A suggested verdict would anchor the founder |
+| Flags the founder's leading questions | How to interview next | "Would you pay?" gets polite answers, not evidence |
+
+Contradicting evidence comes first because founders look for confirmation. The locked gut call lets the log show whether the founder actually updated (in the demo: "the evidence changed the founder's mind on 2 of 3").
+
+## AI Disclosure Statement
+
+| Tool | Provider | Role | Plan | Per run |
+|---|---|---|---|---|
+| `gemini-3.5-flash-lite` | Google AI Studio | **Runtime (default):** draft, extract, map, guide | Free tier | Measured: 8–9 calls, 17.5k–22.6k tokens (analysis); +1 call, ~0.8k tokens (guide) |
+| `llama-3.3-70b-versatile` | Groq | Runtime alternative | Free tier | **Supported, not evaluated** |
+| `llama3.1:8b` | Ollama, local | Runtime, offline | Free, open-weight | Measured: 8 calls, 13.8k–15.7k tokens |
+| Claude Code | Anthropic | Building: code, tests, synthetic data, docs, demo video | Not runtime | n/a |
+| ElevenLabs | ElevenLabs | Demo video AI voiceover | Free tier, not runtime | n/a |
+| `gpt-oss-20b` | LM Studio, local | Reviewed video subtitles, drafted text | Open-weight, not runtime | n/a |
+| Playwright, ffmpeg | Open source | Recorded and edited the video (not AI) | Free | n/a |
+
+[TODO: teammates to list any other AI tools they used]
+
+No paid credits or plans at runtime. Quote verification and question detection are plain code.
+
+## Time-Saved Report
+
+**Task:** turn 5 interviews and 3 hypotheses into a verdict per hypothesis, backed by supporting and contradicting quotes.
+
+- **Before:** re-read every transcript, highlight, sort quotes under each hypothesis, decide.
+- **After:** approve hypotheses, review proposed evidence, override mistakes, decide.
+
+**Method:** at least 3 people, timed, do the manual synthesis on the same 5 synthetic interviews, then the same task with Disconfirm, review included. We will report every individual time and flag the learning effect of doing the task twice.
+
+**Measured time saving: [PENDING — timed baseline with ≥3 people in progress; will be added before the deadline]**
+
+**Agent time only (not a saving):** 38–57 s of analysis on the Gemini free tier, 3 uncached runs. Founder review time is extra.
+
+**Quality check:** over those runs the agent found 19–22 of 22 labelled items, all in the right direction, including 9–11 of 11 contradicting ones, and showed 0 invented quotes. **In-sample:** we tuned the prompts on this small synthetic set.
+
+## Responsible AI
+
+- **Data:** only what the founder uploads; the sample is synthetic. No database. **Uploaded interviews are never written to disk**: the cache only replays the untouched sample, and a test checks it.
+- **Privacy:** on Gemini's free tier, Google may use prompts to improve its products, and human reviewers may read them (outside the EEA, Switzerland and the UK). Use it for the sample or anonymised notes only. For real interviews, use Groq with Zero Data Retention or Ollama (nothing leaves the machine). Get consent; remove names.
+- **Limitations:** it misses evidence. Up to 8–13 of 28–35 judged links were off-topic per our labels, mostly where two hypotheses overlap. A verified quote proves the words exist, not their context, so every quote shows its line. English, `Speaker: text` transcripts only.
+- **Bias:** loud interviewees may weigh more. Every quote names its interviewee, and the board warns when fewer than 3 interviewees mention a hypothesis.
+- **Failures:** rate limits trigger retries, then a clear message and the option to switch provider or run locally. Ollama works offline but finds less: evidence 16–18/22, contradicting 6–8/11, 257–313 s.
+
+## Challenges we ran into
+
+- **Our first prompt found 4 of 11 contradicting items.** A rewrite reached 9–11 (in-sample).
+- **Over-linking:** the next version made 89 links from 32 quotes. A "stay on topic" rule roughly halved links; recall held.
+- **Availability:** `gemini-2.5-flash` returned 404 on our free key; larger models hit 503s and timeouts. We pinned flash-lite and added retries.
+- **Leaks we caught:** three paths could cache a founder's text to disk. Fixed, with regression tests.
+- **Hosting:** Gemini's terms require paid services for apps offered to EEA users, so we did not host the app on our free key.
+
+## Accomplishments we're proud of
+
+- 0 invented quotes reached the founder across 6 measured runs (3 Gemini, 3 Ollama): the verifier drops any quote it can't find word-for-word.
+- An agent with no vote, by design.
+- €0 runtime, with an offline mode.
+- We published our weak first result and Ollama's lower recall alongside the good numbers.
+
+## What we learned
+
+- Check facts in code; don't ask the model to be honest.
+- Models don't surface contradicting evidence unless you ask, then measure.
+- Free tiers differ a lot in what they do with your data.
+
+## What's next
+
+1. The timed baseline (≥3 people).
+2. A holdout set labelled by a teammate who hasn't seen the prompts.
+3. Evaluate Groq.
+4. A free hosted demo on a Groq key, or a labelled replay of the sample.
+5. Leading-question rules beyond English.
+
+## Links
+
+- **Demo video:** https://youtu.be/PMNwBKJ6c2I
+- **Code:** https://github.com/Blop77/Disconfirm
+- **Landing page:** https://blop77.github.io/Disconfirm/
+- **Run the app:** locally, with one free key (Gemini or Groq) or Ollama with no key. See "Run it in 2 minutes" in the README. There is no hosted app.

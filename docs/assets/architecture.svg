@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1280" width="1920" height="1280">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9A9AA8"/>
+    </marker>
+    <style>
+      .t{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#EDEDF2}
+      .m{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#9A9AA8}
+      .s{font-family:Georgia,serif;font-style:italic}
+      .box{fill:#15151C;stroke:#26262F;stroke-width:2}
+      .human{fill:#2A1512;stroke:#FF5A47;stroke-width:3}
+      .code{fill:#10231A;stroke:#3DD68C;stroke-width:3}
+      .ln{stroke:#9A9AA8;stroke-width:3;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1920" height="1280" fill="#0B0B0F"/>
+  <text x="90" y="110" class="t" font-size="54" font-weight="700">Disconfirm: architecture</text>
+  <text x="90" y="160" class="m" font-size="26">One Streamlit app · free models only · every verdict comes from the founder</text>
+
+  <!-- legend -->
+  <g transform="translate(1180 82)" font-size="22">
+    <rect width="30" height="22" rx="5" class="human"/><text x="44" y="18" class="m">Human checkpoint</text>
+    <rect y="38" width="30" height="22" rx="5" class="code"/><text x="44" y="56" class="m">Deterministic code (no AI)</text>
+    <rect x="360" width="30" height="22" rx="5" class="box"/><text x="404" y="18" class="m">LLM step (free model)</text>
+  </g>
+
+  <!-- row 1 -->
+  <g font-size="26">
+    <rect x="90" y="250" width="330" height="150" rx="18" class="box"/>
+    <text x="115" y="300" class="t" font-weight="600">Idea + customer</text>
+    <text x="115" y="340" class="m" font-size="22">LLM can draft hypotheses</text>
+    <text x="115" y="372" class="m" font-size="22">(1 call, optional)</text>
+
+    <rect x="510" y="250" width="380" height="150" rx="18" class="human"/>
+    <text x="535" y="300" class="t" font-weight="700">Checkpoint 1</text>
+    <text x="535" y="340" class="m" font-size="22">Founder edits &amp; approves the</text>
+    <text x="535" y="372" class="m" font-size="22">hypotheses. Nothing runs first.</text>
+
+    <rect x="980" y="250" width="380" height="150" rx="18" class="human"/>
+    <text x="1005" y="300" class="t" font-weight="700">Gut call (optional)</text>
+    <text x="1005" y="340" class="m" font-size="22">Founder predicts each verdict;</text>
+    <text x="1005" y="372" class="m" font-size="22">locked once evidence is shown</text>
+
+    <rect x="1450" y="250" width="380" height="150" rx="18" class="box"/>
+    <text x="1475" y="300" class="t" font-weight="600">Interviews in</text>
+    <text x="1475" y="340" class="m" font-size="22">.txt / .md / .vtt  ·  uploads are</text>
+    <text x="1475" y="372" class="m" font-size="22">never written to disk</text>
+  </g>
+  <path d="M420 325H500" class="ln"/><path d="M890 325H970" class="ln"/><path d="M1360 325H1440" class="ln"/>
+  <path d="M1640 400V470H255V530" class="ln"/>
+
+  <!-- row 2 -->
+  <g font-size="26">
+    <rect x="90" y="540" width="420" height="190" rx="18" class="box"/>
+    <text x="115" y="590" class="t" font-weight="600">Extract (1 LLM call / interview)</text>
+    <text x="115" y="630" class="m" font-size="22">observations + quotes,</text>
+    <text x="115" y="662" class="m" font-size="22">the founder's leading questions</text>
+    <text x="115" y="704" class="m" font-size="22">llm.py: retries · JSON repair</text>
+
+    <rect x="600" y="540" width="420" height="190" rx="18" class="code"/>
+    <text x="625" y="590" class="t" font-weight="700">verify.py (no AI)</text>
+    <text x="625" y="630" class="m" font-size="22">quote must exist word-for-word,</text>
+    <text x="625" y="662" class="m" font-size="22">else dropped &amp; counted · line numbers</text>
+    <text x="625" y="694" class="m" font-size="22">from code · rule-based question check</text>
+
+    <rect x="1110" y="540" width="330" height="190" rx="18" class="box"/>
+    <text x="1135" y="590" class="t" font-weight="600">Map (1 call / hypothesis)</text>
+    <text x="1135" y="630" class="m" font-size="22">supports · contradicts ·</text>
+    <text x="1135" y="662" class="m" font-size="22">irrelevant, with a reason</text>
+
+    <rect x="1530" y="540" width="300" height="190" rx="18" class="box"/>
+    <text x="1555" y="590" class="t" font-weight="600">Evidence board</text>
+    <text x="1555" y="630" class="m" font-size="22">contradicting first ·</text>
+    <text x="1555" y="662" class="m" font-size="22">thin-evidence warning</text>
+  </g>
+  <path d="M510 635H590" class="ln"/><path d="M1020 635H1100" class="ln"/><path d="M1440 635H1520" class="ln"/>
+  <path d="M1680 730V800H700V860" class="ln"/>
+
+  <!-- row 3 -->
+  <g font-size="26">
+    <rect x="300" y="870" width="800" height="190" rx="18" class="human"/>
+    <text x="330" y="922" class="t" font-weight="700">Checkpoint 2: the founder decides</text>
+    <text x="330" y="964" class="m" font-size="23">Overrides any link (counted). Picks Validated /</text>
+    <text x="330" y="998" class="m" font-size="23">Invalidated / Need more data. Reason required.</text>
+    <text x="330" y="1034" class="s" font-size="26" fill="#FF5A47">The agent has no vote.</text>
+
+    <rect x="1190" y="870" width="640" height="190" rx="18" class="box"/>
+    <text x="1215" y="922" class="t" font-weight="600">Decision log + next-interview guide</text>
+    <text x="1215" y="964" class="m" font-size="23">Markdown export: "evidence changed my mind"</text>
+    <text x="1215" y="998" class="m" font-size="23">guide: 1 call, its questions re-checked by the</text>
+    <text x="1215" y="1030" class="m" font-size="23">same leading-question rules</text>
+  </g>
+  <path d="M1100 965H1180" class="ln"/>
+
+  <polygon points="510,325 494,316 494,334" fill="#9A9AA8"/>
+  <polygon points="980,325 964,316 964,334" fill="#9A9AA8"/>
+  <polygon points="1450,325 1434,316 1434,334" fill="#9A9AA8"/>
+  <polygon points="255,540 246,524 264,524" fill="#9A9AA8"/>
+  <polygon points="600,635 584,626 584,644" fill="#9A9AA8"/>
+  <polygon points="1110,635 1094,626 1094,644" fill="#9A9AA8"/>
+  <polygon points="1530,635 1514,626 1514,644" fill="#9A9AA8"/>
+  <polygon points="700,870 691,854 709,854" fill="#9A9AA8"/>
+  <polygon points="1190,965 1174,956 1174,974" fill="#9A9AA8"/>
+
+  <!-- footer -->
+  <text x="90" y="1150" class="m" font-size="24">Free models: Gemini free tier (gemini-3.5-flash-lite, tested, 8–9 calls / 17.5k–22.6k tokens per analysis) · Groq free tier (supported) · Ollama llama3.1:8b (local, offline)</text>
+  <text x="90" y="1192" class="m" font-size="24">Measured on 5 synthetic interviews, in-sample: 19–22/22 evidence · 9–11/11 contradicting · 0 invented quotes shown</text>
+</svg>

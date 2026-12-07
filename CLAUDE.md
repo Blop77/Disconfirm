@@ -164,3 +164,8 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
       - language English (US);
       - English subtitles uploaded from the `.srt`.
     - The link was checked while signed out: oEmbed and the watch page both return 200.
+  - **Devpost entry filled (draft, NOT submitted):** project 1329072 "Disconfirm", team Ishaan Singh, Akanksha Singh and Faaz Khan Mohammad.
+    - Filled: elevator pitch, 3:2 thumbnail, story (`submission/devpost.md`, written by pitch-writer, fact-checked by the local gpt-oss-20b and Claude), 8 Built-with tags, 2 "Try it out" links and the YouTube video.
+    - Gallery: 10 captioned images, with the architecture diagram (`docs/assets/architecture.svg`/`.png`) first; the rest are 1080p frames from the raw takes (`docs/assets/gallery/`).
+    - Waiting on: ticking the Terms box and clicking Submit (the user's call), and the **Time-Saved measurement**, which is PENDING on the page.
+

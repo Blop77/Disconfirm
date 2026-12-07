@@ -36,7 +36,7 @@ Non-AI components: quote verification (RapidFuzz string matching), rule-based le
 | Measured time | `[TODO: median of N people timing a manual synthesis of samples/shiftloop]` | Agent time `[TODO]` s + founder review time `[TODO]` min (both shown in the app's decision log) |
 | Time saved | `[TODO]` | |
 
-**Method:** `[TODO: who did the manual baseline (≥ 2 people), with a timer, on the same 5 synthetic interviews. Then the same people used Disconfirm. Report every individual time, not only the best.]`
+**Method:** `[TODO: who did the manual baseline (≥ 3 people), with a timer, on the same 5 synthetic interviews. Then the same people used Disconfirm. Report every individual time, not only the best.]`
 **Quality check:** the evaluation script scores how much labelled evidence the agent surfaces, so the time saved isn't bought with missed evidence. Over 3 runs on the synthetic sample (in-sample, see caveats in `eval/results/README.md`), the agent found **19–22 of 22** labelled evidence items, all of them in the right direction, including **9–11 of 11 contradicting** items. It invented **0** quotes.
 
 ## Human Judgment
