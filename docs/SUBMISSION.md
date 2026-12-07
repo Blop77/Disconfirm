@@ -18,7 +18,10 @@ Non-AI components: quote verification (RapidFuzz string matching), rule-based le
 `[TODO: confirm each provider's free-tier limits and model availability on the provider pages on the day of submission]`
 
 ### AI-assisted building (declared as required by the rules)
-- **Claude Code (Anthropic)** was used to help write code, tests, synthetic sample interviews, and draft documentation. `[TODO: list any other tools the team used, e.g. ChatGPT or Copilot]`
+- **Claude Code (Anthropic)** was used to help write code, tests, synthetic sample interviews and documentation, and to record and edit the demo video. `[TODO: list any other tools the team used, e.g. ChatGPT or Copilot, or any used for the "unslop/impeccable" landing-page passes]`
+- **ElevenLabs** (free tier, voice "Harper Lawson", model `eleven_multilingual_v2`) generated the **AI voiceover of the demo video**. The video credits it on its end card. It is not part of the agent's runtime.
+- **`openai/gpt-oss-20b`** (open-weight, run locally in LM Studio) checked the demo video's subtitles and captions against the script and the measured numbers. It is not part of the agent's runtime.
+- **Playwright + headless Chromium** recorded the demo video, and **ffmpeg** edited it. These are not AI tools.
 - All AI-written code was reviewed by the team. `[TODO: confirm]`
 
 ## Time-Saved Report

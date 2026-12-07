@@ -58,7 +58,7 @@ Read this first. It tells you what has been built, what is still open, the decis
 3. Evaluate **Groq** (needs a Groq key). Ollama: see `eval/results/README.md`.
 4. **Free hosted demo for judges.** Only the landing page is hosted, not the Streamlit app. Options: a Hugging Face Space or Streamlit Community Cloud with a pre-warmed sample cache, labelled "replayed run". Uploads are already kept off the disk cache.
    - ⚠️ **Don't host it on the free Gemini key.** Gemini's terms (checked 2026-12-06) say: "You may use only Paid Services when making API Clients available to users in the European Economic Area, Switzerland, or the United Kingdom." The judges are at a Paris school. Use a Groq key for the hosted app, or serve only the replayed sample run.
-5. **Submission writeup and video** (pitch-writer). The video is ≤3 min, uploaded to YouTube/Vimeo, and must show checkpoint 2.
+5. **Submission writeup** (pitch-writer): the Devpost page is still to write. **Demo video: done** (`submission/disconfirm-demo.mp4`, 2:55); the user still has to watch it and upload it to YouTube or Vimeo. See `submission/video-work/NEXT.md`.
 6. Fill the remaining `[TODO]`s in `docs/SUBMISSION.md`: AI tools list, code-review confirmation, provider free-tier rate limits on submission day. (Data-use terms are done.)
 7. **Upload `docs/assets/social-preview.png`** in repo Settings → General → Social preview. There's no API for it, so a human has to do it.
 8. Smaller items flagged by demo-tester:
@@ -142,3 +142,14 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
   - Evaluated Ollama `llama3.1:8b` (3 runs). Results are in `eval/results/README.md`.
   - Redesigned `site/` (unslop and impeccable passes): transcript-excerpt hero, Gemini-vs-Ollama results table, flat logo, GSAP removed. Overlap check: 0 overlaps and 0 overflow at 500 (headless minimum), 768, 1024, 1280 and 1440.
   - Review (Ishaan + Claude) of the 6 commits above: 19/19 tests passed, the Ollama table matches its raw files, the Gemini EEA quote is verbatim on the live terms page, and the site has 0 overlaps and 0 overflow at 375/768/1024/1280/1440 with every site quote verbatim at the right line. Fixed three leaks: a drafted real idea could hit the disk cache; the give-up message promised caching for uploads; and (found by demo-tester) uploads followed by "Try the sample" were cached because the sample flag went stale. Caching now checks the loaded content (`is_untouched_sample()`), not the flag. Added 4 regression tests (23 total). **Open: Faaz should list any AI tools he used (e.g. for the "unslop/impeccable" passes) in the AI Disclosure.**
+- **2026-12-07**
+  - **Demo video built** by the scheduled run:
+    - Script by pitch-writer; female ElevenLabs voiceover (voice "Harper Lawson").
+    - Recorded with Playwright and headless Chromium at 1080p; the analysis is a live Gemini free-tier run, sped up and labelled.
+    - Edited with ffmpeg: captions, soft subtitles, and an end card with the links and the ElevenLabs credit.
+    - The run hit the 5-hour usage limit right after exporting, so the final review and the docs were finished in Ishaan's session.
+  - **Review:**
+    - Claude sampled frames across the whole cut. The s06 override ends on the grey "IRRELEVANT" re-render.
+    - The user's local `openai/gpt-oss-20b` in LM Studio checked the subtitles and captions against the script and the measured facts, and found no issues.
+  - **AI Disclosure** now lists ElevenLabs (video voiceover) and the local gpt-oss-20b (subtitle review).
+  - **Local models on this Mac:** LM Studio serves `openai/gpt-oss-20b` at `localhost:1234` (OpenAI-compatible). Ollama has `gemma4` downloaded but isn't on `PATH`. The user wants local models used for help where they fit, such as text review, to save Claude usage.

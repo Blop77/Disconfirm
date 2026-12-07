@@ -9,3 +9,8 @@ __pycache__/
 # local copy of the team subagent pack (installed copies live in .claude/agents)
 hackathon-agents/
 hackathon-agents.zip
+
+# demo video media (large / generated; upload the MP4 to YouTube or Vimeo instead)
+submission/*.mp4
+submission/video-work/vo/
+submission/video-work/__pycache__/
