@@ -27,7 +27,8 @@ from disconfirm.verify import rule_based_leading  # noqa: E402
 SAMPLE = ROOT / "samples" / "shiftloop"
 
 
-def load_sample():
+def load_sample(sample: Path = SAMPLE):
+    SAMPLE = sample
     project = json.loads((SAMPLE / "project.json").read_text())
     hyps = [Hypothesis(**h) for h in project["hypotheses"]]
     ts = [load_transcript(p.name, p.read_text()) for p in sorted((SAMPLE / "interviews").glob("*.txt"))]
@@ -108,9 +109,10 @@ def main() -> None:
     ap.add_argument("--model", default=None)
     ap.add_argument("--no-cache", action="store_true")
     ap.add_argument("--rules-only", action="store_true")
+    ap.add_argument("--sample", default="shiftloop", help="folder under samples/ (shiftloop = tuning set, holdout = unseen set)")
     a = ap.parse_args()
 
-    _, hyps, ts, gold = load_sample()
+    _, hyps, ts, gold = load_sample(ROOT / "samples" / a.sample)
     if a.rules_only:
         lines = {t.id: t.lines for t in ts}
         flagged = {(t.id, n) for t in ts for n, *_ in rule_based_leading(t.lines)}
@@ -130,7 +132,8 @@ def main() -> None:
         "llm_calls": u.calls, "cached_calls": u.cached_calls, "prompt_tokens": u.prompt_tokens,
         "completion_tokens": u.completion_tokens, "retries": u.retries,
     })
-    out = ROOT / "eval" / "results" / f"{a.provider}-{datetime.now():%Y%m%d-%H%M%S}.json"
+    tag = "" if a.sample == "shiftloop" else f"{a.sample}-"
+    out = ROOT / "eval" / "results" / f"{tag}{a.provider}-{datetime.now():%Y%m%d-%H%M%S}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(s, indent=2))
     print(f"\nEvidence found: {s['evidence_found']}/{s['evidence_total']}  "

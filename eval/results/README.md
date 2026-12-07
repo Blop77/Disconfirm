@@ -35,3 +35,16 @@ Same script, same prompts (v3), same synthetic set, 3 uncached runs: `ollama-202
 | 16–18 | 15–18 | **6–8** | 8–11 | 38–48 | 12–19 of 30–35 judged | 5/5 (13–14 flags in total) | 0 | 8 | 13.8k–15.7k | 257–313 s |
 
 **What this means:** the offline mode works end to end and never showed an invented quote, but the small local model finds clearly less evidence than Gemini, and above all **less contradicting evidence (6–8 of 11 vs 9–11)**, which is the evidence this product exists to surface. It also links more off-topic and raises 13–14 leading-question flags against 5 labelled ones (Gemini: 6), so more of its flags are noise. It is about 5–7× slower on a laptop. Recommendation: use Ollama for privacy-sensitive interviews, and skim the transcripts yourself for objections the model missed. The prompts were not tuned for this model.
+
+## Holdout (unseen interviews), 2026-12-08
+
+**Set:** `samples/holdout/`, 4 **synthetic** interviews written by a different model, the team's local open-weight `gpt-oss-20b`. It never saw Disconfirm's prompts or outputs; see `samples/holdout/README.md`. Gemini free tier (`gemini-3.5-flash-lite`), prompts v3 unchanged, 3 uncached runs: `holdout-gemini-20261208-000632`, `…000705`, `…000800`.
+
+| Measure | Result |
+|---|---|
+| Leading questions flagged (rules + LLM) | **8/8 in all 3 runs** (9 flags each, so 1 extra) |
+| Leading questions flagged, rules only (no LLM) | 6/8, 0 false alarms. Both misses have the form "Would **a** … be helpful/useful?". We did **not** change the rules after seeing this. |
+| Invented quotes shown | 0 (0 discarded) |
+| Cost | 7 calls, 15.5k tokens, 29–52 s |
+
+**Evidence recall on the holdout is not reported.** The two blind labelling passes agreed on only 7 evidence items (Jaccard 0.16), and some are questionable, so scoring against them would be misleading. The `evidence_*` fields in the holdout result files exist but are not a measurement. Human labels are pending (`samples/holdout/LABELLING.md`).

@@ -1,0 +1,39 @@
+{
+  "evidence_total": 7,
+  "evidence_found": 5,
+  "evidence_correct_stance": 5,
+  "contradicting_found_correct": "1/2",
+  "supporting_found_correct": "4/5",
+  "leading_questions_flagged": "8/8",
+  "leading_flags_total": 9,
+  "links_judged": 8,
+  "links_off_topic": 3,
+  "observations": 28,
+  "mappings": 29,
+  "quotes_rejected_unverifiable": 0,
+  "errors": [],
+  "misses": [
+    {
+      "transcript": "07_Ben_Franchise",
+      "anchor": "I\u2019d say no unless",
+      "hypothesis": "H3",
+      "stance": "contradicts",
+      "got": "not found"
+    },
+    {
+      "transcript": "08_Cara_Hotel",
+      "anchor": "I\u2019d say around 3.5",
+      "hypothesis": "H2",
+      "stance": "supports",
+      "got": "not found"
+    }
+  ],
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "seconds_wall": 52.1,
+  "llm_calls": 7,
+  "cached_calls": 0,
+  "prompt_tokens": 7899,
+  "completion_tokens": 7555,
+  "retries": 2
+}

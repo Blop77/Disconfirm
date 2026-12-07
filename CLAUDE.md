@@ -168,4 +168,24 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
     - Filled: elevator pitch, 3:2 thumbnail, story (`submission/devpost.md`, written by pitch-writer, fact-checked by the local gpt-oss-20b and Claude), 8 Built-with tags, 2 "Try it out" links and the YouTube video.
     - Gallery: 10 captioned images, with the architecture diagram (`docs/assets/architecture.svg`/`.png`) first; the rest are 1080p frames from the raw takes (`docs/assets/gallery/`).
     - Waiting on: ticking the Terms box and clicking Submit (the user's call), and the **Time-Saved measurement**, which is PENDING on the page.
+- **2026-12-08: push toward a 10/10**
+  - **MIT LICENSE** added, naming all three teammates.
+  - **Zero-install replay demo** at `site/demo/`, live at /Disconfirm/demo/ once pushed. Built by hackathon-builder, checked by Claude.
+    - It replays `site/demo/run.json`, a real uncached Gemini free-tier run recorded with `tools/record_demo_run.py` (9 calls, 18.8k tokens, 98 s including 8 retries).
+    - It covers the full flow: both checkpoints, overrides, required reasons, and a downloadable decision log with the `report.py` structure.
+    - The page says no AI runs in the browser.
+  - **Holdout:** `eval/make_holdout.py` and `samples/holdout/`.
+    - The local gpt-oss-20b wrote 4 unseen interviews; two blind local labelling passes followed.
+    - Leading-question gold is 8/8 agreed. Evidence labels are too noisy (Jaccard 0.16), so they're **not reported**, and human labels are pending (`samples/holdout/LABELLING.md`).
+    - Gemini, 3 uncached runs: leading questions 8/8 every run. Rules alone: 6/8, 0 false alarms, misses on "Would a … be useful?" (rules deliberately **not** patched). 0 invented quotes.
+    - `eval/run_eval.py --sample holdout` was added.
+  - **Time-study kit:** `submission/time-study/` (counterbalanced protocol, `results.csv`) plus `tools/time_study.py`, which turns the CSV into the Time-Saved table.
+  - **Docs updated:** README, SUBMISSION.md and `submission/devpost.md`. The local model's fact-check of the new story found nothing unsupported.
+  - **Open:**
+    - the time study (people);
+    - human holdout labels;
+    - Faaz's AI-tools line;
+    - pushing to GitHub;
+    - updating the Devpost draft with the new story;
+    - Submit.
 

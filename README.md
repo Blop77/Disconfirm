@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="https://blop77.github.io/Disconfirm/"><img alt="Live site" src="https://img.shields.io/badge/live%20site-blop77.github.io-FF5A47?style=for-the-badge&labelColor=15151C"></a>
+  <a href="https://blop77.github.io/Disconfirm/demo/"><img alt="Try the demo, no install" src="https://img.shields.io/badge/try%20the%20demo-no%20install-EDEDF2?style=for-the-badge&labelColor=15151C"></a>
   <a href="#-run-it-in-2-minutes"><img alt="Run it free" src="https://img.shields.io/badge/run%20it-free-3DD68C?style=for-the-badge&labelColor=15151C"></a>
 </p>
 
@@ -115,8 +116,17 @@ flowchart TD
 | Invented quotes shown | **0** |
 | Cost per analysis | **8–9 calls · 17.5k–22.6k tokens · €0** |
 
+**Holdout: 4 unseen interviews** written by a different model (our local open-weight gpt-oss-20b) that never saw our prompts. 3 uncached Gemini runs, prompts unchanged:
+
+| Metric (holdout) | Result |
+|---|---|
+| Leading questions flagged, rules + LLM | **8 / 8** in every run |
+| Leading questions flagged, rules only | 6 / 8, 0 false alarms (the two misses are "Would **a** … be useful?"; we didn't patch the rules after seeing this) |
+| Invented quotes shown | **0** |
+| Evidence recall | *not reported yet:* the model-made labels were too noisy (two blind passes agreed on only 7 items), so a human labels them first |
+
 > [!IMPORTANT]
-> These are **in-sample** numbers. The prompts were revised after inspecting misses on this same small, synthetic set, and one team wrote the interviews, the labels and the prompts. A holdout set and a timed manual baseline are still to come. Up to 13 of 35 checked links went to a hypothesis our labels didn't assign; most of these sit where two hypotheses overlap.
+> The first table is **in-sample**: the prompts were revised after inspecting misses on that same small, synthetic set, and one team wrote the interviews, the labels and the prompts. The holdout above covers leading questions; evidence recall on unseen data and the timed manual baseline are still to come (protocol in `submission/time-study/`). Up to 13 of 35 checked links went to a hypothesis our labels didn't assign; most of these sit where two hypotheses overlap.
 
 ## 🚀 Run it in 2 minutes
 
@@ -143,6 +153,8 @@ cp .env.example .env   # then put ONE free key in .env (or use Ollama: no key)
 ```bash
 .venv/bin/streamlit run app.py
 ```
+
+**No install?** Try the [in-browser replay demo](https://blop77.github.io/Disconfirm/demo/): the full flow on a real recorded Gemini run, with no key needed.
 
 In the app, click **Try the sample**, then **Approve hypotheses**, then **Use sample interviews**, then **Analyse**. You can also paste your own free key in the sidebar; it is kept only in your browser session.
 
@@ -200,3 +212,5 @@ More detail: [Responsible AI](docs/SUBMISSION.md#responsible-ai) · [AI Disclosu
   <img src="docs/assets/logo.svg" alt="" width="28"><br>
   <sub>Disconfirm · made for founders who'd rather know.</sub>
 </p>
+
+<p align="center"><sub>MIT licensed. See <a href="LICENSE">LICENSE</a>.</sub></p>

@@ -17,6 +17,8 @@ We wanted an agent that does the slow part, finding and sorting quotes, shows th
 
 The demo uses ShiftLoop: a **synthetic** startup with 5 **synthetic** interviews written by our team.
 
+**Try it with no install and no key:** https://blop77.github.io/Disconfirm/demo/ is the full founder flow (both checkpoints, overrides, verdicts, a downloadable decision log) in your browser, replaying a real run recorded on Gemini's free tier on 2026-12-08 (9 calls, 18.8k tokens). No AI runs in the browser, and the page says so.
+
 ## How we built it
 
 **See the architecture diagram in the image gallery.** Compact flow:
@@ -32,6 +34,8 @@ Idea + customer --(LLM, optional)--> draft hypotheses
 ```
 
 Python, Streamlit, pydantic, RapidFuzz, and the `openai` SDK pointed at OpenAI-compatible endpoints (Gemini, Groq, Ollama). No database. Retries on 429, 503 and timeouts with a visible notice; JSON repair; unknown IDs dropped. 23 offline tests with a fake LLM, including a full wizard run. `eval/run_eval.py` scores the agent against 22 hand-labelled evidence items and 5 leading questions.
+
+**Holdout check (unseen data):** a different model, our local open-weight gpt-oss-20b, wrote 4 new interviews without ever seeing our prompts, and two blind passes labelled them. With prompts unchanged, Gemini flagged **8 of 8** leading questions in all 3 uncached runs (rules alone: 6/8, 0 false alarms; we didn't patch the rules afterwards), with 0 invented quotes. We don't report evidence recall on the holdout yet: the two blind passes agreed on only 7 evidence labels, too noisy to score against, so a human is labelling them.
 
 ## Human Judgment by design
 
@@ -67,7 +71,7 @@ No paid credits or plans at runtime. Quote verification and question detection a
 - **Before:** re-read every transcript, highlight, sort quotes under each hypothesis, decide.
 - **After:** approve hypotheses, review proposed evidence, override mistakes, decide.
 
-**Method:** at least 3 people, timed, do the manual synthesis on the same 5 synthetic interviews, then the same task with Disconfirm, review included. We will report every individual time and flag the learning effect of doing the task twice.
+**Method (counterbalanced):** at least 3 people. Each does one interview set by hand and the *other* set with Disconfirm (Set A = 5 sample interviews, Set B = the 4 holdout interviews), with the order alternated, so nobody uses the tool on interviews they've already read. We time both, compare minutes per interview, and also count how many labelled contradicting quotes each method surfaced, so speed can't hide missed evidence. We report every person. Protocol and script: `submission/time-study/`.
 
 **Measured time saving: [PENDING — timed baseline with ≥3 people in progress; will be added before the deadline]**
 
@@ -107,9 +111,9 @@ No paid credits or plans at runtime. Quote verification and question detection a
 ## What's next
 
 1. The timed baseline (≥3 people).
-2. A holdout set labelled by a teammate who hasn't seen the prompts.
+2. Human evidence labels for the holdout, then report evidence recall on unseen data.
 3. Evaluate Groq.
-4. A free hosted demo on a Groq key, or a labelled replay of the sample.
+4. A live hosted version on a Groq key (the replay demo is already live).
 5. Leading-question rules beyond English.
 
 ## Links
@@ -117,4 +121,6 @@ No paid credits or plans at runtime. Quote verification and question detection a
 - **Demo video:** https://youtu.be/PMNwBKJ6c2I
 - **Code:** https://github.com/Blop77/Disconfirm
 - **Landing page:** https://blop77.github.io/Disconfirm/
-- **Run the app:** locally, with one free key (Gemini or Groq) or Ollama with no key. See "Run it in 2 minutes" in the README. There is no hosted app.
+- **Try it, no install:** https://blop77.github.io/Disconfirm/demo/ (replay of a real recorded run)
+- **Run it live:** locally, with one free key (Gemini or Groq) or Ollama with no key. See "Run it in 2 minutes" in the README.
+- **License:** MIT, so anyone can reuse it.

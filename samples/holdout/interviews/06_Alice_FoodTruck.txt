@@ -1,0 +1,14 @@
+Interviewer: Hi Alice, thanks for meeting. How do you usually handle last‑minute shift changes?
+Alice: We mostly use WhatsApp. I get a text, call the staff member, and sometimes I have to move another shift to cover. It’s a mess.
+Interviewer: How much time does that take you each week?
+Alice: Roughly 2 hours. I can’t be on the truck all day, so it’s a big distraction.
+Alice: Yesterday, a crew member called at 7 pm and I had to pull the manager out of a meeting. That’s why I’m frustrated.
+Interviewer: Wouldn't it be great if you could swap shifts with one tap and get instant approval?
+Alice: That would be awesome, but I’m not sure if it’s worth the cost.
+Interviewer: Would you pay 30 EUR per month for that?
+Alice: I’d consider it if it saves me even an extra 30 minutes a week. But I also have a payroll app that does scheduling, so I’m not sure.
+Alice: The payroll app costs 15 EUR a month, but it doesn’t handle swaps. I still use WhatsApp for that.
+Interviewer: Do you think your staff would find a new app useful?
+Alice: My crew is pretty tech‑savvy; they’d probably like a quick solution.
+Alice: Sometimes the owner, my partner, decides on the spot and I just have to roll with it. That’s part of the problem.
+Alice: We’re only 12 people, so maybe a small tool could work.

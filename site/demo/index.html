@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disconfirm: replay demo (no install)</title>
+<meta name="description" content="Try the Disconfirm founder flow in your browser. A replay of a real run on synthetic interviews. No AI runs in your browser.">
+<meta name="theme-color" content="#0B0B0F">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0F; --surface:#15151C; --raised:#1B1B24; --border:#26262F;
+  --text:#EDEDF2; --text-2:#A3A3B0; --muted:#9A9AA8;
+  --against:#FF5A47; --against-tint:rgba(255,90,71,.10);
+  --for:#3DD68C; --for-tint:rgba(61,214,140,.08);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:#2A2A34 var(--bg)}
+body{background:var(--bg);color:var(--text);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+a{color:var(--text);text-decoration-color:rgba(237,237,242,.35);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--text)}
+:focus-visible{outline:2px solid var(--against);outline-offset:2px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.1}
+h2{font-size:clamp(30px,6vw,44px);margin-bottom:10px}
+h2:focus{outline:none}
+h3{font-size:24px}
+.soft{color:var(--text-2)}
+.cap{color:var(--muted);font-size:14px}
+.mono{font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(11,11,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
+.brand img{width:22px;height:22px}
+.pill{display:inline-block;border:1px solid var(--border);background:var(--surface);color:var(--text-2);font-size:12px;padding:3px 10px;border-radius:999px}
+
+.banner{background:var(--surface);border-bottom:1px solid var(--border);font-size:14px;color:var(--text-2)}
+.banner .wrap{padding-top:14px;padding-bottom:14px}
+.banner b{color:var(--text);font-weight:600}
+.banner p+p{margin-top:6px}
+
+.steps{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:28px 0 8px}
+.steps li{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--muted);font-size:14px}
+.steps .dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--raised)}
+.steps li.done{color:var(--text)}
+.steps li.done .dot{background:var(--for-tint);color:var(--for)}
+.steps li.now{color:#fff;border-color:var(--against);background:var(--against-tint);font-weight:600}
+.steps li.now .dot{background:var(--against);color:var(--bg)}
+
+main{padding:16px 0 80px}
+.lede{color:var(--text-2);max-width:62ch;margin-bottom:20px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.panel+.panel{margin-top:12px}
+.field-l{font-size:13px;color:var(--muted);margin-bottom:2px}
+.hyp{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--border)}
+.hyp:first-child{border-top:0}
+.hid{font-family:var(--mono);font-size:13px;color:var(--text-2);padding-top:2px;flex:none}
+.notice{border:1px solid var(--border);border-left:3px solid var(--text-2);background:var(--surface);border-radius:10px;padding:12px 14px;margin:18px 0;font-size:15px}
+.notice.warn{border-left-color:var(--against);background:var(--against-tint)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;font:500 15px var(--sans);border:1px solid rgba(237,237,242,.14);background:var(--raised);color:var(--text);cursor:pointer;text-decoration:none;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:#22222C;border-color:rgba(237,237,242,.22)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--text);border-color:var(--text);color:var(--bg)}
+.btn.primary:hover{background:#fff}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.primary[disabled]:hover{background:var(--text)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.linkbtn{background:none;border:0;color:var(--text);font:inherit;text-decoration:underline;text-decoration-color:rgba(237,237,242,.35);text-underline-offset:3px;cursor:pointer;padding:0}
+.linkbtn:hover{text-decoration-color:var(--text)}
+.lineref{font-family:var(--mono);font-size:13px;background:var(--raised);border:1px solid var(--border);border-radius:6px;padding:1px 8px;color:var(--text);cursor:pointer}
+.lineref:hover{border-color:rgba(237,237,242,.3)}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
+.tscroll{overflow-x:auto}
+.num{font-family:var(--mono);font-size:14px}
+
+fieldset{border:0;min-inline-size:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{display:inline-flex}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text-2);font-size:14px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.seg input:focus-visible+span{outline:2px solid var(--against);outline-offset:2px}
+.seg input:checked+span{color:var(--text);border-color:rgba(237,237,242,.5);background:var(--raised)}
+.seg input[value=contradicts]:checked+span{border-color:var(--against);background:var(--against-tint)}
+.seg input[value=supports]:checked+span{border-color:var(--for);background:var(--for-tint)}
+.seg input:disabled+span{opacity:.55;cursor:not-allowed}
+.gut{padding:14px 0;border-top:1px solid var(--border)}
+.gut:first-of-type{border-top:0}
+.gut legend{font-size:15px;margin-bottom:8px;padding:0}
+
+.progress{margin-top:18px}
+.bar{height:6px;background:var(--raised);border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--text)}
+
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.metric b{display:block;font:400 34px/1.1 var(--serif)}
+.metric span{color:var(--muted);font-size:13px}
+
+details.h{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-top:12px}
+details.h>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;gap:12px;align-items:flex-start;border-radius:14px}
+details.h>summary::-webkit-details-marker{display:none}
+details.h>summary::after{content:"+";margin-left:auto;color:var(--muted);font-size:20px;line-height:1}
+details.h[open]>summary::after{content:"\2212"}
+.htext{flex:1;min-width:0}
+.hmeta{margin-top:4px;display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.c-against{color:var(--against)}.c-for{color:var(--for)}
+.inner{padding:0 18px 18px}
+.grp{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 8px}
+.grp.against{color:var(--against)}.grp.for{color:var(--for)}.grp.none{color:var(--muted)}
+.q{position:relative;background:#0F0F15;border:1px solid var(--border);border-radius:12px;padding:14px 16px 14px 20px;margin-top:8px}
+.q::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--muted)}
+.q.contradicts::before{background:var(--against)}
+.q.supports::before{background:var(--for)}
+.q.irrelevant{opacity:.7}
+.q blockquote{font-size:16px;line-height:1.55}
+.qmeta{margin-top:8px;font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.agent{margin-top:6px;font-size:13px;color:var(--text-2)}
+.q .seg{margin-top:10px}
+.q .seg span{min-height:36px;padding:0 12px;font-size:13px}
+.verdict{margin-top:20px;border-top:1px solid var(--border);padding-top:16px}
+label.f{display:block;font-size:14px;color:var(--text-2);margin:14px 0 6px}
+textarea,input[type=text]{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:10px 12px;font:15px/1.5 var(--sans)}
+textarea{min-height:84px;resize:vertical}
+.err{color:var(--against);font-size:14px;margin-top:8px}
+.ok{color:var(--for);font-size:14px;margin-top:8px}
+.tech{margin-top:32px}
+.tech li{margin:12px 0 0 18px}
+.tech li div{color:var(--text-2);font-size:15px}
+
+.log{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 20px 20px;margin-top:16px}
+.log h1{font-size:34px;margin:14px 0 6px}
+.log h2{font-size:28px;margin:26px 0 8px}
+.log h3{font-size:19px;font-family:var(--sans);font-weight:600;margin:16px 0 4px}
+.log p{margin:8px 0}
+.log ul{margin:6px 0 0 18px}
+.log li{margin:8px 0}
+.log blockquote{border-left:3px solid var(--border);padding-left:12px;color:var(--text)}
+.log table{margin:8px 0}
+
+#viewer{position:fixed;z-index:30;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;right:0;top:0;bottom:0;width:min(440px,100vw);border-width:0 0 0 1px}
+#viewer[hidden]{display:none}
+#viewer header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border)}
+#viewer h3{font:600 15px var(--sans)}
+#tlines{overflow:auto;padding:8px 0;flex:1}
+.tl{display:flex;gap:12px;padding:3px 16px;font-size:14px}
+.tl .n{font-family:var(--mono);font-size:12px;color:var(--muted);width:26px;text-align:right;flex:none;padding-top:2px}
+.tl.hl{background:var(--against-tint);box-shadow:inset 3px 0 0 var(--against)}
+.tl.iv{color:var(--text-2)}
+@media (max-width:640px){
+  #viewer{top:auto;left:0;right:0;width:auto;height:62vh;border-width:1px 0 0}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .wrap{padding:0 16px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .step{animation:in .35s var(--ease) both}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .bar i{transition:width .5s linear}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../logo.svg" alt="" width="22" height="22">Disconfirm</a>
+    <span class="pill">Replay demo · synthetic interviews</span>
+  </div>
+</header>
+<div class="banner" role="note" aria-label="About this demo">
+  <div class="wrap">
+    <p id="bannerText">Loading the recorded run…</p>
+    <p>The five interviews are <b>synthetic</b> (a fictional startup, "ShiftLoop"), written by the Disconfirm team. Source: <a href="https://github.com/Blop77/Disconfirm">github.com/Blop77/Disconfirm</a>.</p>
+  </div>
+</div>
+<div class="wrap">
+  <ol class="steps" id="steps" aria-label="Progress"></ol>
+  <main id="main" aria-live="polite"></main>
+</div>
+
+<aside id="viewer" role="dialog" aria-label="Transcript viewer" hidden>
+  <header><h3 id="vtitle"></h3><button class="btn" id="vclose" type="button">Close</button></header>
+  <div id="tlines" tabindex="0"></div>
+</aside>
+
+<script>
+const LABELS={validated:"✅ Validated",invalidated:"❌ Invalidated",need_more_data:"🔍 Need more data"};
+const REPO="https://github.com/Blop77/Disconfirm";
+const STEPS=["Hypotheses","Interviews","Evidence & verdicts","Decision log"];
+const S={step:0,preds:{},analysed:false,overrides:{},verdicts:{},drafts:{},guide:false};
+let D,OBS={},TR={};
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt=n=>n.toLocaleString("en-US");
+
+// ---- same logic as disconfirm/pipeline.py
+const okey=m=>m.hypothesis_id+"|"+m.observation_id;
+const stanceNow=m=>S.overrides[okey(m)]||m.stance;
+const effective=()=>D.mappings.filter(m=>stanceNow(m)!=="irrelevant").map(m=>({...m,stance:stanceNow(m)}));
+function counts(eff,hid){
+  const ms=eff.filter(m=>m.hypothesis_id===hid);
+  return {s:ms.filter(m=>m.stance==="supports").length,c:ms.filter(m=>m.stance==="contradicts").length,
+          people:new Set(ms.map(m=>OBS[m.observation_id]&&OBS[m.observation_id].transcript_id).filter(Boolean)).size};
+}
+const overrideCount=()=>D.mappings.filter(m=>stanceNow(m)!==m.stance).length;
+const words=t=>t.lines.join(" ").split(/\s+/).filter(Boolean).length;
+
+function seg(name,opts,cur,{disabled=false,id=""}={}){
+  return opts.map(([v,l])=>`<label><input type="radio" name="${esc(name)}" value="${v}" ${cur===v?"checked":""} ${disabled?"disabled":""} id="${esc(id+v)}"><span>${l}</span></label>`).join("");
+}
+
+// ---- transcript viewer
+let opener=null;
+function openViewer(tid,from,to,btn){
+  const t=TR[tid];opener=btn||opener;
+  $("#vtitle").textContent=t.name+" (synthetic)";
+  $("#tlines").innerHTML=t.lines.map((l,i)=>`<div class="tl${/^Interviewer:/.test(l)?" iv":""}" id="L${i+1}"><span class="n">${i+1}</span><span>${esc(l)}</span></div>`).join("");
+  $("#viewer").hidden=false;
+  if(from){
+    for(let n=from;n<=(to||from);n++){const e=$("#L"+n);if(e)e.classList.add("hl");}
+    const e=$("#L"+from);if(e)e.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});
+  }
+  $("#vclose").focus({preventScroll:true});
+}
+function closeViewer(){$("#viewer").hidden=true;if(opener&&document.contains(opener))opener.focus();}
+$("#vclose").addEventListener("click",closeViewer);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#viewer").hidden)closeViewer();});
+
+// ---- navigation
+function go(n){S.step=n;render();window.scrollTo(0,0);const h=$("#main h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+function renderSteps(){
+  $("#steps").innerHTML=STEPS.map((l,i)=>`<li class="${i<S.step?"done":i===S.step?"now":""}" ${i===S.step?'aria-current="step"':""}><span class="dot">${i<S.step?"✓":i+1}</span>${l}</li>`).join("");
+}
+function render(){
+  renderSteps();
+  const main=$("#main");
+  main.innerHTML=`<div class="step">${[s1,s2,s3,s4][S.step]()}</div>`;
+  [b1,b2,b3,b4][S.step]();
+}
+
+// ---- step 1
+function s1(){
+  const p=D.project;
+  return `<h2>What do you believe about your customers?</h2>
+  <p class="lede">Write hypotheses you could be <b>wrong</b> about. Disconfirm will look for evidence on both sides. In this replay the hypotheses are the sample's, read-only.</p>
+  <div class="panel"><div class="field-l">Your idea in one sentence</div><p>${esc(p.idea)}</p>
+  <div class="field-l" style="margin-top:12px">Who is the customer?</div><p>${esc(p.customer)}</p></div>
+  <h3 style="margin:24px 0 8px">Your hypotheses</h3>
+  <div class="panel">${p.hypotheses.map(h=>`<div class="hyp"><span class="hid">${h.id}</span><span>${esc(h.text)}</span></div>`).join("")}</div>
+  <div class="notice"><b>Checkpoint 1.</b> Nothing is analysed until you approve these hypotheses.</div>
+  <div class="row"><button class="btn primary" id="approve" type="button">Approve hypotheses →</button></div>`;
+}
+function b1(){$("#approve").onclick=()=>go(1);}
+
+// ---- step 2
+function s2(){
+  const hs=D.project.hypotheses,locked=S.analysed;
+  return `<h2>Add your interview notes or transcripts</h2>
+  <p class="lede">In the live app you upload plain text, Markdown or .vtt files. Here the five synthetic sample interviews are loaded.</p>
+  <div class="panel tscroll"><table><thead><tr><th>Interview</th><th>Lines</th><th>Words</th><th><span class="sr">Open</span></th></tr></thead><tbody>
+  ${D.transcripts.map(t=>`<tr><td>${esc(t.name)}</td><td class="num">${t.lines.length}</td><td class="num">${words(t)}</td><td><button class="linkbtn" data-open="${esc(t.id)}" type="button">Open transcript<span class="sr"> ${esc(t.name)}</span></button></td></tr>`).join("")}
+  </tbody></table></div>
+  <p class="cap" style="margin-top:8px">🧪 Sample data: these interviews are <b>synthetic</b> and written by the Disconfirm team for the demo.</p>
+  <h3 style="margin:28px 0 4px">Before you see the evidence: your gut call</h3>
+  <p class="cap" style="margin-bottom:8px">Optional. Write down what you believe now. The decision log will show whether the evidence changed your mind.${locked?" Locked: you have already seen the evidence.":""}</p>
+  <div class="panel">${hs.map(h=>`<fieldset class="gut"><legend><b>${h.id}</b> ${esc(h.text)}</legend><div class="seg">${seg("pred-"+h.id,Object.entries(LABELS),S.preds[h.id],{disabled:locked,id:"pred-"+h.id+"-"})}</div></fieldset>`).join("")}</div>
+  <div id="prog" class="progress" hidden><div id="progmsg" role="status"></div><div class="bar" role="progressbar" aria-label="Replay progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>
+  <div class="row"><button class="btn" id="back" type="button">← Back</button>
+  <button class="btn primary" id="analyse" type="button">${locked?"View evidence →":"🔎 Analyse interviews"}</button></div>`;
+}
+function b2(){
+  $("#back").onclick=()=>go(0);
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openViewer(b.dataset.open,0,0,b));
+  document.querySelectorAll(".gut input").forEach(i=>i.onchange=()=>{if(!S.analysed)S.preds[i.name.slice(5)]=i.value;});
+  $("#analyse").onclick=function(){
+    if(S.analysed)return go(2);
+    const r=D.recorded,btn=this;btn.disabled=true;document.querySelectorAll(".gut input").forEach(i=>i.disabled=true);
+    const prog=$("#prog"),bar=$(".bar i"),bb=$(".bar");prog.hidden=false;
+    const msgs=["Replaying the recorded run: reading "+D.transcripts.length+" interviews…","Replaying the recorded run: checking each quote word-for-word…","Replaying the recorded run: mapping quotes to your hypotheses…","Replaying the recorded run: flagging leading questions…"];
+    let i=0;const tick=()=>{
+      if(i>=msgs.length){S.analysed=true;go(2);return;}
+      $("#progmsg").textContent=msgs[i];const pct=Math.round((i+1)/msgs.length*100);bar.style.width=pct+"%";bb.setAttribute("aria-valuenow",pct);i++;setTimeout(tick,650);
+    };tick();
+  };
+}
+
+// ---- step 3
+function card(m){
+  const o=OBS[m.observation_id],now=stanceNow(m),tn=TR[o.transcript_id].name,id="ov-"+m.hypothesis_id+"-"+m.observation_id;
+  const tag={contradicts:"Contradicts",supports:"Supports",irrelevant:"Not relevant"}[now];
+  return `<article class="q ${now}"><blockquote>“${esc(o.quote)}”</blockquote>
+  <div class="qmeta"><span>${esc(tn)}</span><button class="lineref" type="button" data-t="${esc(o.transcript_id)}" data-a="${o.line_start}" data-b="${o.line_end}" aria-label="Show line ${o.line_start} of ${esc(tn)} in the transcript">line ${o.line_start}</button><span>${esc(o.type.replace(/_/g," "))}${o.match==="fuzzy"?" · approximate match":""}</span><span>· now: <b>${tag}</b>${now!==m.stance?" (you changed this)":""}</span></div>
+  <div class="agent">Agent: ${m.stance==="contradicts"?"Contradicts":"Supports"}. ${esc(m.rationale)}</div>
+  <div class="seg" role="radiogroup" aria-label="Your call on this quote">${seg(id,[["contradicts","🔴 Contradicts"],["supports","🟢 Supports"],["irrelevant","⚪ Not relevant"]],now,{id:id+"-"})}</div></article>`;
+}
+function evidence(h){
+  const eff=effective(),c=counts(eff,h.id);
+  const ms=D.mappings.filter(m=>m.hypothesis_id===h.id);
+  const g=k=>ms.filter(m=>stanceNow(m)===k);
+  const grp=(k,cls,title)=>g(k).length?`<div class="grp ${cls}">${title} (${g(k).length})</div>${g(k).map(card).join("")}`:"";
+  return (c.people<3?`<div class="notice warn" style="margin-top:14px"><b>Thin evidence:</b> only ${c.people} interviewee(s) said anything relevant. Be careful about any verdict.</div>`:"")
+    +(ms.length?grp("contradicts","against","Contradicting evidence")+grp("supports","for","Supporting evidence")+grp("irrelevant","none","Marked not relevant by you")
+      :`<p class="cap" style="margin-top:14px">No evidence found for this hypothesis in these interviews.</p>`);
+}
+function head(h){
+  const c=counts(effective(),h.id),v=S.verdicts[h.id];
+  return `<div class="htext"><div><span class="hid">${h.id}</span> ${esc(h.text)}</div><div class="hmeta"><span class="c-against">🔴 ${c.c} contradicting</span><span class="c-for">🟢 ${c.s} supporting</span><span>${v?LABELS[v.label]:"⏳ awaiting your verdict"}</span></div></div>`;
+}
+function s3(){
+  const r=D.recorded,hs=D.project.hypotheses;
+  return `<h2>Evidence board</h2>
+  <p class="lede">Contradicting evidence is shown <b>first</b>. Check each quote, change what the agent got wrong, then give your verdict. The agent never gives one.</p>
+  <div class="metrics">
+   <div class="metric"><b>${D.observations.length}</b><span>Verified quotes</span></div>
+   <div class="metric"><b>${D.mappings.length}</b><span>Proposed evidence links</span></div>
+   <div class="metric"><b>${D.rejected_quotes}</b><span>Quotes discarded (not word-for-word)</span></div>
+   <div class="metric"><b>${Math.round(r.analysis_seconds)}s</b><span>Recorded analysis time</span></div>
+  </div>
+  <p class="cap" id="ovc"></p>
+  ${D.errors.map(e=>`<div class="notice warn">Skipped: ${esc(e)}.</div>`).join("")}
+  ${hs.map(h=>{const v=S.verdicts[h.id],d=S.drafts[h.id]||{};return `<details class="h" id="card-${h.id}" ${v?"":"open"}><summary data-head="${h.id}">${head(h)}</summary><div class="inner"><div data-ev="${h.id}">${evidence(h)}</div>
+  <form class="verdict" data-v="${h.id}" novalidate><p><b>Checkpoint 2: your verdict.</b> The agent has no vote.</p>
+  ${S.preds[h.id]?`<p class="cap">Your gut call before seeing the evidence: ${LABELS[S.preds[h.id]]}</p>`:""}
+  <div class="seg" style="margin-top:10px" role="radiogroup" aria-label="Verdict for ${h.id}">${seg("vl-"+h.id,Object.entries(LABELS),(v||d).label,{id:"vl-"+h.id+"-"})}</div>
+  <label class="f" for="vr-${h.id}">Why? (required: what in the evidence convinced you)</label><textarea id="vr-${h.id}" aria-describedby="ve-${h.id}">${esc((v||d).why||"")}</textarea>
+  <label class="f" for="vm-${h.id}">What would change your mind? (optional)</label><input type="text" id="vm-${h.id}" value="${esc((v||d).mind||"")}">
+  <div class="row" style="margin-top:14px"><button class="btn" type="submit">Save verdict</button></div>
+  <div id="ve-${h.id}" role="alert" class="err"></div><div id="vo-${h.id}" role="status" class="ok">${v?"Verdict saved.":""}</div></form></div></details>`}).join("")}
+  <div class="tech"><h3>🎙️ Your interview technique: ${D.leading_questions.length} question(s) to rephrase</h3>
+  <p class="cap">Leading or hypothetical questions produce polite answers, not evidence. Weigh the answers to these less.</p>
+  <ul>${D.leading_questions.map(q=>{const t=TR[q.transcript_id];return `<li><b>${esc(t.name)}</b>, <button class="lineref" type="button" data-t="${esc(q.transcript_id)}" data-a="${q.line}" data-b="${q.line}" aria-label="Show line ${q.line} of ${esc(t.name)}">line ${q.line}</button> · <i>${esc(q.problem)}</i>: “${esc(q.question)}”<div>↳ ${esc(q.rewrite)}</div></li>`}).join("")}</ul></div>
+  <div class="row"><button class="btn" id="back" type="button">← Back</button><button class="btn primary" id="next" type="button">Continue to decision log →</button><span class="cap" id="vcount"></span></div>`;
+}
+function status(){
+  const n=Object.keys(S.verdicts).length,t=D.project.hypotheses.length;
+  $("#next").disabled=n<t;$("#vcount").textContent=n<t?`${n}/${t} verdicts given. Give a verdict on every hypothesis first.`:"All verdicts given.";
+  const o=overrideCount();$("#ovc").textContent=o?`You have changed ${o} of the agent's ${D.mappings.length} proposed links so far.`:"";
+}
+function b3(){
+  $("#back").onclick=()=>go(1);$("#next").onclick=()=>go(3);
+  const hs=D.project.hypotheses;
+  function wire(root){
+    root.querySelectorAll(".lineref").forEach(b=>b.onclick=()=>openViewer(b.dataset.t,+b.dataset.a,+b.dataset.b,b));
+    root.querySelectorAll(".q input").forEach(i=>i.onchange=()=>{
+      const [,hid,...rest]=i.name.split("-"),oid=rest.join("-"),m=D.mappings.find(x=>x.hypothesis_id===hid&&x.observation_id===oid);
+      if(i.value===m.stance)delete S.overrides[okey(m)];else S.overrides[okey(m)]=i.value;
+      const h=hs.find(x=>x.id===hid),ev=$(`[data-ev="${hid}"]`);ev.innerHTML=evidence(h);wire(ev);
+      $(`[data-head="${hid}"]`).innerHTML=head(h);status();
+      const f=document.getElementById(i.id);if(f)f.focus({preventScroll:true});
+    });
+  }
+  wire(document);
+  hs.forEach(h=>{
+    const f=$(`[data-v="${h.id}"]`),why=$("#vr-"+h.id),mind=$("#vm-"+h.id);
+    const lab=()=>{const c=f.querySelector("input:checked");return c?c.value:""};
+    const save=()=>{if(!S.verdicts[h.id])S.drafts[h.id]={label:lab(),why:why.value,mind:mind.value};};
+    f.addEventListener("input",save);f.addEventListener("change",save);
+    f.addEventListener("submit",e=>{
+      e.preventDefault();const label=lab(),w=why.value.trim();
+      if(!label||w.length<10){$("#ve-"+h.id).textContent="Pick a verdict and explain it in at least a sentence.";$("#vo-"+h.id).textContent="";(label?why:f.querySelector("input")).focus();return;}
+      S.verdicts[h.id]={hypothesis_id:h.id,label,rationale:w,change_my_mind:mind.value.trim()};
+      $("#ve-"+h.id).textContent="";$("#vo-"+h.id).textContent="Verdict saved.";
+      $(`[data-head="${h.id}"]`).innerHTML=head(h);status();
+    });
+  });
+  status();
+}
+
+// ---- step 4: same structure as disconfirm/report.py decision_log
+function buildLog(){
+  const hs=D.project.hypotheses,eff=effective(),r=D.recorded,P=S.preds,V=S.verdicts;
+  const nm=id=>TR[id].name,tot=r.prompt_tokens+r.completion_tokens,now=new Date(),p2=n=>String(n).padStart(2,"0");
+  const out=[`# Decision log: ${D.project.idea.split(":")[0]}`,
+   `_Generated ${now.getFullYear()}-${p2(now.getMonth()+1)}-${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())} with Disconfirm (browser replay of a recorded run). Verdicts and rationales were written by the founder; the agent only proposed evidence._`,"",
+   "## Summary","| Hypothesis | Gut call before evidence | Founder verdict | Supporting | Contradicting |","|---|---|---|---|---|"];
+  for(const h of hs){const ms=eff.filter(m=>m.hypothesis_id===h.id);
+    out.push(`| **${h.id}** ${h.text} | ${P[h.id]?LABELS[P[h.id]]:"—"} | ${V[h.id]?LABELS[V[h.id].label]:"—"} | ${ms.filter(m=>m.stance==="supports").length} | ${ms.filter(m=>m.stance==="contradicts").length} |`);}
+  const called=hs.filter(h=>P[h.id]&&V[h.id]).map(h=>h.id);
+  if(called.length){const ch=called.filter(id=>P[id]!==V[id].label);
+    out.push("",`The evidence changed the founder's mind on **${ch.length} of ${called.length}** hypotheses they called before seeing it`+(ch.length?` (${ch.join(", ")}).`:"."));}
+  out.push("",`The founder changed or rejected **${overrideCount()}** of the agent's ${D.mappings.length} proposed evidence links.`,"");
+  for(const h of hs){const v=V[h.id];out.push(`## ${h.id}: ${h.text}`,"");
+    if(P[h.id])out.push(`**Gut call before seeing evidence:** ${LABELS[P[h.id]]}`,"");
+    if(v){out.push(`**Verdict:** ${LABELS[v.label]}`,"",`**Founder's reasoning:** ${v.rationale}`);if(v.change_my_mind)out.push(`\n**What would change my mind:** ${v.change_my_mind}`);out.push("");}
+    for(const [st,title] of [["contradicts","Contradicting evidence"],["supports","Supporting evidence"]]){
+      const ms=eff.filter(m=>m.hypothesis_id===h.id&&m.stance===st);out.push(`### ${title} (${ms.length})`);
+      if(!ms.length)out.push("_None._");
+      for(const m of ms){const o=OBS[m.observation_id];out.push(`- > "${o.quote}"  \n  — ${nm(o.transcript_id)}, line ${o.line_start}. _${m.rationale}_`);}
+      out.push("");}}
+  if(D.leading_questions.length){out.push("## Interview quality: questions to rephrase next time","");
+    for(const q of D.leading_questions)out.push(`- **${nm(q.transcript_id)}, line ${q.line}** (${q.problem}): "${q.question}"  \n  → ${q.rewrite}`);out.push("");}
+  if(S.guide){const ex=D.guide.for_example_verdicts;
+    out.push("## Next interview guide","",`_Recorded for example verdicts (H1 ${ex.H1.replace(/_/g," ")}, H2 ${ex.H2.replace(/_/g," ")}, H3 ${ex.H3.replace(/_/g," ")}), not for your verdicts above. Live runs draft it from your own verdicts._`,"");
+    for(const q of D.guide.questions)out.push(`- **[${q.hypothesis_id}]** ${q.question}${q.warning?" ⚠️ "+q.warning:""}  \n  _${q.why}_`);out.push("");}
+  out.push("## Run details","",`- Model: ${r.provider} / ${r.model} (recorded ${r.date}; replayed in your browser, no model ran here)`,
+   `- LLM calls: ${r.llm_calls}`,`- Tokens: ${fmt(tot)}`,`- Agent analysis time: ${r.analysis_seconds} s`,`- Retries during the recorded run: ${r.retries}`,
+   `- Interviews: ${D.transcripts.length} (synthetic sample)`);
+  if(D.rejected_quotes)out.push(`- Quotes discarded because they were not found word-for-word in the transcripts: ${D.rejected_quotes}`);
+  if(D.errors.length)out.push("- Errors: "+D.errors.join("; "));
+  return out.join("\n")+"\n";
+}
+function md2html(md){
+  const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[\s(])_([^_]+?)_(?=[\s.,;:)]|$)/g,"$1<em>$2</em>");
+  const L=md.split("\n"),o=[];let i=0;
+  while(i<L.length){const l=L[i];
+    if(!l.trim()){i++;continue;}
+    let m;
+    if((m=/^(#{1,3}) (.*)/.exec(l))){o.push(`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`);i++;continue;}
+    if(l.startsWith("|")){const rows=[];while(i<L.length&&L[i].startsWith("|")){rows.push(L[i]);i++;}
+      const cells=r=>r.replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
+      o.push(`<div class="tscroll"><table><thead><tr>${cells(rows[0]).map(c=>`<th>${inl(c)}</th>`).join("")}</tr></thead><tbody>${rows.slice(2).map(r=>`<tr>${cells(r).map(c=>`<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);continue;}
+    if(l.startsWith("- ")){o.push("<ul>");
+      while(i<L.length&&L[i].startsWith("- ")){let first=L[i].slice(2).replace(/\s+$/,""),rest=[];i++;
+        while(i<L.length&&L[i].startsWith("  ")){rest.push(L[i].trim());i++;}
+        const q=first.startsWith("> ");o.push("<li>"+(q?`<blockquote>${inl(first.slice(2))}</blockquote>`:inl(first)+(rest.length?"<br>":""))+inl(rest.join(" "))+"</li>");}
+      o.push("</ul>");continue;}
+    o.push(`<p>${inl(l)}</p>`);i++;
+  }
+  return o.join("\n");
+}
+function s4(){
+  return `<h2>Decision log</h2>
+  <p class="lede">Everything you decided, and what it was based on. Your verdicts, your reasons.</p>
+  <div class="row" style="margin-top:0"><a class="btn primary" id="dl" download="decision-log.md" href="#">⬇️ Download decision log (.md)</a>
+  ${S.guide?"":`<button class="btn" id="guide" type="button">📝 Show the recorded next interview guide</button>`}</div>
+  ${S.guide?`<div class="notice">Recorded for example verdicts (H1 need more data, H2 validated, H3 invalidated) — live runs draft it from your own verdicts.</div>`:""}
+  <article class="log" id="logbody"></article>
+  <div class="row"><button class="btn" id="back" type="button">← Back to evidence</button></div>`;
+}
+function b4(){
+  const md=buildLog();$("#logbody").innerHTML=md2html(md);
+  $("#dl").href=URL.createObjectURL(new Blob([md],{type:"text/markdown"}));
+  $("#back").onclick=()=>go(2);
+  const g=$("#guide");if(g)g.onclick=()=>{S.guide=true;render();};
+}
+
+// ---- boot
+fetch("run.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
+  D=d;d.observations.forEach(o=>OBS[o.id]=o);d.transcripts.forEach(t=>TR[t.id]=t);
+  const r=d.recorded;
+  $("#bannerText").innerHTML=`<b>Replay of a real run</b> recorded on ${esc(r.date)} on Gemini's free tier (${esc(r.model)}): ${r.llm_calls} calls, ${fmt(r.prompt_tokens+r.completion_tokens)} tokens, ${r.analysis_seconds} s. No AI runs in your browser. To run it live on your own interviews, see the <a href="${REPO}#run-it">README</a>.`;
+  render();
+}).catch(e=>{$("#bannerText").textContent="Could not load run.json ("+e.message+"). Serve this folder over HTTP, for example with python3 -m http.server.";});
+</script>
+</body>
+</html>

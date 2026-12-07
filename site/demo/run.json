@@ -1,0 +1,847 @@
+{
+ "recorded": {
+  "date": "2026-12-08",
+  "provider": "Google Gemini API, free tier",
+  "model": "gemini-3.5-flash-lite",
+  "uncached": true,
+  "llm_calls": 9,
+  "prompt_tokens": 9471,
+  "completion_tokens": 9280,
+  "analysis_seconds": 97.7,
+  "total_seconds": 114.3,
+  "retries": 8
+ },
+ "project": {
+  "idea": "ShiftLoop: an app that lets staff at independent restaurants swap shifts with one tap, with the owner approving in seconds.",
+  "customer": "Owners and managers of independent restaurants, cafes and bakeries with 5-40 staff.",
+  "hypotheses": [
+   {
+    "id": "H1",
+    "text": "Independent restaurant owners spend 3+ hours per week handling last-minute shift changes."
+   },
+   {
+    "id": "H2",
+    "text": "Owners find their current way of coordinating shift swaps (group chats, texts) painful."
+   },
+   {
+    "id": "H3",
+    "text": "Owners would pay 30 EUR per month for a tool that handles shift swaps."
+   }
+  ]
+ },
+ "transcripts": [
+  {
+   "id": "01_marco_pizzeria",
+   "name": "01 marco pizzeria",
+   "lines": [
+    "Interviewer: Thanks for taking the time. Can you tell me a bit about the restaurant?",
+    "Marco: Sure. It's a pizzeria, we've been open six years. Twelve people on staff, most of them students.",
+    "Interviewer: When was the last time someone changed a shift at the last minute?",
+    "Marco: Yesterday. Honestly, it's every week. Students have exams, someone's sick, someone has a concert.",
+    "Interviewer: What happened yesterday?",
+    "Marco: One of the waiters texted me at 7am that he couldn't come. I posted in the WhatsApp group and waited. Nobody answered for two hours.",
+    "Marco: In the end I called four people one by one until Giulia said yes.",
+    "Interviewer: How much time does that kind of thing take you in a normal week?",
+    "Marco: If I add it all up, the calls, the messages, redoing the planning on Sunday evening, I'd say about four hours a week. Sometimes more in exam season.",
+    "Interviewer: What do you use to plan the shifts?",
+    "Marco: A printed sheet on the wall and the WhatsApp group. The problem is messages get lost in the group, people say \"ok\" to something and then forget.",
+    "Marco: Last month two people showed up for the same shift and nobody came for the evening. That cost me a lot on a Saturday.",
+    "Interviewer: Wouldn't it be great if an app did all of that for you?",
+    "Marco: Yeah, sure, it would be nice.",
+    "Interviewer: Would you pay 30 euros a month for it?",
+    "Marco: Maybe... I don't know. 30 euros is a lot when my margin is four percent. I pay nothing for WhatsApp.",
+    "Marco: If it was free for a few months and I saw it actually saved time, then we could talk.",
+    "Interviewer: Have you ever looked for a tool to fix this?",
+    "Marco: Once, I googled it. Everything looked made for big chains, with HR modules and stuff. I closed the tab."
+   ]
+  },
+  {
+   "id": "02_aicha_cafe",
+   "name": "02 aicha cafe",
+   "lines": [
+    "Interviewer: Can you describe your business?",
+    "Aicha: Small cafe near the university. Six employees, I work the counter myself most days.",
+    "Interviewer: How do schedule changes happen at your place?",
+    "Aicha: Honestly the team sorts it out between themselves. They swap in our group chat and just tell me who's coming.",
+    "Interviewer: How much of your time does that take?",
+    "Aicha: Me? Maybe twenty minutes a week, checking that the swaps make sense. It's not a big deal.",
+    "Interviewer: When was the last time a swap went wrong?",
+    "Aicha: I can't really remember one. Maybe last winter, someone forgot, and I just did the shift myself.",
+    "Interviewer: How do you feel about using the group chat for this?",
+    "Aicha: It works fine. Everyone already has it on their phone, nobody needs to learn anything.",
+    "Aicha: My staff would never download another app just for work. They complain enough about the payroll site.",
+    "Interviewer: Do you currently pay for any software for the cafe?",
+    "Aicha: The till system and accounting, that's it. I wouldn't add a subscription for something that already works.",
+    "Interviewer: What is the hardest part of running the cafe right now?",
+    "Aicha: Finding staff at all. Hiring is the nightmare, not the schedule."
+   ]
+  },
+  {
+   "id": "03_tom_bistro",
+   "name": "03 tom bistro",
+   "lines": [
+    "Interviewer: Tell me about your role.",
+    "Tom: I'm the manager of a bistro, the owner is rarely there. We have about twenty people between kitchen and floor.",
+    "Interviewer: Talk me through the last week, schedule-wise.",
+    "Tom: Rough week. Three people asked to swap, one called in sick, and the new cook doesn't know the rules yet.",
+    "Tom: I'd say I spend five to six hours a week just on shift stuff. Messages, checking hours so nobody goes over the legal limit, updating the sheet.",
+    "Interviewer: How much do you hate WhatsApp for this?",
+    "Tom: Ha. It's not WhatsApp exactly, it's that I end up taking screenshots of messages to remember who agreed to what.",
+    "Tom: Twice this year I lost track of a swap and we were short in the kitchen on a Friday.",
+    "Interviewer: What tools do you use today?",
+    "Tom: We pay around 80 euros a month for the payroll software and it has a scheduling module. Nobody uses it, it's too clunky on the phone.",
+    "Tom: So we pay for scheduling already and still do everything in the chat.",
+    "Interviewer: Who decides on buying software?",
+    "Tom: The owner. And he'll ask why we need another tool when the payroll one supposedly does it.",
+    "Interviewer: If you could change one thing, what would it be?",
+    "Tom: Make the swap approval happen in one place so I stop chasing screenshots."
+   ]
+  },
+  {
+   "id": "04_lea_bakery",
+   "name": "04 lea bakery",
+   "lines": [
+    "Interviewer: How is the bakery organised?",
+    "Lea: Four people, very fixed hours. We start at 4am, same team every day, it hasn't changed in two years.",
+    "Interviewer: When was the last time someone needed to change a shift?",
+    "Lea: Hmm, in the spring, for a wedding. They told me a month before.",
+    "Interviewer: How long does planning take you?",
+    "Lea: I write the schedule once a month, it takes fifteen minutes. Changes are rare.",
+    "Interviewer: Do you think our idea is good?",
+    "Lea: It's a nice idea, for restaurants maybe. For us I don't see the need.",
+    "Interviewer: What takes up your time instead?",
+    "Lea: Suppliers and flour prices. And paperwork for the health inspection."
+   ]
+  },
+  {
+   "id": "05_sanjay_two_restaurants",
+   "name": "05 sanjay two restaurants",
+   "lines": [
+    "Interviewer: Can you tell me about your restaurants?",
+    "Sanjay: I own two Indian restaurants in the same city, about thirty staff in total. I have one manager per site.",
+    "Interviewer: How are shifts handled?",
+    "Sanjay: Each manager does a spreadsheet and posts it in a group chat. When people swap they just write it in the chat.",
+    "Interviewer: When did this last cause a problem?",
+    "Sanjay: Last Thursday. A swap was agreed in the chat but the spreadsheet wasn't updated, and payroll paid the wrong person. Took an hour to fix with the accountant.",
+    "Interviewer: How much time goes into shifts across both sites?",
+    "Sanjay: My managers tell me it's close to a day a week each, between the swaps, the no-shows and redoing the plan.",
+    "Sanjay: Honestly, for me the bigger problem is no-shows, not swaps. A swap at least means someone is coming.",
+    "Interviewer: What do you pay for today?",
+    "Sanjay: We tried a scheduling app last year, about 60 euros a month for both sites. We stopped because staff didn't want to use it.",
+    "Sanjay: If something made the swap and the approval simple for the staff, I would pay for it, yes. 30 a month per site is nothing compared to one payroll mistake.",
+    "Interviewer: Would you use it if we built it?",
+    "Sanjay: I would try it. But my staff decide if it lives or dies, not me."
+   ]
+  }
+ ],
+ "observations": [
+  {
+   "id": "01_marco_pizzeria#1",
+   "transcript_id": "01_marco_pizzeria",
+   "speaker": "Marco",
+   "quote": "One of the waiters texted me at 7am that he couldn't come. I posted in the WhatsApp group and waited. Nobody answered for two hours.",
+   "summary": "A waiter dropped out last-minute yesterday, and the WhatsApp group yielded no quick response.",
+   "type": "behavior",
+   "line_start": 6,
+   "line_end": 6,
+   "match": "exact"
+  },
+  {
+   "id": "01_marco_pizzeria#2",
+   "transcript_id": "01_marco_pizzeria",
+   "speaker": "Marco",
+   "quote": "In the end I called four people one by one until Giulia said yes.",
+   "summary": "Marco had to manually call four staff members individually to find coverage.",
+   "type": "workaround",
+   "line_start": 7,
+   "line_end": 7,
+   "match": "exact"
+  },
+  {
+   "id": "01_marco_pizzeria#3",
+   "transcript_id": "01_marco_pizzeria",
+   "speaker": "Marco",
+   "quote": "If I add it all up, the calls, the messages, redoing the planning on Sunday evening, I'd say about four hours a week.",
+   "summary": "Shift management and replacements take about four hours every week.",
+   "type": "behavior",
+   "line_start": 9,
+   "line_end": 9,
+   "match": "exact"
+  },
+  {
+   "id": "01_marco_pizzeria#4",
+   "transcript_id": "01_marco_pizzeria",
+   "speaker": "Marco",
+   "quote": "A printed sheet on the wall and the WhatsApp group. The problem is messages get lost in the group, people say \"ok\" to something and then forget.",
+   "summary": "Current shift planning relies on a physical printout and WhatsApp, leading to missed messages and forgotten commitments.",
+   "type": "workaround",
+   "line_start": 11,
+   "line_end": 11,
+   "match": "exact"
+  },
+  {
+   "id": "01_marco_pizzeria#5",
+   "transcript_id": "01_marco_pizzeria",
+   "speaker": "Marco",
+   "quote": "Last month two people showed up for the same shift and nobody came for the evening. That cost me a lot on a Saturday.",
+   "summary": "Scheduling confusion resulted in a costly no-show and double-staffing incident last month.",
+   "type": "pain",
+   "line_start": 12,
+   "line_end": 12,
+   "match": "exact"
+  },
+  {
+   "id": "01_marco_pizzeria#6",
+   "transcript_id": "01_marco_pizzeria",
+   "speaker": "Marco",
+   "quote": "Yeah, sure, it would be nice.",
+   "summary": "Marco gave a polite and non-committal response to the idea of an app.",
+   "type": "other",
+   "line_start": 14,
+   "line_end": 14,
+   "match": "exact"
+  },
+  {
+   "id": "01_marco_pizzeria#7",
+   "transcript_id": "01_marco_pizzeria",
+   "speaker": "Marco",
+   "quote": "Maybe... I don't know. 30 euros is a lot when my margin is four percent. I pay nothing for WhatsApp.",
+   "summary": "Marco hesitates at a 30 euro price point due to tight margins and free alternatives.",
+   "type": "willingness_to_pay",
+   "line_start": 16,
+   "line_end": 16,
+   "match": "exact"
+  },
+  {
+   "id": "01_marco_pizzeria#8",
+   "transcript_id": "01_marco_pizzeria",
+   "speaker": "Marco",
+   "quote": "If it was free for a few months and I saw it actually saved time, then we could talk.",
+   "summary": "Marco would want a free trial to prove time savings before considering payment.",
+   "type": "willingness_to_pay",
+   "line_start": 17,
+   "line_end": 17,
+   "match": "exact"
+  },
+  {
+   "id": "01_marco_pizzeria#9",
+   "transcript_id": "01_marco_pizzeria",
+   "speaker": "Marco",
+   "quote": "Once, I googled it. Everything looked made for big chains, with HR modules and stuff. I closed the tab.",
+   "summary": "Marco previously abandoned searching for shift software because existing tools seemed tailored for large chains.",
+   "type": "behavior",
+   "line_start": 19,
+   "line_end": 19,
+   "match": "exact"
+  },
+  {
+   "id": "02_aicha_cafe#1",
+   "transcript_id": "02_aicha_cafe",
+   "speaker": "Aicha",
+   "quote": "Honestly the team sorts it out between themselves. They swap in our group chat and just tell me who's coming.",
+   "summary": "Employees manage their own schedule swaps independently using a group chat.",
+   "type": "behavior",
+   "line_start": 4,
+   "line_end": 4,
+   "match": "exact"
+  },
+  {
+   "id": "02_aicha_cafe#2",
+   "transcript_id": "02_aicha_cafe",
+   "speaker": "Aicha",
+   "quote": "Me? Maybe twenty minutes a week, checking that the swaps make sense. It's not a big deal.",
+   "summary": "The owner spends only twenty minutes a week managing schedule changes.",
+   "type": "behavior",
+   "line_start": 6,
+   "line_end": 6,
+   "match": "exact"
+  },
+  {
+   "id": "02_aicha_cafe#3",
+   "transcript_id": "02_aicha_cafe",
+   "speaker": "Aicha",
+   "quote": "I can't really remember one. Maybe last winter, someone forgot, and I just did the shift myself.",
+   "summary": "Schedule mix-ups are extremely rare and handled by covering the shift personally.",
+   "type": "pain",
+   "line_start": 8,
+   "line_end": 8,
+   "match": "exact"
+  },
+  {
+   "id": "02_aicha_cafe#4",
+   "transcript_id": "02_aicha_cafe",
+   "speaker": "Aicha",
+   "quote": "It works fine. Everyone already has it on their phone, nobody needs to learn anything.",
+   "summary": "Current group chat method is preferred because it requires no new learning.",
+   "type": "workaround",
+   "line_start": 10,
+   "line_end": 10,
+   "match": "exact"
+  },
+  {
+   "id": "02_aicha_cafe#5",
+   "transcript_id": "02_aicha_cafe",
+   "speaker": "Aicha",
+   "quote": "My staff would never download another app just for work. They complain enough about the payroll site.",
+   "summary": "Staff resist downloading additional work-related apps.",
+   "type": "behavior",
+   "line_start": 11,
+   "line_end": 11,
+   "match": "exact"
+  },
+  {
+   "id": "02_aicha_cafe#6",
+   "transcript_id": "02_aicha_cafe",
+   "speaker": "Aicha",
+   "quote": "I wouldn't add a subscription for something that already works.",
+   "summary": "Unwilling to pay for software to solve a problem that is already handled.",
+   "type": "willingness_to_pay",
+   "line_start": 13,
+   "line_end": 13,
+   "match": "exact"
+  },
+  {
+   "id": "02_aicha_cafe#7",
+   "transcript_id": "02_aicha_cafe",
+   "speaker": "Aicha",
+   "quote": "Finding staff at all. Hiring is the nightmare, not the schedule.",
+   "summary": "Hiring staff is a much bigger challenge than managing the schedule.",
+   "type": "pain",
+   "line_start": 15,
+   "line_end": 15,
+   "match": "exact"
+  },
+  {
+   "id": "03_tom_bistro#1",
+   "transcript_id": "03_tom_bistro",
+   "speaker": "Tom",
+   "quote": "I'd say I spend five to six hours a week just on shift stuff. Messages, checking hours so nobody goes over the legal limit, updating the sheet.",
+   "summary": "Tom spends five to six hours weekly on scheduling tasks.",
+   "type": "behavior",
+   "line_start": 5,
+   "line_end": 5,
+   "match": "exact"
+  },
+  {
+   "id": "03_tom_bistro#2",
+   "transcript_id": "03_tom_bistro",
+   "speaker": "Tom",
+   "quote": "It's not WhatsApp exactly, it's that I end up taking screenshots of messages to remember who agreed to what.",
+   "summary": "Tom takes screenshots of messages to track shift agreements as a workaround.",
+   "type": "workaround",
+   "line_start": 7,
+   "line_end": 7,
+   "match": "exact"
+  },
+  {
+   "id": "03_tom_bistro#3",
+   "transcript_id": "03_tom_bistro",
+   "speaker": "Tom",
+   "quote": "Twice this year I lost track of a swap and we were short in the kitchen on a Friday.",
+   "summary": "Lost track of shift swaps twice this year leading to understaffing.",
+   "type": "pain",
+   "line_start": 8,
+   "line_end": 8,
+   "match": "exact"
+  },
+  {
+   "id": "03_tom_bistro#4",
+   "transcript_id": "03_tom_bistro",
+   "speaker": "Tom",
+   "quote": "We pay around 80 euros a month for the payroll software and it has a scheduling module. Nobody uses it, it's too clunky on the phone.",
+   "summary": "The business pays 80 euros monthly for software whose scheduling module is abandoned for being clunky on mobile.",
+   "type": "willingness_to_pay",
+   "line_start": 10,
+   "line_end": 10,
+   "match": "exact"
+  },
+  {
+   "id": "03_tom_bistro#5",
+   "transcript_id": "03_tom_bistro",
+   "speaker": "Tom",
+   "quote": "The owner. And he'll ask why we need another tool when the payroll one supposedly does it.",
+   "summary": "The owner makes purchasing decisions and resists adding tools when existing software claims to cover the feature.",
+   "type": "behavior",
+   "line_start": 13,
+   "line_end": 13,
+   "match": "exact"
+  },
+  {
+   "id": "04_lea_bakery#1",
+   "transcript_id": "04_lea_bakery",
+   "speaker": "Lea",
+   "quote": "Four people, very fixed hours. We start at 4am, same team every day, it hasn't changed in two years.",
+   "summary": "The bakery operates with a small, stable team on fixed schedules that have remained unchanged for two years.",
+   "type": "behavior",
+   "line_start": 2,
+   "line_end": 2,
+   "match": "exact"
+  },
+  {
+   "id": "04_lea_bakery#2",
+   "transcript_id": "04_lea_bakery",
+   "speaker": "Lea",
+   "quote": "Hmm, in the spring, for a wedding. They told me a month before.",
+   "summary": "Shift change requests are extremely rare and communicated well in advance.",
+   "type": "behavior",
+   "line_start": 4,
+   "line_end": 4,
+   "match": "exact"
+  },
+  {
+   "id": "04_lea_bakery#3",
+   "transcript_id": "04_lea_bakery",
+   "speaker": "Lea",
+   "quote": "I write the schedule once a month, it takes fifteen minutes. Changes are rare.",
+   "summary": "Monthly schedule planning takes only fifteen minutes due to rare changes.",
+   "type": "behavior",
+   "line_start": 6,
+   "line_end": 6,
+   "match": "exact"
+  },
+  {
+   "id": "04_lea_bakery#4",
+   "transcript_id": "04_lea_bakery",
+   "speaker": "Lea",
+   "quote": "It's a nice idea, for restaurants maybe. For us I don't see the need.",
+   "summary": "The interviewee sees no need for the product in their own bakery.",
+   "type": "other",
+   "line_start": 8,
+   "line_end": 8,
+   "match": "exact"
+  },
+  {
+   "id": "04_lea_bakery#5",
+   "transcript_id": "04_lea_bakery",
+   "speaker": "Lea",
+   "quote": "Suppliers and flour prices. And paperwork for the health inspection.",
+   "summary": "The owner spends time dealing with suppliers, flour prices, and health inspection paperwork instead of scheduling.",
+   "type": "pain",
+   "line_start": 10,
+   "line_end": 10,
+   "match": "exact"
+  },
+  {
+   "id": "05_sanjay_two_restaurants#1",
+   "transcript_id": "05_sanjay_two_restaurants",
+   "speaker": "Sanjay",
+   "quote": "Each manager does a spreadsheet and posts it in a group chat. When people swap they just write it in the chat.",
+   "summary": "Managers use spreadsheets posted in group chats to handle schedules and shift swaps.",
+   "type": "workaround",
+   "line_start": 4,
+   "line_end": 4,
+   "match": "exact"
+  },
+  {
+   "id": "05_sanjay_two_restaurants#2",
+   "transcript_id": "05_sanjay_two_restaurants",
+   "speaker": "Sanjay",
+   "quote": "Last Thursday. A swap was agreed in the chat but the spreadsheet wasn't updated, and payroll paid the wrong person. Took an hour to fix with the accountant.",
+   "summary": "An unrecorded shift swap caused a payroll error that took an hour to resolve last Thursday.",
+   "type": "behavior",
+   "line_start": 6,
+   "line_end": 6,
+   "match": "exact"
+  },
+  {
+   "id": "05_sanjay_two_restaurants#3",
+   "transcript_id": "05_sanjay_two_restaurants",
+   "speaker": "Sanjay",
+   "quote": "My managers tell me it's close to a day a week each, between the swaps, the no-shows and redoing the plan.",
+   "summary": "Managers spend nearly a day per week each on scheduling, swaps, and no-shows.",
+   "type": "pain",
+   "line_start": 8,
+   "line_end": 8,
+   "match": "exact"
+  },
+  {
+   "id": "05_sanjay_two_restaurants#4",
+   "transcript_id": "05_sanjay_two_restaurants",
+   "speaker": "Sanjay",
+   "quote": "Honestly, for me the bigger problem is no-shows, not swaps. A swap at least means someone is coming.",
+   "summary": "No-shows are considered a bigger problem than shift swaps.",
+   "type": "pain",
+   "line_start": 9,
+   "line_end": 9,
+   "match": "exact"
+  },
+  {
+   "id": "05_sanjay_two_restaurants#5",
+   "transcript_id": "05_sanjay_two_restaurants",
+   "speaker": "Sanjay",
+   "quote": "We tried a scheduling app last year, about 60 euros a month for both sites. We stopped because staff didn't want to use it.",
+   "summary": "A previous scheduling app costing 60 euros a month was abandoned because staff refused to use it.",
+   "type": "behavior",
+   "line_start": 11,
+   "line_end": 11,
+   "match": "exact"
+  },
+  {
+   "id": "05_sanjay_two_restaurants#6",
+   "transcript_id": "05_sanjay_two_restaurants",
+   "speaker": "Sanjay",
+   "quote": "If something made the swap and the approval simple for the staff, I would pay for it, yes. 30 a month per site is nothing compared to one payroll mistake.",
+   "summary": "Willing to pay 30 euros per month per site for a tool that simplifies swaps and approvals for staff.",
+   "type": "willingness_to_pay",
+   "line_start": 12,
+   "line_end": 12,
+   "match": "exact"
+  },
+  {
+   "id": "05_sanjay_two_restaurants#7",
+   "transcript_id": "05_sanjay_two_restaurants",
+   "speaker": "Sanjay",
+   "quote": "I would try it. But my staff decide if it lives or dies, not me.",
+   "summary": "Would try a new tool, but notes that staff adoption determines its success.",
+   "type": "other",
+   "line_start": 14,
+   "line_end": 14,
+   "match": "exact"
+  }
+ ],
+ "mappings": [
+  {
+   "hypothesis_id": "H1",
+   "observation_id": "01_marco_pizzeria#1",
+   "stance": "supports",
+   "rationale": "This quote describes spending hours waiting and dealing with a last-minute shift change, which contributes to the time spent on the issue."
+  },
+  {
+   "hypothesis_id": "H1",
+   "observation_id": "01_marco_pizzeria#2",
+   "stance": "supports",
+   "rationale": "Calling multiple people to fill a last-minute shift adds to the time spent handling shift changes."
+  },
+  {
+   "hypothesis_id": "H1",
+   "observation_id": "01_marco_pizzeria#3",
+   "stance": "supports",
+   "rationale": "The owner explicitly states they spend about four hours a week on calls, messages, and redoing the planning, which aligns with the hypothesis of 3+ hours."
+  },
+  {
+   "hypothesis_id": "H1",
+   "observation_id": "02_aicha_cafe#1",
+   "stance": "contradicts",
+   "rationale": "Since the team sorts swaps out between themselves and only tells the owner who is coming, it implies the owner spends very little time on it."
+  },
+  {
+   "hypothesis_id": "H1",
+   "observation_id": "02_aicha_cafe#2",
+   "stance": "contradicts",
+   "rationale": "Spending only twenty minutes a week on shift swaps directly contradicts the hypothesis that owners spend 3+ hours per week."
+  },
+  {
+   "hypothesis_id": "H1",
+   "observation_id": "02_aicha_cafe#3",
+   "stance": "contradicts",
+   "rationale": "The rarity of issues ('Maybe last winter') implies that handling last-minute changes is not a frequent or time-consuming burden here."
+  },
+  {
+   "hypothesis_id": "H1",
+   "observation_id": "03_tom_bistro#1",
+   "stance": "supports",
+   "rationale": "The owner explicitly states they spend five to six hours a week on messages, hours checking, and updating the sheet, supporting the 3+ hours claim."
+  },
+  {
+   "hypothesis_id": "H1",
+   "observation_id": "03_tom_bistro#2",
+   "stance": "supports",
+   "rationale": "Describing the tedious workaround of taking screenshots to track agreements supports the idea that managing shift changes is time-consuming."
+  },
+  {
+   "hypothesis_id": "H1",
+   "observation_id": "03_tom_bistro#3",
+   "stance": "supports",
+   "rationale": "Losing track of swaps and being short-staffed implies active and problematic time spent managing these changes."
+  },
+  {
+   "hypothesis_id": "H1",
+   "observation_id": "04_lea_bakery#1",
+   "stance": "contradicts",
+   "rationale": "Having a fixed team with hours that haven't changed in two years implies they do not experience last-minute shift changes taking up hours."
+  },
+  {
+   "hypothesis_id": "H1",
+   "observation_id": "04_lea_bakery#2",
+   "stance": "contradicts",
+   "rationale": "Changes happening rarely (like once in the spring for a wedding, months in advance) contradicts the idea of spending 3+ hours *every week* on last-minute changes."
+  },
+  {
+   "hypothesis_id": "H1",
+   "observation_id": "04_lea_bakery#3",
+   "stance": "contradicts",
+   "rationale": "Writing the schedule once a month in fifteen minutes with rare changes means they spend far less than 3 hours a week on this."
+  },
+  {
+   "hypothesis_id": "H1",
+   "observation_id": "05_sanjay_two_restaurants#3",
+   "stance": "supports",
+   "rationale": "The managers reporting close to a day a week each on swaps, no-shows, and planning directly supports the hypothesis that significant time (3+ hours) is spent on this."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "01_marco_pizzeria#1",
+   "stance": "supports",
+   "rationale": "The quote shows the owner experiencing pain and friction when trying to coordinate a shift swap via a group chat due to unresponsiveness."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "01_marco_pizzeria#2",
+   "stance": "supports",
+   "rationale": "The owner having to manually call four people one by one to resolve a shift swap illustrates the tediousness of the current coordination method."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "01_marco_pizzeria#3",
+   "stance": "supports",
+   "rationale": "Spending about four hours a week on calls, messages, and planning demonstrates significant pain and time loss caused by the current shift coordination process."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "01_marco_pizzeria#4",
+   "stance": "supports",
+   "rationale": "The quote explicitly points out the pain of the current method, noting that messages get lost in the group chat and people forget agreements."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "01_marco_pizzeria#5",
+   "stance": "supports",
+   "rationale": "Costly scheduling mistakes resulting from poor coordination via group chats highlight how painful and flawed the current swap method is."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "02_aicha_cafe#1",
+   "stance": "supports",
+   "rationale": "Even though staff sort it out, they still use group chats for swapping, which aligns with the hypothesis about the medium used for coordination."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "02_aicha_cafe#2",
+   "stance": "contradicts",
+   "rationale": "Spending only twenty minutes a week and considering it 'not a big deal' implies that the current way of coordinating is not very painful."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "02_aicha_cafe#3",
+   "stance": "contradicts",
+   "rationale": "Being unable to remember a significant problem and describing a very minor, easily handled incident indicates the current coordination process is not painful."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "02_aicha_cafe#4",
+   "stance": "contradicts",
+   "rationale": "Stating that the current method 'works fine' directly contradicts the hypothesis that owners find their current way of coordinating painful."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "02_aicha_cafe#6",
+   "stance": "contradicts",
+   "rationale": "Stating that they wouldn't add a subscription because the current method 'already works' implies the existing setup is satisfactory, not painful."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "03_tom_bistro#1",
+   "stance": "supports",
+   "rationale": "Spending five to six hours a week on messages and shift tasks points to a significant time drain and pain in the current process."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "03_tom_bistro#2",
+   "stance": "supports",
+   "rationale": "Having to take screenshots of messages to remember who agreed to what shows the cumbersome workaround required by group chats, supporting the pain hypothesis."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "03_tom_bistro#3",
+   "stance": "supports",
+   "rationale": "Losing track of swaps and being short-staffed due to message-based coordination highlights the painful consequences of the current method."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "04_lea_bakery#1",
+   "stance": "contradicts",
+   "rationale": "Having fixed hours and a team that hasn't changed in two years means shift swaps are virtually nonexistent, rendering the premise of painful swap coordination inapplicable."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "04_lea_bakery#3",
+   "stance": "contradicts",
+   "rationale": "Writing the schedule in fifteen minutes with rare changes implies that scheduling and coordination require minimal effort and are not painful."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "04_lea_bakery#4",
+   "stance": "contradicts",
+   "rationale": "Stating 'for us I don't see the need' suggests there is no felt pain or problem with their current operational approach."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "05_sanjay_two_restaurants#1",
+   "stance": "supports",
+   "rationale": "Describing the workflow of spreadsheets posted in group chats and manual text updates shows the rudimentary coordination methods currently in use."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "05_sanjay_two_restaurants#2",
+   "stance": "supports",
+   "rationale": "Agreed swaps getting lost between the chat and spreadsheet, leading to payroll errors that take an hour to fix, demonstrates real operational pain."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "05_sanjay_two_restaurants#3",
+   "stance": "supports",
+   "rationale": "Managers spending close to a day a week on swaps and redoing plans strongly supports the hypothesis that the current way is very painful."
+  },
+  {
+   "hypothesis_id": "H2",
+   "observation_id": "05_sanjay_two_restaurants#6",
+   "stance": "supports",
+   "rationale": "The owner's willingness to pay to make swaps and approvals simple implies that the current coordination method is painful enough to warrant a fix."
+  },
+  {
+   "hypothesis_id": "H3",
+   "observation_id": "01_marco_pizzeria#7",
+   "stance": "contradicts",
+   "rationale": "The interviewee expresses hesitation and states that 30 euros is a lot given their low margins and free alternative."
+  },
+  {
+   "hypothesis_id": "H3",
+   "observation_id": "01_marco_pizzeria#8",
+   "stance": "contradicts",
+   "rationale": "The interviewee wants it to be free initially rather than paying 30 EUR right away."
+  },
+  {
+   "hypothesis_id": "H3",
+   "observation_id": "02_aicha_cafe#6",
+   "stance": "contradicts",
+   "rationale": "The owner explicitly states they wouldn't add a subscription for something that already works, contradicting the hypothesis."
+  },
+  {
+   "hypothesis_id": "H3",
+   "observation_id": "03_tom_bistro#4",
+   "stance": "contradicts",
+   "rationale": "They already pay 80 euros for a tool with a scheduling module that goes unused, implying they would not want to pay for another tool."
+  },
+  {
+   "hypothesis_id": "H3",
+   "observation_id": "03_tom_bistro#5",
+   "stance": "contradicts",
+   "rationale": "Another decision maker controls the budget and will question why another tool is needed, pointing to adoption/budget blockers."
+  },
+  {
+   "hypothesis_id": "H3",
+   "observation_id": "05_sanjay_two_restaurants#5",
+   "stance": "contradicts",
+   "rationale": "They previously abandoned a similar scheduling tool because staff refused to use it, indicating tool adoption risks that undermine purchasing."
+  },
+  {
+   "hypothesis_id": "H3",
+   "observation_id": "05_sanjay_two_restaurants#6",
+   "stance": "supports",
+   "rationale": "The owner explicitly confirms they would pay 30 a month per site for a tool that simplifies swaps and approvals."
+  },
+  {
+   "hypothesis_id": "H3",
+   "observation_id": "05_sanjay_two_restaurants#7",
+   "stance": "contradicts",
+   "rationale": "The owner notes that staff decide if the tool lives or dies rather than them, introducing a barrier to adoption that weakens the hypothesis."
+  }
+ ],
+ "leading_questions": [
+  {
+   "transcript_id": "01_marco_pizzeria",
+   "line": 13,
+   "question": "Wouldn't it be great if an app did all of that for you?",
+   "problem": "leading",
+   "rewrite": "How do you currently try to solve these scheduling issues?",
+   "source": "llm"
+  },
+  {
+   "transcript_id": "01_marco_pizzeria",
+   "line": 15,
+   "question": "Would you pay 30 euros a month for it?",
+   "problem": "hypothetical",
+   "rewrite": "Have you ever spent money on tools to manage your restaurant operations?",
+   "source": "llm"
+  },
+  {
+   "transcript_id": "03_tom_bistro",
+   "line": 6,
+   "question": "How much do you hate WhatsApp for this?",
+   "problem": "leading",
+   "rewrite": "What tool do you use to coordinate shift changes?",
+   "source": "llm"
+  },
+  {
+   "transcript_id": "03_tom_bistro",
+   "line": 14,
+   "question": "If you could change one thing, what would it be?",
+   "problem": "hypothetical",
+   "rewrite": "What steps have you taken to try and fix the shift swap tracking issue?",
+   "source": "llm"
+  },
+  {
+   "transcript_id": "04_lea_bakery",
+   "line": 7,
+   "question": "Do you think our idea is good?",
+   "problem": "pitching",
+   "rewrite": "What tools or methods do you currently use when managing your team's schedule?",
+   "source": "llm"
+  },
+  {
+   "transcript_id": "05_sanjay_two_restaurants",
+   "line": 13,
+   "question": "Would you use it if we built it?",
+   "problem": "hypothetical",
+   "rewrite": "Have you considered looking for or trying other tools since you stopped using the last one?",
+   "source": "llm"
+  }
+ ],
+ "rejected_quotes": 0,
+ "errors": [],
+ "guide": {
+  "for_example_verdicts": {
+   "H1": "need_more_data",
+   "H2": "validated",
+   "H3": "invalidated"
+  },
+  "questions": [
+   {
+    "hypothesis_id": "H3",
+    "question": "Tell me about a time in the last month when you paid for a new software tool for your restaurant. How did you decide on the budget, and what was the approval process like?",
+    "why": "Explores actual willingness to pay and software budgeting behavior without asking hypothetical pricing questions.",
+    "warning": ""
+   },
+   {
+    "hypothesis_id": "H3",
+    "question": "What tools or services are you currently paying a monthly subscription for in your restaurant, and what happened the last time you considered canceling one of them?",
+    "why": "Uncovers the perceived value threshold for monthly SaaS tools in this segment.",
+    "warning": ""
+   },
+   {
+    "hypothesis_id": "H1",
+    "question": "Walk me through what happened last week when an employee called in sick or needed to change their shift at the last minute. Exactly what steps did you take and how long did each take?",
+    "why": "Measures actual time spent on shift changes to resolve the balanced supporting/contradicting data for H1.",
+    "warning": ""
+   },
+   {
+    "hypothesis_id": "H1",
+    "question": "How many hours did you personally spend dealing with scheduling or shift adjustments last week? Can you walk me through the specific days and instances?",
+    "why": "Quantifies past behavior regarding time investment rather than relying on estimates.",
+    "warning": ""
+   },
+   {
+    "hypothesis_id": "H3",
+    "question": "Tell me about the last time you tried to solve an operational headache by purchasing a tool. How much did it cost, and how did you calculate if it was worth the money?",
+    "why": "Investigates past purchasing decisions related to operational pain points.",
+    "warning": ""
+   },
+   {
+    "hypothesis_id": "H1",
+    "question": "What is the most recent shift coverage emergency you had to handle, and what time of day were you interrupted to fix it?",
+    "why": "Captures concrete past events around schedule disruptions and the exact friction caused.",
+    "warning": ""
+   }
+  ]
+ }
+}

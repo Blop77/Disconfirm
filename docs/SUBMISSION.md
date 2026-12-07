@@ -2,6 +2,8 @@
 
 **Demo video (≤3 min, shows both checkpoints):** https://youtu.be/PMNwBKJ6c2I (YouTube, Unlisted, uploaded 2026-12-07)
 
+**Free test path for judges:** https://blop77.github.io/Disconfirm/demo/ (no install, no key: replays a real Gemini free-tier run recorded 2026-12-08). Live: run locally with a free key or Ollama (README).
+
 > Items marked `[TODO]` must be filled with **real, measured** values before submitting. Do not estimate them from this file.
 
 ## AI Disclosure Statement

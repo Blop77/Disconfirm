@@ -1,0 +1,13 @@
+Interviewer: Ben, thanks. How many staff do you have across your franchise locations?
+Ben: I run three coffee shops, each with about 8 staff. That’s 24 people total.
+Ben: We use a shared Google Sheet for scheduling, and we handle swaps via email. It’s slow.
+Interviewer: How much time does the owner spend on that?
+Ben: About 1.5 hours a week, mostly checking emails and confirming changes.
+Ben: Last month, one of my shops had to cancel a shift because the person didn’t show up. We had to scramble and call someone else over from another shop.
+Interviewer: Would a single‑tap swap system be helpful?
+Ben: Maybe, but we already have a point‑of‑sale system that tracks hours. Integrating something new feels risky.
+Ben: We pay 25 EUR per month for that POS, and it’s already a lot of software. I’d need a clear ROI.
+Interviewer: Would you pay 30 EUR per month for an app that handles shift swaps?
+Ben: I’d say no unless it saves me at least 30 minutes per week. The current system is “fine” for most of the time.
+Ben: We do have a shift‑swap feature in our POS, but it’s buried and hard to use. That’s why we’re stuck on email now.
+Ben: The owner sometimes overrides swaps, which is a pain point. If the app could show approvals quickly, it might help.

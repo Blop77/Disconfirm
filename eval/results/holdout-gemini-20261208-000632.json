@@ -1,0 +1,32 @@
+{
+  "evidence_total": 7,
+  "evidence_found": 6,
+  "evidence_correct_stance": 6,
+  "contradicting_found_correct": "1/2",
+  "supporting_found_correct": "5/5",
+  "leading_questions_flagged": "8/8",
+  "leading_flags_total": 9,
+  "links_judged": 7,
+  "links_off_topic": 1,
+  "observations": 28,
+  "mappings": 27,
+  "quotes_rejected_unverifiable": 0,
+  "errors": [],
+  "misses": [
+    {
+      "transcript": "07_Ben_Franchise",
+      "anchor": "I\u2019d say no unless",
+      "hypothesis": "H3",
+      "stance": "contradicts",
+      "got": "not found"
+    }
+  ],
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "seconds_wall": 44.1,
+  "llm_calls": 7,
+  "cached_calls": 0,
+  "prompt_tokens": 7806,
+  "completion_tokens": 7724,
+  "retries": 1
+}

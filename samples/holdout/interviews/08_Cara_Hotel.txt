@@ -1,0 +1,12 @@
+Interviewer: Hi Cara, thanks for taking the time. How many staff members are in your hotel restaurant?
+Cara: We have about 35 people, including kitchen and front‑of‑house staff.
+Cara: We use a paper schedule that we hand out every Friday. For last‑minute changes, I email the manager and wait for a reply.
+Interviewer: Roughly how much time does that take you weekly?
+Cara: I’d say around 3.5 hours, mostly chasing responses and updating the paper schedule.
+Cara: One time, a chef called in sick at 4 pm and I had to pull the sous‑chef from another restaurant. That was stressful.
+Interviewer: Would you consider a digital swap tool?
+Cara: Possibly, but we’re used to the paper system. The staff are not very tech‑savvy.
+Interviewer: Would you pay 30 EUR per month for a tool that handles shift swaps?
+Cara: No, I’d need to see it reduce my time by at least an hour a week. We’re already paying 50 EUR for the POS system that handles reservations.
+Cara: The current system works fine for scheduling, but swapping is a pain. I could use a quick approval feature though.
+Cara: My manager sometimes decides on the spot, which makes it hard to keep a record. A tool could help with transparency.

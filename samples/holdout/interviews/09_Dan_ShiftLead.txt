@@ -1,0 +1,12 @@
+Interviewer: Dan, thanks. How many people do you oversee in the coffee chain?
+Dan: I’m the shift lead for a 20‑person team across two locations.
+Dan: We use Slack for communication and a shared Trello board for schedules. It’s clunky.
+Interviewer: How much time does coordinating swaps take you?
+Dan: About 1 hour a week, mostly checking Slack messages and updating Trello.
+Dan: Last week, someone wanted to swap at 6 pm and I had to call the owner for approval. That delayed everything.
+Interviewer: Would a one‑tap swap system be useful?
+Dan: Definitely. I’d love instant approvals and reminders.
+Interviewer: Would you pay 30 EUR per month for such a tool?
+Dan: I’d be open to it if it cuts my time by 20 minutes a week. We already pay 10 EUR for the Trello premium plan.
+Dan: The owner sometimes signs off on Slack, which is not ideal. A dedicated app could streamline that.
+Dan: We’re looking for ways to reduce admin time, so I’m listening.

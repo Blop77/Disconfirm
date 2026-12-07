@@ -1,0 +1,11 @@
+{
+  "author_model": "openai/gpt-oss-20b (LM Studio, local), interviews only",
+  "labellers": "same model, two separate blind calls, never shown Disconfirm's prompts or outputs",
+  "labeller_a_labels": 22,
+  "labeller_b_labels": 29,
+  "agreed_labels": 7,
+  "agreement_jaccard": 0.159,
+  "leading_a": 8,
+  "leading_b": 8,
+  "leading_agreed": 8
+}
