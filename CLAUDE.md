@@ -117,6 +117,7 @@ Subagents only run when someone invokes them; nothing runs them automatically. *
 | change the UI noticeably | **frontend-polisher**, then re-run the checks above | consistency, states, reduced motion |
 | reach a milestone (feature freeze, pre-video, pre-submit) | **judge-simulator** | rubric score and the top 5 fixes |
 | write submission material (final stretch) | **pitch-writer**, using measured numbers only | Devpost page, video script, pitch |
+| do bulk text work (review vs a source, fact/number checks, summaries, drafts) | the user's **local model** via the `local-model` skill (`~/.claude/skills/local-model/`) | saves Claude usage; verify its findings and report what it did |
 
 Brief every subagent with: the files it may touch, the files it must not touch (`.env`, git, `hackathon-agents/`), and that it must report the commands it ran and their real output. Review its diff before committing. Agents haven't committed anything themselves.
 
