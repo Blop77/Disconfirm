@@ -1,0 +1,102 @@
+Interviewer: Hi Omar, thanks for meeting with me today. How’s your week been so far?
+Omar: Hey, no problem. It's been a bit crazy—just got the new delivery truck delivered and my kitchen staff are all over the place.
+Interviewer: Sounds hectic! Before we dive in, can you tell me a bit about your restaurant?
+Omar: Sure. I run "Burgers & Beyond," a small burger joint in the city center. We’ve got 11 staff on any given shift—3 cooks, 4 front‑desk guys, and a couple of servers.
+Interviewer: Nice. How long have you been running it?
+Omar: About three years now. Started on a tiny space, and we’ve expanded the kitchen and added a bar area last year.
+Interviewer: Great. Let’s talk about scheduling. What tools do you currently use to manage your staff shifts?
+Omar: We’re on a paid scheduling app—"ShiftMaster Pro." I pay about 15 euros per month for it. It’s decent for creating the calendar, but you still have to manually approve swaps.
+Interviewer: When a staff member wants to swap, what’s the process?
+Omar: They text me or ping in our group chat on WhatsApp. I read the request, check if the slot is covered, then send a confirmation back. It’s quick when there are no conflicts, but it gets messy in the evenings.
+Interviewer: Have you ever had to spend a lot of time on last‑minute changes?
+Omar: Oh, all the time. Last week we had two servers call in sick at 4 pm on a Saturday night. I had to scramble, find replacements from the roster, and then contact them via text. That alone took about 45 minutes just to get everyone on board.
+Interviewer: That's a lot of time for a single incident. How often does that happen?
+Omar: Roughly two to three times a week on average. We have high turnover, so people drop out or call in sick frequently.
+Interviewer: Do you keep any record of how much time you spend on these things?
+Omar: Not formally. I just know it feels like a big chunk of my day—like maybe an hour or more, especially on busy days.
+Interviewer: Have you tried any other scheduling solutions?
+Omar: We looked at "FlexiSched" a year ago, but it was too complicated for our team. They also had a free version that lacked the approval workflow, so we stuck with ShiftMaster Pro.
+Interviewer: You mentioned high turnover. What’s the average tenure of your staff?
+Omar: About three months, give or take. Some stay longer if they’re good, but most of us rotate out quickly.
+Interviewer: That must make scheduling even more challenging.
+Omar: Exactly. Every time someone leaves, I have to re‑allocate their hours and find a replacement on short notice.
+Interviewer: When you do a shift swap, how much time does it take from start to finish?
+Omar: If both people are available and there’s no conflict, I can approve in under a minute. But if the swap creates a gap or overlaps with another shift, I have to check the roster again, call a backup staff member—sometimes it takes up to 20 minutes.
+Interviewer: So the approval time can vary a lot. Have you ever thought about automating that?
+Omar: Yeah, I’ve thought about it. The idea of having an app let staff swap with one tap and have me just give a quick thumbs‑up sounds great. But I’m skeptical about whether it would actually save time.
+Interviewer: What would make you consider switching to a new tool?
+Omar: I’d be willing to pay if it cuts my scheduling time by at least 30 minutes a week and reduces the number of last‑minute scramble incidents.
+Interviewer: What price point would you find acceptable?
+Omar: Probably around 25 to 30 euros a month. I already pay 15 for ShiftMaster Pro, so it needs to be cheaper or offer something extra.
+Interviewer: Do you think your staff would use a new app for swapping?
+Omar: Most of them are comfortable with phones. They already use WhatsApp, so a dedicated app might feel like extra work unless it’s really easy.
+Interviewer: Have you had any specific incidents where a swap caused problems?
+Omar: Yes, last month one of the servers wanted to swap with another who was on a vacation shift. I had to manually adjust the other shift, and it caused confusion because we didn’t have a backup. That took about 30 minutes to fix, and the server was unhappy.
+Interviewer: How did you handle that?
+Omar: I called the other staff member and offered them a double shift for the next week. That was fine, but it added to my workload.
+Interviewer: Do you think a tool that auto‑suggests backups could help?
+Omar: Possibly. If it could flag when a swap would create a gap and suggest a backup, that’d be useful.
+Interviewer: What about the owners’ role? How much of your time is spent on approving swaps versus other tasks?
+Omar: I’d say about 20% of my time goes to approvals, especially on busy nights. The rest is inventory ordering, managing suppliers, dealing with the landlord, and running the business.
+Interviewer: Speaking of landlords, how are your rent negotiations going?
+Omar: The landlord has been asking for a 5% increase next year. I’m debating whether to negotiate or just accept it, depending on my margins.
+Interviewer: Have you considered how a smoother scheduling process could affect your rent or other expenses?
+Omar: If I spend less time on scheduling, I can focus more on marketing and inventory, potentially increasing revenue. That could offset a higher rent or a better scheduling tool.
+Interviewer: Back to the app—would you prefer an owner‑only approval screen or a full integration with your staff’s calendars?
+Omar: Ideally, a simple owner approval screen. I don’t want to manage it like a full HR system; just a quick notification that says “Swap approved?”
+Interviewer: How often do you actually use the paid features of ShiftMaster Pro?
+Omar: I use the scheduling grid, the export to Excel for payroll, and the SMS reminders. The real-time approval feature is rarely used because swaps are handled manually.
+Interviewer: If a new app could replace those features and add swap automation, would you consider it?
+Omar: I’d be tempted. But I’d need a free trial first to see if it really saves time.
+Interviewer: What’s the biggest pain point in your current scheduling process?
+Omar: The lack of real‑time visibility. I can’t always see who’s available or if a swap will leave a gap, so I end up making last‑minute calls.
+Interviewer: Have you ever tried to automate that with spreadsheets?
+Omar: I used a Google Sheet once, but it was clunky. Everyone had to update it manually, and errors were common.
+Interviewer: Do you think staff would be comfortable using a new app?
+Omar: Most of them are used to texting and WhatsApp. If the app is intuitive, I think they'd adopt it quickly. Some older staff might need a quick tutorial.
+Interviewer: If the app could give you a 3‑minute summary of all pending swaps, would that help?
+Omar: Definitely. If I could glance at the screen and approve or decline each in a few taps, that would cut down my workload.
+Interviewer: Would you be willing to pay 30 euros a month for that?
+Omar: If it truly saves me at least half an hour a week, yes. I’m willing to try it for the first few months.
+Interviewer: Are there any features you’d find essential?
+Omar: Automatic conflict detection, backup suggestions, a simple approval button, and maybe the ability to set “no‑swap” periods for certain staff.
+Interviewer: How do you currently handle backup staffing when someone calls in sick?
+Omar: I have a list of part‑time workers who can come on short notice. I call them and ask if they’re free; sometimes they say no because of other gigs.
+Interviewer: Would an app that automatically notifies backups help?
+Omar: Yeah, if it could ping the list and let them say “yes” or “no” in a single tap, that’d speed things up.
+Interviewer: Do you think your staff would complain if they had to use a new tool?
+Omar: Some might, but most of them are tech‑savvy. If it saves them time by reducing the need to ask you for approvals, they'd probably like it.
+Interviewer: In your experience, how much time do you lose when a swap creates an uncovered shift?
+Omar: Roughly 15 to 20 minutes of my time—checking the roster, calling a backup, updating records.
+Interviewer: Would that be worth paying for a solution?
+Omar: Possibly, if it cuts out even half of that.
+Interviewer: Let’s talk about your staff numbers again. You have 11 people—how many are full‑time versus part‑time?
+Omar: About 6 full‑time, the rest are part‑time or casual. The part‑time guys usually work 20–30 hours a week.
+Interviewer: Do you think the part‑time staff would be more flexible with swaps?
+Omar: Usually, yes. They’re often looking for extra hours or willing to shift around.
+Interviewer: Have you tried scheduling them on a rotating basis?
+Omar: We do a weekly rotation for the front desk, but it’s manual. The app could automate that rotation and let them see their upcoming shifts in advance.
+Interviewer: How much do you currently pay your staff per hour?
+Omar: The cooks get 12 euros, servers 10 euros. We’re on the lower end of the market to stay competitive with other burger spots.
+Interviewer: Do you think a better scheduling tool could help you keep staff happier and reduce turnover?
+Omar: Possibly. If they know their shifts are stable or can swap easily, they’re less likely to leave for a more predictable job.
+Interviewer: What’s your biggest goal for the next year?
+Omar: I want to increase sales by 15% and reduce staff turnover. Better scheduling could help both.
+Interviewer: Do you have any reservations about using a new tool?
+Omar: My main concern is cost and whether the staff will actually use it. Also, I don’t want to add another subscription if it doesn’t deliver clear benefits.
+Interviewer: If the app could give you a monthly report on time saved, would that help justify it?
+Omar: Yes. If I can see a chart that shows how many minutes I saved, it would make the decision easier.
+Interviewer: Have you ever tried to track your scheduling time manually?
+Omar: I once kept a notebook for a week, noting every minute spent on approvals. It showed I was spending about 3 hours a week—mostly during peak nights.
+Interviewer: That’s significant. Would you consider that time worth paying for a tool?
+Omar: If the tool can reduce that to 1 hour, I’d definitely consider it.
+Interviewer: Are there any other features you wish your current app had?
+Omar: A real‑time calendar that shows who’s available, a quick way to assign tasks like inventory checks.
+Interviewer: How do you handle inventory and supplier orders?
+Omar: We use a simple spreadsheet and email suppliers. It’s tedious but works.
+Interviewer: Do you think an integrated system could help?
+Omar: Maybe, but I’m not ready to overhaul everything. Scheduling is my first priority.
+Interviewer: Thanks for sharing all that, Omar. One last question—if you had a magic wand and could fix one thing about shift swapping, what would it be?
+Omar: It would be a system that automatically handles swaps, finds backups, and lets me approve in one click. No more texts or group chats.
+Interviewer: That sums it up nicely. Thanks again for your time today. We'll keep you posted on how this evolves.
+Omar: Sounds good, thanks for listening. Good luck with the app!

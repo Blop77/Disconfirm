@@ -226,4 +226,13 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
   - 3 runs after the fix: evidence 14–20/22, **contradicting 5–9/11** (weaker than Gemini), leading 5/5, 0 invented, 8 calls, 19.7k–21.2k tokens, 96–108 s, 0 errors.
   - Docs, site card ("Tested · 3 runs") and the Devpost story are updated. Site check: 0 overlaps and 0 overflow at 5 widths.
   - demo-tester wasn't run for this llm.py retry change; covered by unit tests.
+- **2026-12-08: checkpoint 2 and polish**
+  - **Founder adds evidence the agent missed:** available in the app and the replay demo. Interviewer, speaker-only, empty and duplicate lines are refused. The decision log counts and marks additions, and additions are not counted as overrides.
+  - The verdict reason now needs at least 6 words.
+  - **Interviewer-name setting:** relabels the founder's own name, and a first name matches a full name. The app warns when no interviewer lines are found.
+  - "Analyse again" now needs a confirmation tick once there are overrides, additions or verdicts.
+  - demo-tester found and fixed 3 bugs (the log overcounted additions after "Not relevant", a stale warning, speaker-only lines). 35 tests.
+  - **Set D:** `samples/long_d/`, 3 long interviews (5,229 words) by gpt-oss-20b, written as plain text because JSON kept breaking. It pairs with Set C to counterbalance long transcripts in the time study. The Set C/D READMEs no longer claim model labels.
+  - YouTube description updated (Claude Code credit, demo link); GitHub social preview uploaded and verified byte-identical.
+  - The time-study README has an example row; `results.csv` stays header-only until real testers fill it.
 

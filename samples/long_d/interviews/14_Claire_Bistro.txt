@@ -1,0 +1,62 @@
+Interviewer: Hi Claire, thanks for meeting with me today. How’s your week going so far?
+Claire: Hey! Pretty hectic, actually. We just had a last‑minute change with the pastry chef who had to cancel because of an illness, and then we were scrambling to fill that slot.
+Interviewer: That sounds stressful. How do you usually handle shift changes like that?
+Claire: Well, my partner runs the rota on a spreadsheet and I use a shared Google Sheet. If someone needs to swap, we just send a quick text or post in our WhatsApp group, and then I have to approve it on the sheet.
+Interviewer: What does that approval process look like for you?
+Claire: I get a notification on my phone, open the sheet, click “Approved” or “Denied,” and then send a confirmation back. It’s quick in theory, but when it’s the middle of service or I’m dealing with a supplier call, it can take 10‑15 minutes.
+Interviewer: Have you ever had to deal with a shift swap that took longer than that?
+Claire: Oh, absolutely. Last month we had a kitchen manager who wanted to swap with the front‑of‑house guy for a whole weekend. I had to check if it would affect our staffing numbers, talk to the manager about training for that role, and then confirm with the owner. That whole thing took about an hour.
+Interviewer: Wow, that’s a lot of coordination. Do you keep track of how much time is spent on these changes?
+Claire: Not really, but I’ve noticed that between the weekend and weekdays, it’s about 3–4 hours a week just juggling those last‑minute swaps.
+Interviewer: Interesting. Do you feel that’s a significant drain on your time?
+Claire: Definitely. I’m juggling payroll, inventory, and the owner’s side of things. Every extra minute on shift swaps feels like a minute less to do other tasks.
+Interviewer: What tools do you use for scheduling beyond the spreadsheet?
+Claire: We actually use a basic scheduling app called ShiftSnap, but it’s mostly for posting the initial schedule. For swaps, we still rely on WhatsApp and the sheet because ShiftSnap doesn’t have a swap function.
+Interviewer: How does your partner handle the rota?
+Claire: He updates it every Friday for the next week, using a template I created. It’s straightforward but when a last‑minute change comes up, he has to manually adjust the sheet and then I have to approve it.
+Interviewer: Have you ever considered a different tool that could streamline this?
+Claire: We’ve looked at a few, like BambooHR and Deputy, but they’re pricey for a small bistro. Plus, we only need shift swapping, not full HR management.
+Interviewer: Would you be willing to try a tool that focuses just on shift swaps?
+Claire: Maybe, if it’s affordable and doesn’t add complexity. We’re on a tight budget; anything that saves me an hour or two per week would be worth it.
+Interviewer: Speaking of budget, how much do you think your business could spend on a tool like that per month?
+Claire: Honestly, I’d say around €25–€35. Anything more feels like a stretch for us.
+Interviewer: Do you think the current process is painful? How would you describe it?
+Claire: Painful, yes. The pain point is that I have to keep checking my phone for swap requests and then manually update the sheet. If someone cancels at 3 pm, I’m in the middle of a supplier call and I have to pause everything. It’s disruptive.
+Interviewer: Have you had any incidents where a delayed swap caused bigger problems?
+Claire: Yes, last week our head waiter had to take a sudden leave. We didn’t have a ready replacement in the sheet, so I had to call a freelancer who cost us an extra €200 for that shift. That could have been avoided with a smoother swap process.
+Interviewer: That sounds costly. Does the cost of scrambling for replacements add up?
+Claire: It does, especially when it’s a recurring issue. We’ve had to pay an extra €150 in overtime for the front‑of‑house team because we didn’t have enough hands when a key person was out.
+Interviewer: So, the time and money spent on last‑minute swaps are significant for you.
+Claire: Exactly. We’re small, so every inefficiency hurts.
+Interviewer: How do you handle payroll for your staff?
+Claire: I process it through a simple Excel sheet and then export to our bank for transfers. The shift swaps can throw off the hours, so I have to adjust that manually as well.
+Interviewer: Do you think a tool that automates the swap approval would help with payroll accuracy?
+Claire: Absolutely. If the system could automatically recalculate hours and send me a notification, that would save me a lot of back‑and‑forth.
+Interviewer: Have you ever used an app that automates approvals?
+Claire: Not for shifts. We have a basic invoicing tool, but nothing that links approvals to scheduling.
+Interviewer: If there were an app that let staff swipe a “swap” button and the owner gets an instant notification, how quickly could you respond?
+Claire: I’d be able to approve within 30 seconds, as long as the app is on my phone and I’m not in a meeting.
+Interviewer: That would cut down the 10‑15 minute approvals you mentioned earlier.
+Claire: Yes, and it would reduce the risk of forgetting to approve or double‑booking a shift.
+Interviewer: Are there any features you’d absolutely need in such an app?
+Claire: A clear view of who’s on which shift, a way to see if swapping would affect coverage thresholds—like we can’t have fewer than 5 people on the kitchen staff at any time. Also, an audit trail so I can see who swapped with whom and when.
+Interviewer: Do you think your staff would be comfortable using a new app?
+Claire: Most of them are tech‑savvy; they use WhatsApp and Instagram. They’d probably adapt quickly if it’s intuitive.
+Interviewer: What would make you hesitant to adopt a new tool?
+Claire: Cost is the main thing. Also, if it requires me to learn a whole new system or change my current spreadsheet workflow significantly.
+Interviewer: Understood. If the app were priced at €30 a month, would that be acceptable?
+Claire: That’s right around the upper limit of what I’d consider reasonable. If it saves me a couple of hours, that’s worth the price.
+Interviewer: Have you heard of any competitors offering similar services?
+Claire: We’ve seen a few in the market, like ShiftSync and FlexiShift, but they’re aimed at larger chains. They charge a monthly fee plus per‑user fees, which is too much for us.
+Interviewer: So you’re looking for a lightweight solution specifically tailored to small bistros?
+Claire: Exactly. Something that doesn’t overwhelm us with features we don’t need.
+Interviewer: How often do you think shift swaps happen in your bistro?
+Claire: Roughly 10–12 times a week, most of them are last‑minute.
+Interviewer: That’s quite frequent. Do you think the time spent on these is a significant portion of your weekly workload?
+Claire: Definitely. If I could reduce it from 3 hours to maybe an hour or less, that would free up a lot of time for other tasks.
+Interviewer: Would you be willing to participate in a beta test if the tool were free for a few months?
+Claire: Yes, I’d be interested. We’re always open to improving our processes if it helps the business run smoother.
+Interviewer: Great. We’ll keep you in mind. Anything else you’d like to add about your current scheduling challenges?
+Claire: Just that the unpredictability of staff availability is a constant headache. If we could make swaps easier, it would reduce stress for everyone—staff and owners alike.
+Interviewer: Thank you so much, Claire. Your insights are incredibly helpful.
+Claire: No problem! Glad I could help.

@@ -1,0 +1,110 @@
+Interviewer: Hi Yusuf, thanks for meeting with me today. How’s your day going so far?
+Yusuf: Oh, hey! It’s a bit hectic—just finished the morning dough batch and now I’m juggling inventory checks.
+Interviewer: Sounds busy! I’d love to hear about how you manage the staff schedules at your bakeries.
+Yusuf: Sure thing. I run two places, right? The first one’s a 30‑square‑meter shop on Rue de la Boulangerie, and the second is a bit bigger, about 45 square meters on Rue du Pain.
+Interviewer: And how many people do you employ?
+Yusuf: Nine in total—four at the first shop, five at the second. Mostly family members and a couple of part‑time guys who come in for the early shifts.
+Interviewer: How do you usually handle shift swaps or last‑minute changes?
+Yusuf: Honestly, we’re still doing it the old school way. I post a message on our group WhatsApp chat, sometimes we’ll text individually if it’s urgent.
+Interviewer: Do you find that process challenging?
+Yusuf: It can be a real headache, especially on weekends. Last Friday, one of the helpers at the first shop called in sick at 3 pm, and I had to scramble. I texted the other staff, tried to find a replacement in the group chat, but no one was free.
+Interviewer: How much time did that take?
+Yusuf: I’d say about an hour and a half. I was on the phone, texting back and forth, trying to keep the bakery running smoothly.
+Interviewer: That’s a lot of time for one shift change. Do you think that’s typical for most owners?
+Yusuf: I’d guess so. We’re small, but we’re also the only bakery in that block, so any downtime means lost sales.
+Interviewer: When you’re looking for a replacement, what’s the usual workflow?
+Yusuf: I usually start by checking if any of my regulars can cover. If not, I’ll call a friend who’s a baker somewhere else and see if they can swing it. Sometimes I end up calling the local staffing agency, but that’s expensive—about €30 for a one‑hour shift.
+Interviewer: That sounds pricey. Do you use any other tools besides WhatsApp and texts?
+Yusuf: We have a simple spreadsheet on Google Sheets that tracks who’s scheduled for each day. I keep it updated manually, but it’s not great for last‑minute changes because everyone has to check the sheet.
+Interviewer: How often do you find yourself needing to adjust schedules?
+Yusuf: Maybe once or twice a week, sometimes more on holidays. For instance, last month we had two staff members take time off for a family event, so I had to shuffle the whole schedule.
+Interviewer: Did you end up using any paid services or apps for scheduling?
+Yusuf: We tried a free app called "Shift Planner" once. It was okay for initial planning, but it didn’t have a quick swap feature. You had to edit the calendar manually and then send out an email or WhatsApp link—still time‑consuming.
+Interviewer: How do you feel about the cost of a dedicated scheduling tool?
+Yusuf: If it saved me, say, two hours a week, I’d consider paying. Right now we’re on a tight budget—our rent is €800 a month, utilities another €200. A €30 monthly fee isn’t huge if it cuts down on my time and reduces missed sales.
+Interviewer: Let me ask a hypothetical—if there were an app that let you approve a shift swap with just one tap, would you be willing to try it?
+Yusuf: Absolutely. I’d love something that lets me see all the swap requests at a glance and just hit approve or decline.
+Interviewer: Would you pay anything for that?
+Yusuf: I’d be open to a subscription. Maybe €25 or €30 per month, as you said, if it actually makes my life easier.
+Interviewer: Have you ever had to pay a third‑party agency for a shift? How much did that cost?
+Yusuf: Yeah, last month we needed someone to cover a two‑hour shift on a Sunday. The agency quoted €35 for that. We ended up paying, but it was stressful to find someone on short notice.
+Interviewer: That’s a fair point. How many times do you end up using the agency in a month?
+Yusuf: Roughly once or twice. Most of the time we rely on family and friends.
+Interviewer: Do you think that’s sustainable as your business grows?
+Yusuf: Honestly, no. We’re already looking to expand our menu and maybe open a third shop. The family can’t keep up with all the shifts, so we’ll need to hire more staff.
+Interviewer: How do you currently handle hiring?
+Yusuf: We post on local job boards and ask for referrals. Once we hire, I add them to the Google Sheet and the WhatsApp group.
+Interviewer: When you’re new hires, do they struggle with scheduling?
+Yusuf: Sometimes. They don’t know the routine yet, so they ask a lot about when to come in. That’s why having a clear schedule helps them feel secure.
+Interviewer: Do you think a shift‑swap app would help new hires too?
+Yusuf: Definitely. If they could see their upcoming shifts and swap with a peer, it would reduce confusion.
+Interviewer: What about the owners’ perspective—do you feel you’re spending a lot of time on scheduling?
+Yusuf: For me, it’s probably about two to three hours a week. I check the schedule at the start of each day, adjust if needed, and then do a final review before closing.
+Interviewer: And how does that compare to other tasks you have?
+Yusuf: Well, I spend about 10 hours a week on inventory—ordering flour, sugar, yeast. That’s the bulk of my time. Scheduling is a smaller slice but still significant.
+Interviewer: If an app could reduce your scheduling time by 50%, would that free up enough for other tasks?
+Yusuf: Absolutely. Even an hour a week is valuable when you’re running two shops.
+Interviewer: Do you think other bakery owners would face similar challenges?
+Yusuf: I talked to a friend who runs a patisserie in the next town. He said he also spends hours on scheduling, especially during the holiday season.
+Interviewer: That’s interesting. What tools does he use?
+Yusuf: He uses a combination of Google Calendar and an Excel sheet. No dedicated app, just spreadsheets.
+Interviewer: So you see a gap in the market?
+Yusuf: Yeah, I think so. We’re all using the same low‑tech solutions, and they’re not great for quick swaps or approvals.
+Interviewer: If the app had a feature to notify staff of open shifts automatically, would that help?
+Yusuf: For sure. I often have a last‑minute shift open—like a 2 pm to 4 pm slot on a Sunday. If the app could ping people who’re available, I’d get a reply faster.
+Interviewer: How many staff would you need to cover that shift?
+Yusuf: Just one. But sometimes I have a second helper for the whole day, so I’d need two people if it’s a full shift.
+Interviewer: Do you have any examples where the lack of such a system caused lost sales?
+Yusuf: Yes, last year on New Year’s Eve we had a baker fall ill at 9 am. We couldn’t open until noon because we didn’t have a replacement ready. We lost about €200 in sales that day, plus the customer was upset.
+Interviewer: That’s a clear cost. Would you consider paying for an app to avoid that?
+Yusuf: Absolutely, if it guarantees a quick replacement.
+Interviewer: What about the cost of the app—do you think €30 a month is reasonable?
+Yusuf: I’d say it’s within reason. If the app saves me, say, 30 minutes a week, that’s €4‑5 in saved time per month.
+Interviewer: Does the app need to integrate with your existing tools?
+Yusuf: Ideally, yes. I’d like it to sync with the Google Sheet or the calendar so I don’t have to double‑enter data.
+Interviewer: Have you used any integrations before?
+Yusuf: We tried Zapier once to link the sheet to a Slack channel, but it was overkill.
+Interviewer: How do you feel about learning new software?
+Yusuf: I’m not a tech wizard, but I’ve learned enough to use Excel and Google apps. A user‑friendly interface would be key.
+Interviewer: Are there any features that would make the app indispensable for you?
+Yusuf: Quick approval, automatic notifications, a simple dashboard showing who’s available. And maybe a way to set “cannot swap” times—like if I’m on vacation.
+Interviewer: Would you want the app to have a payment integration for third‑party staff?
+Yusuf: That would be cool. If we can pay a freelancer through the app, it streamlines everything.
+Interviewer: Do you think other owners would be interested in that?
+Yusuf: Probably. If they’re hiring temporary staff, a payment link would reduce paperwork.
+Interviewer: How do you currently handle payroll?
+Yusuf: We pay by bank transfer at the end of each month. The app could maybe export timesheets, but that’s a bigger feature set.
+Interviewer: Let’s talk about the user experience—what would your ideal onboarding process look like?
+Yusuf: I’d want a quick tutorial, maybe a video that shows me how to set up my shop profile, add staff, and post an initial schedule.
+Interviewer: How long would you expect to spend setting it up?
+Yusuf: Probably 15‑20 minutes. I’m not a tech person, so anything longer would be off-putting.
+Interviewer: If you had to choose between a free version with limited features and a paid subscription, would you opt for the paid?
+Yusuf: If the free version only lets me see schedules but not approve swaps, I’d probably wait for the paid.
+Interviewer: Do you think other small bakeries might try a free trial?
+Yusuf: Yes, I’d give it a week to test it out. If it works, then pay.
+Interviewer: Any concerns about data security or privacy?
+Yusuf: I’d want to make sure staff information is secure. We don’t have sensitive data, but we’re careful about who can see the schedule.
+Interviewer: Are you comfortable with cloud storage?
+Yusuf: We use Google Drive, so I’m fine with that.
+Interviewer: How do you think your staff would react to a new scheduling tool?
+Yusuf: They’re generally tech‑savvy—most are over 20 and use Instagram. They’d probably be excited if it makes their lives easier.
+Interviewer: Do you have any examples of staff complaining about the current system?
+Yusuf: Yes, one assistant said she was confused about her shift on Tuesday because the WhatsApp message was late. She’d had to arrive early to be safe, which costs her time.
+Interviewer: That’s a good point. Would the app reduce such confusion?
+Yusuf: For sure, if everyone sees the schedule in real time.
+Interviewer: How often do you update the schedule after it’s posted?
+Yusuf: Usually once a week on Monday, but sometimes I tweak it mid‑week if someone calls in sick.
+Interviewer: Do you think a real‑time update feature would help?
+Yusuf: Yes, if the app pushes notifications instantly.
+Interviewer: Let’s touch on pricing again—if you had to decide, what would be a reasonable monthly fee?
+Yusuf: I’d say €25 if it covers all features. Anything higher would be a stretch, unless there are premium services.
+Interviewer: Do you think owners might prefer an annual subscription?
+Yusuf: Possibly, if it saves money—maybe a 10% discount for paying yearly.
+Interviewer: Are there any features you’d consider essential versus nice‑to‑have?
+Yusuf: Essential: swap approval, notifications, staff availability. Nice to have: payment integration, analytics on shift coverage.
+Interviewer: Would you be willing to provide feedback during a beta?
+Yusuf: Definitely. I’d love to shape the product for real bakers.
+Interviewer: Any last thoughts or concerns?
+Yusuf: Just that it needs to be simple. I don’t want another app that I have to learn a lot about. And the cost has to be justified by clear time savings.
+Interviewer: Great, thanks for all that insight, Yusuf! It’s been really helpful.
+Yusuf: No problem—happy to help. Good luck with the app!

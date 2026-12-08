@@ -12,7 +12,7 @@ We wanted an agent that does the slow part, finding and sorting quotes, shows th
 2. **Gut call (optional).** A verdict per hypothesis *before* any evidence. It locks when analysis starts.
 3. **Verified evidence.** The agent extracts quotes. **Code checks each one against the transcript** and computes its line number: an exact match, or a near-exact match (≥90% similar) within one line, shown as "approximate". Anything else is dropped and counted.
 4. **Evidence board.** Contradicting quotes first, then supporting. The founder's own leading questions ("Would you pay 30 euros a month?") are flagged with a rewrite.
-5. **Checkpoint 2.** The founder flips or rejects any link, picks a verdict and **must write why**. The agent never proposes a verdict.
+5. **Checkpoint 2.** The founder flips or rejects any link, **adds any line the agent missed** (code refuses the interviewer's own lines), picks a verdict and **must write why** in a full sentence. The agent never proposes a verdict.
 6. **Output.** A Markdown decision log (verdicts, reasons, quotes, overrides, whether the gut call changed) and a next-interview guide checked by the same leading-question rules.
 
 The demo uses ShiftLoop: a **synthetic** startup with 5 **synthetic** interviews written by our team with Claude Code.
@@ -59,7 +59,7 @@ The single prompt is precise, cheap and fast, and in these runs it invented no q
 | The agent does | The founder decides | Why |
 |---|---|---|
 | Drafts hypotheses, if asked | Which to test (Checkpoint 1) | The founder owns the question |
-| Finds, verifies and links quotes | Each link's relevance and direction | The model errs; overrides are counted |
+| Finds, verifies and links quotes | Each link's relevance and direction, and evidence the agent missed | The model errs and misses things; overrides and additions are counted |
 | Nothing | The verdict and a written reason (Checkpoint 2) | A suggested verdict would anchor the founder |
 | Flags the founder's leading questions | How to interview next | "Would you pay?" gets polite answers, not evidence |
 
@@ -74,7 +74,7 @@ Contradicting evidence comes first because founders look for confirmation. The l
 | `llama3.1:8b` | Ollama, local | Runtime, offline | Free, open-weight | Measured: 8 calls, 13.8k–15.7k tokens |
 | Claude Code | Anthropic | Building: code, tests, synthetic data, docs, demo video | Not runtime | n/a |
 | ElevenLabs | ElevenLabs | Demo video AI voiceover | Free tier, not runtime | n/a |
-| `gpt-oss-20b` | LM Studio, local | Wrote the 4 holdout interviews and the 3 long interviews; ran the blind labelling passes (2-pass and 3-pass majority, both too noisy to score evidence against); checked video subtitles; drafted and fact-checked text | Open-weight, not runtime | n/a |
+| `gpt-oss-20b` | LM Studio, local | Wrote the 4 holdout interviews and the 6 long interviews (Sets C and D); ran the blind labelling passes (2-pass and 3-pass majority, both too noisy to score evidence against); checked video subtitles; drafted and fact-checked text | Open-weight, not runtime | n/a |
 | Claude in Chrome | Anthropic | Uploaded the video to YouTube and filled this Devpost page (team-approved) | Not runtime | n/a |
 | Playwright, ffmpeg | Open source | Recorded and edited the video (not AI) | Free | n/a |
 
@@ -101,7 +101,7 @@ No paid credits or plans at runtime. Quote verification and question detection a
 
 - **Data:** only what the founder uploads; the sample is synthetic. No database. **Uploaded interviews are never written to disk**: the cache only replays the untouched sample, and a test checks it.
 - **Privacy:** on Gemini's free tier, Google may use prompts to improve its products, and human reviewers may read them (outside the EEA, Switzerland and the UK). Use it for the sample or anonymised notes only. For real interviews, use Groq with Zero Data Retention or Ollama (nothing leaves the machine). Get consent; remove names.
-- **Limitations:** it misses evidence. Up to 8–13 of 28–35 judged links were off-topic per our labels, mostly where two hypotheses overlap. A verified quote proves the words exist, not their context, so every quote shows its line. English, `Speaker: text` transcripts only.
+- **Limitations:** it misses evidence (the founder can add what it missed at checkpoint 2). Up to 8–13 of 28–35 judged links were off-topic per our labels, mostly where two hypotheses overlap. A verified quote proves the words exist, not their context, so every quote shows its line. English, `Speaker: text` transcripts only.
 - **Bias:** loud interviewees may weigh more. Every quote names its interviewee, and the board warns when fewer than 3 interviewees mention a hypothesis.
 - **Failures:** rate limits trigger retries, then a clear message and the option to switch provider or run locally. Ollama works offline but finds less: evidence 16–18/22, contradicting 6–8/11, 257–313 s.
 

@@ -12,13 +12,16 @@ from dotenv import load_dotenv
 from disconfirm.llm import LLM, PROVIDERS, LLMError, available_providers
 from disconfirm.models import Hypothesis, Verdict
 from disconfirm.pipeline import (
+    add_founder_evidence,
     analyze,
     draft_hypotheses,
     effective_mappings,
     evidence_counts,
     load_transcript,
     next_interview_questions,
+    has_interviewer_lines,
     override_count,
+    relabel_interviewer,
 )
 from disconfirm.report import LABELS, decision_log
 
@@ -267,6 +270,24 @@ def step_interviews() -> None:
         words = sum(len(t.text.split()) for t in S.transcripts)
         st.dataframe([{"Interview": t.name, "Lines": len(t.lines), "Words": len(t.text.split())} for t in S.transcripts],
                      width="stretch", hide_index=True)
+        # Relabel first (the typed name is already in session state), so the warning below is never stale.
+        n = 0
+        if (S.get("my_names") or "").strip():
+            relabelled = [relabel_interviewer(t, S.my_names.split(",")) for t in S.transcripts]
+            n = sum(k for _, k in relabelled)
+            if n:
+                S.transcripts = [t for t, _ in relabelled]
+                S.sample = False
+        if not has_interviewer_lines(S.transcripts):
+            st.warning("No `Interviewer:` lines found. If you asked the questions under your own name, type it below, "
+                       "or your own words could be counted as customer evidence.")
+        st.text_input("Your name as it appears in the transcripts (optional, comma-separated)", key="my_names",
+                      placeholder="e.g. Ishaan, Akanksha",
+                      help="Lines starting with these names (a first name also matches a full name, e.g. Ishaan → Ishaan Singh) "
+                           "are treated as the interviewer's: never counted as "
+                           "evidence, and checked for leading questions.", disabled=S.result is not None)
+        if n:
+            st.caption(f"✓ {n} line(s) relabelled as `Interviewer:`.")
         est_calls = len(S.transcripts) + len(S.hyps)
         st.caption(f"Estimated cost: about {est_calls} model calls and ~{int(words * 1.4 * 2 + est_calls * 900):,} tokens on a free tier.")
     else:
@@ -284,7 +305,12 @@ def step_interviews() -> None:
 
     b1, b2 = st.columns([1, 5])
     b1.button("← Back", on_click=go, args=(0,))
-    if b2.button("🔎 Analyse interviews", type="primary", disabled=not S.transcripts):
+    has_work = S.result is not None and bool(S.overrides or S.verdicts or
+                                             any(m.source == "founder" for m in S.result.mappings))
+    redo_ok = True
+    if has_work:
+        redo_ok = st.checkbox("Analyse again and discard my overrides, added evidence and verdicts", key="redo_ok")
+    if b2.button("🔎 Analyse interviews", type="primary", disabled=not S.transcripts or not redo_ok):
         bar = st.progress(0.0, text="Starting…")
         try:
             llm = get_llm()
@@ -328,7 +354,7 @@ def step_board() -> None:
         s, c, people = evidence_counts(res, eff, h.id)
         verdict = S.verdicts.get(h.id)
         title = f"**{h.id}** {h.text}  ·  🔴 {c}  🟢 {s}" + (f"  ·  {LABELS[verdict.label]}" if verdict else "  ·  ⏳ awaiting your verdict")
-        with st.expander(title, expanded=verdict is None):
+        with st.expander(title, expanded=verdict is None or bool(S.get(f"add_on_{h.id}"))):
             if people < 3:
                 st.warning(f"Thin evidence: only {people} interviewee(s) said anything relevant. Be careful about any verdict.")
             ms = [m for m in res.mappings if m.hypothesis_id == h.id]
@@ -345,9 +371,10 @@ def step_board() -> None:
                     stance_now = S.overrides.get(key, m.stance)
                     st.markdown(f'<div class="q-card {stance_now}" style="--i:{min(qi, 8)}"><span class="q-tag">{stance_now}</span>“{html.escape(o.quote)}”</div>',
                                 unsafe_allow_html=True)
+                    who = "added by you" if m.source == "founder" else f"agent: {stance_badge(m.stance)}. {m.rationale}"
                     st.caption(f"{nm.get(o.transcript_id, o.speaker)} · line {o.line_start} · {o.type.replace('_', ' ')}"
                                + (" · approximate match" if o.match == "fuzzy" else "")
-                               + f" — agent: {stance_badge(m.stance)}. {m.rationale}")
+                               + f" — {who}")
                 with q2:
                     options = ["contradicts", "supports", "irrelevant"]
                     cur = S.overrides.get(key, m.stance)
@@ -358,6 +385,22 @@ def step_board() -> None:
                         S.overrides[key] = choice
                     else:
                         S.overrides.pop(key, None)
+
+            if st.toggle("➕ Add evidence the agent missed", key=f"add_on_{h.id}"):
+                a1, a2, a3 = st.columns([2, 1, 1.4])
+                tmap = {t.name: t for t in S.transcripts}
+                tname = a1.selectbox("Interview", list(tmap), key=f"add_t_{h.id}")
+                t = tmap[tname]
+                ln = a2.number_input("Line", min_value=1, max_value=max(len(t.lines), 1), step=1, key=f"add_l_{h.id}")
+                stance = a3.radio("It", ["contradicts", "supports"], key=f"add_s_{h.id}", format_func=stance_badge)
+                preview = t.lines[int(ln) - 1] if 0 < int(ln) <= len(t.lines) else ""
+                st.caption(f"Line {int(ln)}: “{preview.strip()}”" if preview.strip() else f"Line {int(ln)} is empty.")
+                if st.button("Add to the board", key=f"add_b_{h.id}"):
+                    err = add_founder_evidence(res, t, int(ln), h.id, stance)
+                    if err:
+                        st.error(err)
+                    else:
+                        st.rerun()
 
             st.markdown("---")
             st.markdown("🧑‍⚖️ **Checkpoint 2: your verdict.** The agent has no vote.")
@@ -371,8 +414,8 @@ def step_board() -> None:
             mind = st.text_input("What would change your mind? (optional)", value=verdict.change_my_mind if verdict else "",
                                  key=f"vm_{h.id}")
             if st.button("Save verdict", key=f"vs_{h.id}"):
-                if not label or len(why.strip()) < 10:
-                    st.error("Pick a verdict and explain it in at least a sentence.")
+                if not label or len(why.split()) < 6:
+                    st.error("Pick a verdict and explain it in a full sentence (at least 6 words): what in the evidence convinced you?")
                 else:
                     S.verdicts[h.id] = Verdict(hypothesis_id=h.id, label=label, rationale=why.strip(), change_my_mind=mind.strip())
                     st.rerun()

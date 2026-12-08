@@ -217,7 +217,58 @@ def evidence_counts(res: AnalysisResult, mappings: list[Mapping], hid: str) -> t
 
 
 def override_count(res: AnalysisResult, overrides: dict[str, str]) -> int:
-    return sum(1 for m in res.mappings if overrides.get(f"{m.hypothesis_id}|{m.observation_id}", m.stance) != m.stance)
+    return sum(1 for m in res.mappings
+               if m.source == "agent" and overrides.get(f"{m.hypothesis_id}|{m.observation_id}", m.stance) != m.stance)
+
+
+def add_founder_evidence(res: AnalysisResult, t: Transcript, line: int, hid: str, stance: str) -> Optional[str]:
+    """Checkpoint 2: the founder adds a transcript line the agent missed. Returns an error message, or None.
+
+    The quote is the line itself, so it is verified by construction; interviewer lines are refused, as for the agent."""
+    lines = t.lines
+    if not 1 <= line <= len(lines) or not lines[line - 1].strip():
+        return f"{t.name} has no text on line {line}."
+    raw = lines[line - 1]
+    if is_interviewer_line(raw):
+        return f"Line {line} is the interviewer speaking, so it can't count as customer evidence."
+    obs = next((o for o in res.observations if o.transcript_id == t.id and o.line_start <= line <= o.line_end), None)
+    if obs is None:
+        speaker, _, text = raw.partition(":") if ":" in raw[:40] else ("", "", raw)
+        if not (text or raw).strip():
+            return f"{t.name} has no text on line {line}."
+        if ":" in raw[:40] and not text.strip():
+            return f"Line {line} only names a speaker; there is nothing to quote."
+        obs = Observation(id=f"{t.id}#founder-{line}", transcript_id=t.id, speaker=speaker.strip(),
+                          quote=(text or raw).strip(), summary="Added by the founder", line_start=line, line_end=line)
+        res.observations.append(obs)
+    if any(m.hypothesis_id == hid and m.observation_id == obs.id for m in res.mappings):
+        return f"Line {line} is already on the board for {hid}. Change its direction there instead."
+    res.mappings.append(Mapping(hypothesis_id=hid, observation_id=obs.id, stance=stance,  # type: ignore[arg-type]
+                                rationale="Added by the founder: the agent missed it.", source="founder"))
+    return None
+
+
+def relabel_interviewer(t: Transcript, names: list[str]) -> tuple[Transcript, int]:
+    """Founders often label their own lines with their name. Relabel those as 'Interviewer:' so they are never
+    counted as customer evidence and the leading-question rules can check them. Line numbers don't change."""
+    wanted = {n.strip().lower() for n in names if n.strip()}
+    if not wanted:
+        return t, 0
+    out, n = [], 0
+    for line in t.lines:
+        head, sep, rest = line.partition(":")
+        h = head.strip().lower()
+        # "Ishaan" also matches "Ishaan Singh:" (first word), so a first name is enough
+        if sep and h and (h in wanted or h.split()[0] in wanted):
+            out.append(f"Interviewer:{rest}")
+            n += 1
+        else:
+            out.append(line)
+    return (t.model_copy(update={"text": "\n".join(out)}) if n else t), n
+
+
+def has_interviewer_lines(transcripts: list[Transcript]) -> bool:
+    return any(is_interviewer_line(l) for t in transcripts for l in t.lines)
 
 
 def load_transcript(name: str, raw: bytes | str, tid: Optional[str] = None) -> Transcript:

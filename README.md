@@ -214,7 +214,7 @@ docs/SUBMISSION.md      AI disclosure, time-saved report, human judgment, respon
 - **It misses things.** Small free models overlook quotes, so skim your transcripts for anything critical.
 - **A verified quote can still be out of context.** Every quote shows its line number so you can check it.
 - **Five interviews aren't a market.** A thin-evidence warning appears below three interviewees.
-- **English, `Speaker: text` format.** The leading-question rules are English-only.
+- **English, `Speaker: text` format.** The leading-question rules are English-only. Label your own lines `Interviewer:`, or type the name you used in the app and it relabels them.
 - **Real transcripts contain personal data.** Get consent, remove names, or use Ollama so nothing leaves your machine. Gemini's free tier may use your text to improve Google's products; uploaded interviews are never cached to disk by the app.
 
 More detail: [Responsible AI](docs/SUBMISSION.md#responsible-ai) · [AI Disclosure Statement](docs/SUBMISSION.md#ai-disclosure-statement). Built with AI assistance (Claude Code), as declared there. All sample data is synthetic.

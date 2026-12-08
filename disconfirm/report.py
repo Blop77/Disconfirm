@@ -41,7 +41,10 @@ def decision_log(
         changed = [hid for hid in called if predictions[hid] != verdicts[hid].label]
         out += ["", f"The evidence changed the founder's mind on **{len(changed)} of {len(called)}** hypotheses "
                     f"they called before seeing it" + (f" ({', '.join(changed)})." if changed else ".")]
-    out += ["", f"The founder changed or rejected **{overrides}** of the agent's {len(res.mappings)} proposed evidence links.", ""]
+    agent_links = sum(m.source == "agent" for m in res.mappings)
+    added = sum(m.source == "founder" for m in mappings)  # effective links: one later marked irrelevant isn't counted
+    out += ["", f"The founder changed or rejected **{overrides}** of the agent's {agent_links} proposed evidence links"
+                + (f", and added **{added}** piece(s) of evidence the agent missed." if added else "."), ""]
 
     for h in hypotheses:
         v = verdicts.get(h.id)
@@ -61,7 +64,8 @@ def decision_log(
             for m in ms:
                 o = res.observation(m.observation_id)
                 if o:
-                    out.append(f"- > \"{o.quote}\"  \n  — {names.get(o.transcript_id, o.speaker)}, line {o.line_start}. _{m.rationale}_")
+                    out.append(f"- > \"{o.quote}\"  \n  — {names.get(o.transcript_id, o.speaker)}, line {o.line_start}. _{m.rationale}_"
+                               + (" **(added by the founder)**" if m.source == "founder" else ""))
             out.append("")
 
     if res.leading_questions:
@@ -79,7 +83,7 @@ def decision_log(
 
     out += ["## Run details", ""] + [f"- {k}: {v}" for k, v in stats.items()]
     if res.rejected_quotes:
-        out.append(f"- Quotes discarded because they were not found word-for-word in the transcripts: {res.rejected_quotes}")
+        out.append(f"- Quotes discarded because they were not found in the transcripts: {res.rejected_quotes}")
     if res.errors:
         out.append("- Errors: " + "; ".join(res.errors))
     return "\n".join(out) + "\n"

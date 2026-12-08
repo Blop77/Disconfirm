@@ -134,6 +134,9 @@ details.h[open]>summary::after{content:"\2212"}
 label.f{display:block;font-size:14px;color:var(--text-2);margin:14px 0 6px}
 textarea,input[type=text]{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:10px 12px;font:15px/1.5 var(--sans)}
 textarea{min-height:84px;resize:vertical}
+.add summary{cursor:pointer;color:var(--text-2)}
+.add select,.add input[type=number]{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:7px 10px;font:14px/1.4 var(--sans);margin-left:4px}
+.add select:focus-visible,.add input[type=number]:focus-visible{outline:2px solid var(--text-2);outline-offset:2px}
 .err{color:var(--against);font-size:14px;margin-top:8px}
 .ok{color:var(--for);font-size:14px;margin-top:8px}
 .tech{margin-top:32px}
@@ -214,7 +217,10 @@ function counts(eff,hid){
   return {s:ms.filter(m=>m.stance==="supports").length,c:ms.filter(m=>m.stance==="contradicts").length,
           people:new Set(ms.map(m=>OBS[m.observation_id]&&OBS[m.observation_id].transcript_id).filter(Boolean)).size};
 }
-const overrideCount=()=>D.mappings.filter(m=>stanceNow(m)!==m.stance).length;
+const overrideCount=()=>D.mappings.filter(m=>m.source!=="founder"&&stanceNow(m)!==m.stance).length;
+const agentLinks=()=>D.mappings.filter(m=>m.source!=="founder").length;
+const addedCount=()=>D.mappings.filter(m=>m.source==="founder").length;
+const INTERVIEWER=/^\s*(interviewer|founder|me|q|int)\s*:/i;
 const words=t=>t.lines.join(" ").split(/\s+/).filter(Boolean).length;
 
 function seg(name,opts,cur,{disabled=false,id=""}={}){
@@ -302,7 +308,7 @@ function card(m){
   const tag={contradicts:"Contradicts",supports:"Supports",irrelevant:"Not relevant"}[now];
   return `<article class="q ${now}"><blockquote>“${esc(o.quote)}”</blockquote>
   <div class="qmeta"><span>${esc(tn)}</span><button class="lineref" type="button" data-t="${esc(o.transcript_id)}" data-a="${o.line_start}" data-b="${o.line_end}" aria-label="Show line ${o.line_start} of ${esc(tn)} in the transcript">line ${o.line_start}</button><span>${esc(o.type.replace(/_/g," "))}${o.match==="fuzzy"?" · approximate match":""}</span><span>· now: <b>${tag}</b>${now!==m.stance?" (you changed this)":""}</span></div>
-  <div class="agent">Agent: ${m.stance==="contradicts"?"Contradicts":"Supports"}. ${esc(m.rationale)}</div>
+  <div class="agent">${m.source==="founder"?"<b>Added by you</b>: the agent missed it.":`Agent: ${m.stance==="contradicts"?"Contradicts":"Supports"}. ${esc(m.rationale)}`}</div>
   <div class="seg" role="radiogroup" aria-label="Your call on this quote">${seg(id,[["contradicts","🔴 Contradicts"],["supports","🟢 Supports"],["irrelevant","⚪ Not relevant"]],now,{id:id+"-"})}</div></article>`;
 }
 function evidence(h){
@@ -312,7 +318,24 @@ function evidence(h){
   const grp=(k,cls,title)=>g(k).length?`<div class="grp ${cls}">${title} (${g(k).length})</div>${g(k).map(card).join("")}`:"";
   return (c.people<3?`<div class="notice warn" style="margin-top:14px"><b>Thin evidence:</b> only ${c.people} interviewee(s) said anything relevant. Be careful about any verdict.</div>`:"")
     +(ms.length?grp("contradicts","against","Contradicting evidence")+grp("supports","for","Supporting evidence")+grp("irrelevant","none","Marked not relevant by you")
-      :`<p class="cap" style="margin-top:14px">No evidence found for this hypothesis in these interviews.</p>`);
+      :`<p class="cap" style="margin-top:14px">No evidence found for this hypothesis in these interviews.</p>`)
+    +`<details class="add" style="margin-top:14px"><summary>➕ Add evidence the agent missed</summary>
+    <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px">
+     <label class="f" style="margin:0">Interview <select id="add-t-${h.id}">${D.transcripts.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("")}</select></label>
+     <label class="f" style="margin:0">Line <input type="number" min="1" value="1" id="add-l-${h.id}" style="width:5em"></label>
+     <label class="f" style="margin:0">It <select id="add-s-${h.id}"><option value="contradicts">🔴 Contradicts</option><option value="supports">🟢 Supports</option></select></label>
+     <button class="btn" type="button" data-add="${h.id}">Add to the board</button></div>
+    <p class="cap" id="add-p-${h.id}"></p><div role="alert" class="err" id="add-e-${h.id}"></div></details>`;
+}
+function addEvidence(hid){
+  const tid=$("#add-t-"+hid).value,n=parseInt($("#add-l-"+hid).value,10),st=$("#add-s-"+hid).value,t=TR[tid],raw=(t.lines[n-1]||"");
+  if(!n||n<1||n>t.lines.length||!raw.trim())return `${t.name} has no text on line ${n||"?"}.`;
+  if(INTERVIEWER.test(raw))return `Line ${n} is the interviewer speaking, so it can't count as customer evidence.`;
+  let o=D.observations.find(x=>x.transcript_id===tid&&x.line_start<=n&&n<=x.line_end);
+  if(!o){const i=raw.slice(0,40).indexOf(":");o={id:`${tid}#founder-${n}`,transcript_id:tid,speaker:i>0?raw.slice(0,i).trim():"",quote:(i>0?raw.slice(i+1):raw).trim(),summary:"Added by the founder",type:"other",line_start:n,line_end:n,match:"exact"};D.observations.push(o);OBS[o.id]=o;}
+  if(D.mappings.some(m=>m.hypothesis_id===hid&&m.observation_id===o.id))return `Line ${n} is already on the board for ${hid}. Change its direction there instead.`;
+  D.mappings.push({hypothesis_id:hid,observation_id:o.id,stance:st,rationale:"Added by the founder: the agent missed it.",source:"founder"});
+  return "";
 }
 function head(h){
   const c=counts(effective(),h.id),v=S.verdicts[h.id];
@@ -324,7 +347,7 @@ function s3(){
   <p class="lede">Contradicting evidence is shown <b>first</b>. Check each quote, change what the agent got wrong, then give your verdict. The agent never gives one.</p>
   <div class="metrics">
    <div class="metric"><b>${D.observations.length}</b><span>Verified quotes</span></div>
-   <div class="metric"><b>${D.mappings.length}</b><span>Proposed evidence links</span></div>
+   <div class="metric"><b>${agentLinks()}</b><span>Proposed evidence links</span></div>
    <div class="metric"><b>${D.rejected_quotes}</b><span>Quotes discarded (not found in the transcripts)</span></div>
    <div class="metric"><b>${Math.round(r.analysis_seconds)}s</b><span>Recorded analysis time</span></div>
   </div>
@@ -346,13 +369,18 @@ function s3(){
 function status(){
   const n=Object.keys(S.verdicts).length,t=D.project.hypotheses.length;
   $("#next").disabled=n<t;$("#vcount").textContent=n<t?`${n}/${t} verdicts given. Give a verdict on every hypothesis first.`:"All verdicts given.";
-  const o=overrideCount();$("#ovc").textContent=o?`You have changed ${o} of the agent's ${D.mappings.length} proposed links so far.`:"";
+  const o=overrideCount(),a=addedCount();$("#ovc").textContent=[o?`You have changed ${o} of the agent's ${agentLinks()} proposed links so far.`:"",a?`You added ${a} piece(s) of evidence the agent missed.`:""].filter(Boolean).join(" ");
 }
 function b3(){
   $("#back").onclick=()=>go(1);$("#next").onclick=()=>go(3);
   const hs=D.project.hypotheses;
   function wire(root){
     root.querySelectorAll(".lineref").forEach(b=>b.onclick=()=>openViewer(b.dataset.t,+b.dataset.a,+b.dataset.b,b));
+    root.querySelectorAll("[data-add]").forEach(b=>{const hid=b.dataset.add;
+      const prev=()=>{const t=TR[$("#add-t-"+hid).value],n=parseInt($("#add-l-"+hid).value,10),l=(t.lines[n-1]||"").trim();$("#add-p-"+hid).textContent=l?`Line ${n}: “${l}”`:`Line ${n||"?"} is empty.`;};
+      $("#add-t-"+hid).onchange=prev;$("#add-l-"+hid).oninput=prev;prev();
+      b.onclick=()=>{const err=addEvidence(hid);if(err){$("#add-e-"+hid).textContent=err;return;}
+        const h=hs.find(x=>x.id===hid),ev=$(`[data-ev="${hid}"]`);ev.innerHTML=evidence(h);wire(ev);$(`[data-head="${hid}"]`).innerHTML=head(h);status();};});
     root.querySelectorAll(".q input").forEach(i=>i.onchange=()=>{
       const [,hid,...rest]=i.name.split("-"),oid=rest.join("-"),m=D.mappings.find(x=>x.hypothesis_id===hid&&x.observation_id===oid);
       if(i.value===m.stance)delete S.overrides[okey(m)];else S.overrides[okey(m)]=i.value;
@@ -369,7 +397,7 @@ function b3(){
     f.addEventListener("input",save);f.addEventListener("change",save);
     f.addEventListener("submit",e=>{
       e.preventDefault();const label=lab(),w=why.value.trim();
-      if(!label||w.length<10){$("#ve-"+h.id).textContent="Pick a verdict and explain it in at least a sentence.";$("#vo-"+h.id).textContent="";(label?why:f.querySelector("input")).focus();return;}
+      if(!label||w.split(/\s+/).filter(Boolean).length<6){$("#ve-"+h.id).textContent="Pick a verdict and explain it in a full sentence (at least 6 words): what in the evidence convinced you?";$("#vo-"+h.id).textContent="";(label?why:f.querySelector("input")).focus();return;}
       S.verdicts[h.id]={hypothesis_id:h.id,label,rationale:w,change_my_mind:mind.value.trim()};
       $("#ve-"+h.id).textContent="";$("#vo-"+h.id).textContent="Verdict saved.";
       $(`[data-head="${h.id}"]`).innerHTML=head(h);status();
@@ -390,14 +418,14 @@ function buildLog(){
   const called=hs.filter(h=>P[h.id]&&V[h.id]).map(h=>h.id);
   if(called.length){const ch=called.filter(id=>P[id]!==V[id].label);
     out.push("",`The evidence changed the founder's mind on **${ch.length} of ${called.length}** hypotheses they called before seeing it`+(ch.length?` (${ch.join(", ")}).`:"."));}
-  out.push("",`The founder changed or rejected **${overrideCount()}** of the agent's ${D.mappings.length} proposed evidence links.`,"");
+  out.push("",`The founder changed or rejected **${overrideCount()}** of the agent's ${agentLinks()} proposed evidence links`+(addedCount()?`, and added **${addedCount()}** piece(s) of evidence the agent missed.`:"."),"");
   for(const h of hs){const v=V[h.id];out.push(`## ${h.id}: ${h.text}`,"");
     if(P[h.id])out.push(`**Gut call before seeing evidence:** ${LABELS[P[h.id]]}`,"");
     if(v){out.push(`**Verdict:** ${LABELS[v.label]}`,"",`**Founder's reasoning:** ${v.rationale}`);if(v.change_my_mind)out.push(`\n**What would change my mind:** ${v.change_my_mind}`);out.push("");}
     for(const [st,title] of [["contradicts","Contradicting evidence"],["supports","Supporting evidence"]]){
       const ms=eff.filter(m=>m.hypothesis_id===h.id&&m.stance===st);out.push(`### ${title} (${ms.length})`);
       if(!ms.length)out.push("_None._");
-      for(const m of ms){const o=OBS[m.observation_id];out.push(`- > "${o.quote}"  \n  — ${nm(o.transcript_id)}, line ${o.line_start}. _${m.rationale}_`);}
+      for(const m of ms){const o=OBS[m.observation_id];out.push(`- > "${o.quote}"  \n  — ${nm(o.transcript_id)}, line ${o.line_start}. _${m.rationale}_`+(m.source==="founder"?" **(added by the founder)**":""));}
       out.push("");}}
   if(D.leading_questions.length){out.push("## Interview quality: questions to rephrase next time","");
     for(const q of D.leading_questions)out.push(`- **${nm(q.transcript_id)}, line ${q.line}** (${q.problem}): "${q.question}"  \n  → ${q.rewrite}`);out.push("");}

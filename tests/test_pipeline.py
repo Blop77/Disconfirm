@@ -282,3 +282,71 @@ def test_groq_asks_gpt_oss_for_low_reasoning_effort(monkeypatch, tmp_path):
     monkeypatch.setattr(client._client.chat.completions, "create", create)
     client.json("s", "u", step="t")
     assert seen["model"] == "openai/gpt-oss-120b" and seen["extra_body"] == {"reasoning_effort": "low"}
+
+
+def _res_with_marco():
+    from disconfirm.models import AnalysisResult, Mapping, Observation, Transcript
+    t = Transcript(id="m", name="Marco", text="Interviewer: Would you pay 30 euros?\nMarco: Maybe. I pay nothing for WhatsApp.\n"
+                                            "Marco: We lose two hours a week on swaps.\n\nMarco: ok")
+    o = Observation(id="m#1", transcript_id="m", speaker="Marco", quote="I pay nothing for WhatsApp.", summary="",
+                    line_start=2, line_end=2)
+    res = AnalysisResult(observations=[o], mappings=[Mapping(hypothesis_id="H3", observation_id="m#1", stance="contradicts", rationale="r")])
+    return t, res
+
+
+def test_founder_can_add_missed_evidence_but_not_interviewer_lines():
+    from disconfirm.pipeline import add_founder_evidence, override_count
+    t, res = _res_with_marco()
+    assert add_founder_evidence(res, t, 3, "H1", "contradicts") is None
+    added = res.mappings[-1]
+    assert added.source == "founder" and res.observation(added.observation_id).quote == "We lose two hours a week on swaps."
+    assert res.observation(added.observation_id).line_start == 3
+    assert "interviewer" in add_founder_evidence(res, t, 1, "H1", "supports").lower()
+    assert "no text" in add_founder_evidence(res, t, 4, "H1", "supports")
+    assert "no text" in add_founder_evidence(res, t, 99, "H1", "supports")
+    assert "already" in add_founder_evidence(res, t, 2, "H3", "supports")  # same line, same hypothesis
+    assert add_founder_evidence(res, t, 2, "H2", "supports") is None  # existing quote, other hypothesis: reuse it
+    assert res.mappings[-1].observation_id == "m#1"
+    assert override_count(res, {}) == 0  # founder additions are not counted as overrides of the agent
+
+
+def test_decision_log_counts_founder_additions():
+    from disconfirm.models import Hypothesis
+    from disconfirm.pipeline import add_founder_evidence
+    from disconfirm.report import decision_log
+    t, res = _res_with_marco()
+    add_founder_evidence(res, t, 3, "H1", "contradicts")
+    md = decision_log("X", [Hypothesis(id="H1", text="a"), Hypothesis(id="H3", text="b")], res, res.mappings, {},
+                      {"m": "Marco"}, 0, [], {})
+    assert "agent's 1 proposed evidence links, and added **1** piece(s)" in md
+    assert "(added by the founder)" in md
+
+
+def test_founder_name_is_relabelled_as_interviewer():
+    from disconfirm.models import Transcript
+    from disconfirm.pipeline import has_interviewer_lines, relabel_interviewer
+    from disconfirm.verify import rule_based_leading
+    t = Transcript(id="x", name="x", text="Ishaan: Would you pay 30 euros a month?\nMarco: Maybe.\nIshaan: Thanks")
+    assert not has_interviewer_lines([t]) and rule_based_leading(t.lines) == []
+    t2, n = relabel_interviewer(t, ["ishaan ", ""])
+    assert n == 2 and t2.lines[1] == "Marco: Maybe." and len(t2.lines) == 3  # line numbers unchanged
+    assert has_interviewer_lines([t2]) and rule_based_leading(t2.lines)[0][0] == 1
+    assert relabel_interviewer(t, []) == (t, 0)
+
+
+def test_founder_cannot_add_a_speaker_only_line():
+    from disconfirm.models import AnalysisResult
+    from disconfirm.pipeline import add_founder_evidence, load_transcript
+
+    t = load_transcript("t.txt", "Dana: I use a sheet.\nDana:\n")
+    res = AnalysisResult(observations=[], mappings=[])
+    assert add_founder_evidence(res, t, 2, "H1", "supports") and not res.mappings
+    assert add_founder_evidence(res, t, 1, "H1", "supports") is None
+
+
+def test_first_name_matches_full_speaker_name():
+    from disconfirm.models import Transcript
+    from disconfirm.pipeline import relabel_interviewer
+    t = Transcript(id="x", name="x", text="Ishaan Singh: Would you pay?\nMarco: No.\nIshaana: hi")
+    t2, n = relabel_interviewer(t, ["Ishaan"])
+    assert n == 1 and t2.lines[0].startswith("Interviewer:") and t2.lines[2] == "Ishaana: hi"

@@ -5,7 +5,7 @@ This study produces the **measured** numbers for the Time-Saved Report (25% of t
 ## Materials
 - **Set A:** `samples/shiftloop/interviews/` (5 synthetic interviews).
 - **Set B:** `samples/holdout/interviews/` (4 synthetic interviews, written by a different model, unseen by our prompts).
-- **Set C (optional, recommended):** `samples/long/interviews/`, 3 long synthetic interviews (5,615 words). Use it to show whether the saving holds on long transcripts. It records **time only**: there are no reliable labels for contradicting recall, so leave those columns empty.
+- **Sets C and D (optional, recommended):** `samples/long/interviews/` (Set C, 5,615 words) and `samples/long_d/interviews/` (Set D, 5,229 words), 3 long synthetic interviews each, with different interviewees. They show whether the saving holds on long transcripts. Use them as a second counterbalanced pair: whoever did Set A by hand does C by hand and D with Disconfirm; the others do the reverse. They record **time only**: there are no reliable labels for contradicting recall, so leave those columns empty.
 - **Hypotheses**, the same for both sets: see `samples/shiftloop/project.json` (H1 time, H2 chat pain, H3 pays 30 EUR).
 - A timer (phone stopwatch) and `results.csv` from this folder.
 
@@ -34,6 +34,19 @@ Each person does the manual method on one set and Disconfirm on the other. This 
    - how many of the set's *contradicting* labelled items the person cited. Count after the task, and don't look at the labels before. **Set A:** `samples/shiftloop/gold.json`. **Set B:** use only the human labels (`samples/holdout/human_labels.csv`, from `LABELLING.md`); the model-made evidence labels in its `gold.json` are unreliable. Until human labels exist, record the cited quotes and score them later.
    - the 3 verdicts;
    - whether any verdict differs from the gut call.
+
+### What a row looks like
+`results.csv` starts with only its header row: **each tester adds 2 rows**, one per task. The example below is illustrative only, not a result. Don't copy it into the file:
+
+```
+person,role,set,method,minutes,interviews,contradicting_cited,contradicting_gold,verdict_h1,verdict_h2,verdict_h3,gut_h1,gut_h2,gut_h3,notes
+P1,classmate,A,manual,24.5,5,6,11,invalidated,validated,need_more_data,validated,validated,validated,
+P1,classmate,B,disconfirm,11.0,4,,,invalidated,validated,invalidated,validated,validated,validated,Set B scored later from human labels
+```
+- `role`: `team`, `classmate`, or `founder`.
+- `method`: `manual` or `disconfirm`. `minutes`: from the stopwatch, decimals allowed.
+- `contradicting_cited` / `contradicting_gold`: fill them for Set A (gold has 11). Leave them empty for Set B until human labels exist, and for Sets C and D.
+- Verdicts and gut calls: `validated`, `invalidated` or `need_more_data`.
 
 ## Turn it into the report
 ```bash

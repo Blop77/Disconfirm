@@ -55,6 +55,7 @@ class Mapping(BaseModel):
     observation_id: str
     stance: Stance
     rationale: str
+    source: Literal["agent", "founder"] = "agent"  # "founder": evidence the agent missed, added at checkpoint 2
 
 
 class Verdict(BaseModel):

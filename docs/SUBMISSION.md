@@ -32,7 +32,7 @@ Groq retired our first Groq model, `llama-3.3-70b-versatile`, on 2026-08-16 (Gro
 ### AI-assisted building (declared as required by the rules)
 - **Claude Code (Anthropic)** was used to help write code, tests, synthetic sample interviews and documentation, and to record and edit the demo video. The team used no other AI tools (confirmed 2026-12-08).
 - **ElevenLabs** (free tier, voice "Harper Lawson", model `eleven_multilingual_v2`) generated the **AI voiceover of the demo video**. The video credits it on its end card. It is not part of the agent's runtime.
-- **`openai/gpt-oss-20b`** (open-weight, run locally in LM Studio) was used for: checking the demo video's subtitles and captions; drafting the YouTube description; fact-checking the Devpost text against our docs; and **writing the 4 holdout interviews and both blind labelling passes** for the holdout check (`eval/make_holdout.py`), **writing the 3 long interviews** (`eval/make_long_set.py`, `samples/long/`), and a **3-pass majority labelling attempt** (`eval/label_majority.py`), which was too noisy to use. It is not part of the agent's runtime.
+- **`openai/gpt-oss-20b`** (open-weight, run locally in LM Studio) was used for: checking the demo video's subtitles and captions; drafting the YouTube description; fact-checking the Devpost text against our docs; and **writing the 4 holdout interviews and both blind labelling passes** for the holdout check (`eval/make_holdout.py`), **writing the 6 long interviews** (`eval/make_long_set.py`, `samples/long/` and `samples/long_d/`), and a **3-pass majority labelling attempt** (`eval/label_majority.py`), which was too noisy to use. It is not part of the agent's runtime.
 - **Claude in Chrome** (Anthropic's browser extension, driven by Claude Code) uploaded the demo video to YouTube and filled in this Devpost page, with the team's approval at each step.
 - **Playwright + headless Chromium** recorded the demo video, and **ffmpeg** edited it. These are not AI tools.
 - All AI-written code was reviewed by the team before it was committed (confirmed 2026-12-08).
@@ -61,7 +61,7 @@ Groq retired our first Groq model, `llama-3.3-70b-versatile`, on 2026-08-16 (Gro
 **What the founder decides:**
 1. **Which hypotheses to test** (Checkpoint 1). Nothing is analysed until they are approved.
    - Optionally, a **gut call on each hypothesis before seeing any evidence**. It locks once the analysis runs, and the decision log shows whether the evidence changed the founder's mind (the demo video's "changed on 2 of 3" comes from gut calls chosen for the script: an illustration, not a result).
-2. **Whether each piece of evidence is relevant and in which direction.** Every link can be flipped or rejected, and the number of overrides is recorded in the decision log.
+2. **Whether each piece of evidence is relevant and in which direction.** Every link can be flipped or rejected, and the founder can **add any transcript line the agent missed** (code refuses the interviewer's own lines). The decision log records the number of overrides and additions, and marks each addition.
 3. **The verdict on every hypothesis** (Checkpoint 2): validated, invalidated or need more data, with a **written rationale** and an optional "what would change my mind".
 
 **Why it is designed this way:**
@@ -87,6 +87,6 @@ So for real interviews, **Groq with Zero Data Retention or Ollama** is the safer
 - **Wrong direction:** the model can call evidence "supporting" when it is partial or hedged ("Maybe… I don't know"). The prompt pushes toward treating partial evidence as contradicting, and the founder can flip any link.
 - **Quote verification is a guarantee of *existence*, not of *meaning*:** a verified quote can still be taken out of context. Each quote shows its line number so the founder can check it.
 - **Small samples:** 5 interviews are not a market. The thin-evidence warning appears below 3 interviewees, but even 3 is a weak basis for a decision.
-- **Language and format:** tested on English, `Speaker: text` transcripts. The leading-question rules are English-only. Other languages depend on the model.
+- **Language and format:** tested on English, `Speaker: text` transcripts. The founder's own lines must be labelled `Interviewer:`, or the founder types the name they used and the app relabels those lines (it warns when it finds no interviewer lines). The leading-question rules are English-only. Other languages depend on the model.
 - **Bias:** the model may weigh articulate or emphatic interviewees more heavily, and it inherits biases from its training data. The evidence counts show how many distinct interviewees support each side so one loud voice is visible.
 - **Availability:** free tiers have rate limits. The app shows a "retrying" notice during backoff, then a clear message, and lets you switch provider or run locally.
