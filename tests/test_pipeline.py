@@ -237,3 +237,48 @@ def test_give_up_message_only_mentions_cache_when_caching(monkeypatch, tmp_path,
         client.json("s", "u", step="t")
     assert "rate limit" in str(err.value)
     assert ("cached" in str(err.value)) is use_cache  # uploads aren't cached, so don't promise they are
+
+
+def test_rate_limit_waits_as_long_as_the_provider_asks(monkeypatch, tmp_path):
+    """Groq's free plan limits tokens per minute and says how long to wait; a fixed 4 s backoff gave up too early."""
+    import httpx2 as httpx
+    from types import SimpleNamespace
+    from openai import RateLimitError
+    from disconfirm import llm as llm_mod
+
+    monkeypatch.setattr(llm_mod, "CACHE_DIR", tmp_path)
+    slept: list[float] = []
+    monkeypatch.setattr(llm_mod.time, "sleep", slept.append)
+    client = llm_mod.LLM("ollama", use_cache=False)
+    calls = {"n": 0}
+
+    def create(**kw):
+        calls["n"] += 1
+        if calls["n"] <= 3:
+            req = httpx.Request("POST", "http://x")
+            raise RateLimitError("slow down", response=httpx.Response(429, request=req, headers={"retry-after": "21"}), body=None)
+        msg = SimpleNamespace(content='{"ok": true}')
+        return SimpleNamespace(choices=[SimpleNamespace(message=msg)], usage=SimpleNamespace(prompt_tokens=1, completion_tokens=1))
+
+    monkeypatch.setattr(client._client.chat.completions, "create", create)
+    assert client.json("s", "u", step="t") == {"ok": True}
+    assert slept == [21.0, 21.0, 21.0]  # honoured the header, and 3 waits no longer exhaust the retries
+
+
+def test_groq_asks_gpt_oss_for_low_reasoning_effort(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from disconfirm import llm as llm_mod
+
+    monkeypatch.setattr(llm_mod, "CACHE_DIR", tmp_path)
+    monkeypatch.setenv("GROQ_API_KEY", "test-not-a-real-key")
+    client = llm_mod.LLM("groq", use_cache=False)
+    seen = {}
+
+    def create(**kw):
+        seen.update(kw)
+        msg = SimpleNamespace(content='{"ok": true}')
+        return SimpleNamespace(choices=[SimpleNamespace(message=msg)], usage=SimpleNamespace(prompt_tokens=1, completion_tokens=1))
+
+    monkeypatch.setattr(client._client.chat.completions, "create", create)
+    client.json("s", "u", step="t")
+    assert seen["model"] == "openai/gpt-oss-120b" and seen["extra_body"] == {"reasoning_effort": "low"}

@@ -70,7 +70,7 @@ Contradicting evidence comes first because founders look for confirmation. The l
 | Tool | Provider | Role | Plan | Per run |
 |---|---|---|---|---|
 | `gemini-3.5-flash-lite` | Google AI Studio | **Runtime (default):** draft, extract, map, guide | Free tier | Measured: 8–9 calls, 17.5k–22.6k tokens (analysis); +1 call, ~0.8k tokens (guide) |
-| `openai/gpt-oss-120b` | Groq | Runtime alternative | Free tier | **Supported, not evaluated** |
+| `openai/gpt-oss-120b` | Groq | Runtime alternative | Free tier | Measured: 8 calls, 19.7k–21.2k tokens, 96–108 s |
 | `llama3.1:8b` | Ollama, local | Runtime, offline | Free, open-weight | Measured: 8 calls, 13.8k–15.7k tokens |
 | Claude Code | Anthropic | Building: code, tests, synthetic data, docs, demo video | Not runtime | n/a |
 | ElevenLabs | ElevenLabs | Demo video AI voiceover | Free tier, not runtime | n/a |
@@ -130,7 +130,7 @@ No paid credits or plans at runtime. Quote verification and question detection a
 
 1. The timed baseline (≥3 people).
 2. Human evidence labels for the holdout, then report evidence recall on unseen data.
-3. Evaluate Groq.
+3. Tune the prompts for Groq's gpt-oss-120b on the holdout set (it finds less contradicting evidence than Gemini).
 4. A live hosted version on a Groq key (the replay demo is already live).
 5. Leading-question rules beyond English.
 

@@ -1,0 +1,127 @@
+{
+  "evidence_total": 22,
+  "evidence_found": 8,
+  "evidence_correct_stance": 8,
+  "contradicting_found_correct": "2/11",
+  "supporting_found_correct": "6/11",
+  "leading_questions_flagged": "4/5",
+  "leading_flags_total": 4,
+  "links_judged": 13,
+  "links_off_topic": 5,
+  "observations": 32,
+  "mappings": 15,
+  "quotes_rejected_unverifiable": 0,
+  "errors": [
+    "04 lea bakery: Groq (free tier) rate limit reached. Wait a minute, or switch provider or model in the sidebar.",
+    "Mapping H1: Groq (free tier) rate limit reached. Wait a minute, or switch provider or model in the sidebar.",
+    "Mapping H3: Groq (free tier) rate limit reached. Wait a minute, or switch provider or model in the sidebar."
+  ],
+  "misses": [
+    {
+      "transcript": "01_marco_pizzeria",
+      "anchor": "about four hours a week",
+      "hypothesis": "H1",
+      "stance": "supports",
+      "got": "not found"
+    },
+    {
+      "transcript": "01_marco_pizzeria",
+      "anchor": "called four people one by one",
+      "hypothesis": "H1",
+      "stance": "supports",
+      "got": "not found"
+    },
+    {
+      "transcript": "01_marco_pizzeria",
+      "anchor": "30 euros is a lot when my margin",
+      "hypothesis": "H3",
+      "stance": "contradicts",
+      "got": "not found"
+    },
+    {
+      "transcript": "02_aicha_cafe",
+      "anchor": "Maybe twenty minutes a week",
+      "hypothesis": "H1",
+      "stance": "contradicts",
+      "got": "not found"
+    },
+    {
+      "transcript": "02_aicha_cafe",
+      "anchor": "the team sorts it out between themselves",
+      "hypothesis": "H1",
+      "stance": "contradicts",
+      "got": "not found"
+    },
+    {
+      "transcript": "02_aicha_cafe",
+      "anchor": "I wouldn't add a subscription",
+      "hypothesis": "H3",
+      "stance": "contradicts",
+      "got": "not found"
+    },
+    {
+      "transcript": "03_tom_bistro",
+      "anchor": "five to six hours a week just on shift stuff",
+      "hypothesis": "H1",
+      "stance": "supports",
+      "got": "not found"
+    },
+    {
+      "transcript": "03_tom_bistro",
+      "anchor": "pay around 80 euros a month for the payroll software",
+      "hypothesis": "H3",
+      "stance": "contradicts",
+      "got": "not found"
+    },
+    {
+      "transcript": "03_tom_bistro",
+      "anchor": "why we need another tool",
+      "hypothesis": "H3",
+      "stance": "contradicts",
+      "got": "not found"
+    },
+    {
+      "transcript": "04_lea_bakery",
+      "anchor": "it takes fifteen minutes. Changes are rare",
+      "hypothesis": "H1",
+      "stance": "contradicts",
+      "got": "not found"
+    },
+    {
+      "transcript": "04_lea_bakery",
+      "anchor": "very fixed hours",
+      "hypothesis": "H1",
+      "stance": "contradicts",
+      "got": "not found"
+    },
+    {
+      "transcript": "05_sanjay_two_restaurants",
+      "anchor": "close to a day a week each",
+      "hypothesis": "H1",
+      "stance": "supports",
+      "got": "not found"
+    },
+    {
+      "transcript": "05_sanjay_two_restaurants",
+      "anchor": "30 a month per site is nothing",
+      "hypothesis": "H3",
+      "stance": "supports",
+      "got": "not found"
+    },
+    {
+      "transcript": "05_sanjay_two_restaurants",
+      "anchor": "We stopped because staff didn't want to use it",
+      "hypothesis": "H3",
+      "stance": "contradicts",
+      "got": "not found"
+    }
+  ],
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "seconds_wall": 67.2,
+  "llm_calls": 5,
+  "cached_calls": 0,
+  "prompt_tokens": 5028,
+  "completion_tokens": 11580,
+  "retries": 7
+}

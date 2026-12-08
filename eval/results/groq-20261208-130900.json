@@ -1,0 +1,48 @@
+{
+  "evidence_total": 22,
+  "evidence_found": 20,
+  "evidence_correct_stance": 19,
+  "contradicting_found_correct": "9/11",
+  "supporting_found_correct": "10/11",
+  "leading_questions_flagged": "5/5",
+  "leading_flags_total": 8,
+  "links_judged": 45,
+  "links_off_topic": 25,
+  "observations": 36,
+  "mappings": 64,
+  "quotes_rejected_unverifiable": 0,
+  "errors": [],
+  "misses": [
+    {
+      "transcript": "03_tom_bistro",
+      "anchor": "taking screenshots of messages",
+      "hypothesis": "H2",
+      "stance": "supports",
+      "got": "not found"
+    },
+    {
+      "transcript": "03_tom_bistro",
+      "anchor": "pay around 80 euros a month for the payroll software",
+      "hypothesis": "H3",
+      "stance": "contradicts",
+      "got": [
+        "supports"
+      ]
+    },
+    {
+      "transcript": "03_tom_bistro",
+      "anchor": "why we need another tool",
+      "hypothesis": "H3",
+      "stance": "contradicts",
+      "got": "not found"
+    }
+  ],
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "seconds_wall": 95.9,
+  "llm_calls": 8,
+  "cached_calls": 0,
+  "prompt_tokens": 9662,
+  "completion_tokens": 11502,
+  "retries": 3
+}

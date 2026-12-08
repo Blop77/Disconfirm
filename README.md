@@ -148,7 +148,7 @@ Requires Python 3.10+ and **one free model option**. **In the EU/EEA, UK or Swit
 | Option | Cost | Setup |
 |---|---|---|
 | **Google Gemini free tier** (tested, default) | free tier | Create a key at aistudio.google.com and set `GEMINI_API_KEY`. Uses `gemini-3.5-flash-lite` |
-| Groq free tier (not yet evaluated) | free tier | Create a key at console.groq.com and set `GROQ_API_KEY` |
+| Groq free tier (tested: finds less contradicting evidence than Gemini) | free tier | Create a key at console.groq.com and set `GROQ_API_KEY` |
 | Ollama, local (tested: lower recall than Gemini, ~5 min per run on a laptop, [results](eval/results/README.md)) | free, open-weight, offline | Install Ollama, then `ollama pull llama3.1:8b` |
 
 ```bash

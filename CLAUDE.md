@@ -55,7 +55,7 @@ Read this first. It tells you what has been built, what is still open, the decis
 **Not done yet (priority order)**
 1. **Timed manual baseline** for the Time-Saved Report (25% of the score). At least 3 people, ideally outside the core team, time a manual synthesis against using Disconfirm. Needs humans.
 2. **Holdout set**: 3–4 interviews written and labelled by a teammate who hasn't seen the prompts. Report the results separately from the in-sample numbers.
-3. Evaluate **Groq** (needs a Groq key). Ollama: see `eval/results/README.md`.
+3. Groq evaluated on 2026-12-08 (see the log); Ollama too. Results are in `eval/results/README.md`.
 4. **Free hosted demo for judges.** Only the landing page is hosted, not the Streamlit app. Options: a Hugging Face Space or Streamlit Community Cloud with a pre-warmed sample cache, labelled "replayed run". Uploads are already kept off the disk cache.
    - ⚠️ **Don't host it on the free Gemini key.** Gemini's terms (checked 2026-12-06) say: "You may use only Paid Services when making API Clients available to users in the European Economic Area, Switzerland, or the United Kingdom." The judges are at a Paris school. Use a Groq key for the hosted app, or serve only the replayed sample run.
 5. **Submission writeup** (pitch-writer): the Devpost page is still to write. **Demo video: done** (`submission/disconfirm-demo.mp4`, 2:55); uploaded to YouTube as Unlisted on 2026-12-07: https://youtu.be/PMNwBKJ6c2I. See `submission/video-work/NEXT.md`.
@@ -218,4 +218,12 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
   - In all 9 runs: 0 invented quotes and 0 wrong line numbers (it was given numbered lines).
   - It volunteered a judgment on a hypothesis in 7 of 9 runs, counted by hand from the notes. Once it offered the interviewer's own question as evidence.
   - Written up in eval/results/README.md, the README, SUBMISSION.md and a new "Why not just ask a chatbot?" section in the Devpost story. Other tools are described, not tested.
+- **2026-12-08: Groq evaluated** (a valid `gsk_` key is in `.env` now)
+  - The first run failed 3 of 8 steps on the 8K tokens/min cap. Fixed:
+    - the client honours `retry-after` with up to 5 attempts;
+    - Groq's gpt-oss runs at `reasoning_effort: low`;
+    - 2 new tests, 25 in total.
+  - 3 runs after the fix: evidence 14–20/22, **contradicting 5–9/11** (weaker than Gemini), leading 5/5, 0 invented, 8 calls, 19.7k–21.2k tokens, 96–108 s, 0 errors.
+  - Docs, site card ("Tested · 3 runs") and the Devpost story are updated. Site check: 0 overlaps and 0 overflow at 5 widths.
+  - demo-tester wasn't run for this llm.py retry change; covered by unit tests.
 

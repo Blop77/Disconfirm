@@ -12,7 +12,7 @@
 | Model | Provider | Role in the agent | Plan | Calls per run (5 interviews, 3 hypotheses) | Tokens per run |
 |---|---|---|---|---|---|
 | **`gemini-3.5-flash-lite`** (tested, default for Gemini) | Google AI Studio | draft hypotheses, extract evidence, map evidence, next-interview questions | Gemini API **free tier** | **measured: 8–9 for analysis + 1 for the interview guide** (+1 if the founder asks for drafted hypotheses) | **measured: 17.5k–22.6k for analysis + about 0.8k for the guide** (3 runs, see `eval/results/`) |
-| `openai/gpt-oss-120b` (open-weight) | Groq | same role (alternative provider) | Groq **free tier** | **not evaluated yet** (no Groq key) | **not evaluated yet** |
+| `openai/gpt-oss-120b` (open-weight) | Groq | same role (alternative provider) | Groq **free tier** | **measured: 8 for analysis** | **measured: 19.7k–21.2k for analysis**, 96–108 s (3 runs, 2026-12-08; finds less contradicting evidence than Gemini, see `eval/results/README.md`) |
 | `llama3.1:8b` (open-weight) | Ollama, local | same role, fully offline | free, open-weight | **measured: 8 for analysis** | **measured: 13.8k–15.7k for analysis**, 257–313 s on a laptop (3 runs, 2026-12-06; recall is lower than Gemini, see `eval/results/README.md`) |
 
 Measured on 2026-12-01, uncached, on the synthetic sample: analysis took 38–57 s of wall time (including free-tier latency and retries). The replay demo's recorded run (2026-12-08) took 98 s because Gemini's free tier was busy and the client retried 8 times; latency on the free tier varies with load.
@@ -24,10 +24,10 @@ Non-AI components: quote verification (RapidFuzz string matching), rule-based le
 | Provider and model | Free-tier limits | Availability check | What it means for a run (8–10 calls, up to about 23k tokens) |
 |---|---|---|---|
 | Gemini `gemini-3.5-flash-lite` | 15 requests/min, 250K tokens/min, 500 requests/day (AI Studio rate-limit page, free tier) | Listed by the API, and a live test call answered in 2.0 s | About 50 analyses a day per project. Requests/day reset at midnight Pacific time. |
-| Groq `openai/gpt-oss-120b` | 30 requests/min, 1K requests/day, 8K tokens/min, 200K tokens/day (Groq's published free-plan table) | **Not tested:** we have no valid Groq key | The 8K tokens/min cap is below one run's total, so a run will wait between calls (the client retries on 429). Estimate: up to about 8 analyses a day at Gemini's token counts; fewer if gpt-oss-120b's reasoning adds tokens. |
+| Groq `openai/gpt-oss-120b` | 30 requests/min, 1K requests/day, 8K tokens/min, 200K tokens/day (Groq's published free-plan table) | Tested 2026-12-08: 3 uncached runs, 0 errors | The 8K tokens/min cap is below one run's total (19.7k–21.2k measured), so a run waits between calls: 96–108 s. About 10 analyses a day (200K tokens/day). |
 | Ollama `llama3.1:8b` | No limits (local) | Tested 2026-12-06 (3 runs) | Limited only by the laptop's speed (257–313 s a run). |
 
-Groq retired our first Groq model, `llama-3.3-70b-versatile`, on 2026-08-16 (Groq deprecations page). We found this during the check and switched to `openai/gpt-oss-120b`, Groq's recommended replacement.
+Groq retired our first Groq model, `llama-3.3-70b-versatile`, on 2026-08-16 (Groq deprecations page). We found this during the check and switched to `openai/gpt-oss-120b`, Groq's recommended replacement. Its first test run failed 3 of 8 steps on the 8K tokens/minute cap, because the client gave up after waiting 4 s and 8 s. The client now waits as long as the provider asks (up to 5 attempts), and asks gpt-oss for low reasoning effort; both have regression tests.
 
 ### AI-assisted building (declared as required by the rules)
 - **Claude Code (Anthropic)** was used to help write code, tests, synthetic sample interviews and documentation, and to record and edit the demo video. The team used no other AI tools (confirmed 2026-12-08).

@@ -14,12 +14,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-PROVIDERS: dict[str, dict[str, str]] = {
+PROVIDERS: dict[str, dict[str, Any]] = {
     "groq": {
         "label": "Groq (free tier)",
         "base_url": "https://api.groq.com/openai/v1",
         "model": "openai/gpt-oss-120b",  # Groq retired llama-3.3-70b-versatile on 2026-08-16; this is its recommended replacement
         "key_env": "GROQ_API_KEY",
+        # gpt-oss is a reasoning model: low effort keeps a run inside the free plan's 8K tokens/minute
+        "extra_body": {"reasoning_effort": "low"},
     },
     "gemini": {
         "label": "Google Gemini (free tier)",
@@ -122,7 +124,8 @@ class LLM:
 
         label = PROVIDERS[self.provider]["label"]
         delay = 4.0
-        for attempt in range(3):
+        attempts = 5  # free tiers limit tokens per minute, so the waits below add up to about a minute
+        for attempt in range(attempts):
             started = time.time()
             try:
                 resp = self._client.chat.completions.create(
@@ -131,11 +134,12 @@ class LLM:
                     temperature=self.temperature,
                     max_tokens=max_tokens,
                     response_format={"type": "json_object"},
+                    **({"extra_body": PROVIDERS[self.provider]["extra_body"]} if "extra_body" in PROVIDERS[self.provider] else {}),
                 )
                 break
             except (RateLimitError, InternalServerError, APITimeoutError) as exc:
                 # free tiers rate-limit and are sometimes overloaded (503) or slow: back off and retry
-                if attempt == 2:
+                if attempt == attempts - 1:
                     if isinstance(exc, RateLimitError):
                         msg = f"{label} rate limit reached."
                     elif isinstance(exc, APITimeoutError):
@@ -145,9 +149,15 @@ class LLM:
                     hint = " Steps that already finished are cached, so trying again won't repeat them." if self.use_cache else ""
                     raise LLMError(msg + " Wait a minute, or switch provider or model in the sidebar." + hint) from exc
                 self.usage.retries += 1
+                wait = delay
+                if isinstance(exc, RateLimitError):  # use the provider's own "retry after" hint when it gives one
+                    try:
+                        wait = min(max(float(exc.response.headers.get("retry-after", "")), 1.0), 65.0)
+                    except (TypeError, ValueError, AttributeError):
+                        pass
                 if self.on_retry:
-                    self.on_retry(f"{label} is busy or rate-limited. Retrying in {delay:.0f} s…")
-                time.sleep(delay)
+                    self.on_retry(f"{label} is busy or rate-limited. Retrying in {wait:.0f} s…")
+                time.sleep(wait)
                 delay *= 2
             except APIConnectionError as exc:
                 hint = " Is Ollama running (`ollama serve`)?" if self.provider == "ollama" else ""

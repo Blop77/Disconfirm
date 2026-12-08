@@ -24,7 +24,7 @@ Across all v3 runs: every evidence item found had the right direction (supports 
 - **These are in-sample numbers.** The prompts were revised after looking at misses on this same labelled set, and the same team wrote the transcripts, the labels and the prompts. A holdout set written and labelled by someone else is the next step.
 - **Small set:** 5 short interviews (about 1,100 words in total), 22 labelled items.
 - **Not deterministic:** results vary from run to run (temperature 0.1), which is why we report ranges over 3 runs, not the best run.
-- Groq was **not** evaluated yet (no key).
+- Groq: see the Groq section below (2026-12-08).
 
 ## Ollama, local (`llama3.1:8b`, offline), 2026-12-06
 
@@ -97,3 +97,18 @@ Same script, same prompts (v3), same synthetic set, 3 uncached runs: `ollama-202
 - In these runs, the verifier and code-computed line numbers didn't change the outcome, because the model quoted accurately. They are guarantees for messier transcripts and weaker models, not something this test measured.
 
 The verdict count comes from reading the notes field of each run; the files keep the full text.
+
+## Groq, free tier (`openai/gpt-oss-120b`), 2026-12-08
+
+Same script, prompts v3 unchanged (not tuned for this model), same synthetic set. Groq retired our original Groq model (`llama-3.3-70b-versatile`) on 2026-08-16, so this is its recommended replacement.
+
+**First run (`groq-20261208-130353`): 3 of 8 steps failed** on the free plan's 8K tokens/minute cap. The client waited only 4 s and 8 s before giving up, and the model spent most tokens reasoning (11.6k completion vs 5.0k prompt). We fixed both: the client now waits as long as the provider's `retry-after` asks, up to 5 attempts, and Groq's gpt-oss runs at low reasoning effort. Both fixes have regression tests. That failed run is kept, not counted below.
+
+3 uncached runs after the fix (`…130622`, `…130900`, `…131139`):
+
+| Evidence found (/22) | Right direction | Contradicting found (/11) | Supporting found (/11) | Total links | Off-topic links* | Leading questions flagged | Invented quotes shown | Calls | Tokens | Wall time | Errors |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 14–20 | 14–19 | **5–9** | 9–10 | 29–64 | 9–25 of 23–45 judged | 5/5 (6–8 flags) | 0 (0 discarded) | 8 | 19.7k–21.2k | 96–108 s | 0 |
+
+**What this means:** the Groq path works end to end on the free plan, but it is **weaker and less stable than Gemini**: contradicting recall is 5–9 of 11 (Gemini 9–11), and one run over-linked (64 links from 36 quotes). Runs take 96–108 s because the client waits for the tokens/minute window. It's a reasonable choice where Gemini's free tier isn't allowed (EEA/UK/Switzerland) or for privacy, but skim the transcripts for objections it missed. The prompts were tuned on Gemini, not on this model.
+
