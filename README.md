@@ -116,7 +116,7 @@ flowchart TD
 | Invented quotes shown | **0** |
 | Cost per analysis | **8–9 calls · 17.5k–22.6k tokens · €0** |
 
-**Holdout: 4 unseen interviews** written by a different model (our local open-weight gpt-oss-20b) that never saw our prompts. 3 uncached Gemini runs, prompts unchanged:
+**Holdout: 4 interviews unseen by the agent's prompts,** written by a different model (our local open-weight gpt-oss-20b) from our own generation prompt. 3 uncached Gemini runs, prompts unchanged:
 
 | Metric (holdout) | Result |
 |---|---|
@@ -130,7 +130,8 @@ flowchart TD
 
 ## 🚀 Run it in 2 minutes
 
-Requires Python 3.10+ and **one free model option**:
+Requires Python 3.10+ and **one free model option**. **In the EU/EEA, UK or Switzerland, prefer Groq or Ollama:** Google's terms say only paid Gemini services may be used when making an app available to users there.
+
 
 | Option | Cost | Setup |
 |---|---|---|

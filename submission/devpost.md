@@ -35,7 +35,7 @@ Idea + customer --(LLM, optional)--> draft hypotheses
 
 Python, Streamlit, pydantic, RapidFuzz, and the `openai` SDK pointed at OpenAI-compatible endpoints (Gemini, Groq, Ollama). No database. Retries on 429, 503 and timeouts with a visible notice; JSON repair; unknown IDs dropped. 23 offline tests with a fake LLM, including a full wizard run. `eval/run_eval.py` scores the agent against 22 hand-labelled evidence items and 5 leading questions.
 
-**Holdout check (unseen data):** a different model, our local open-weight gpt-oss-20b, wrote 4 new interviews without ever seeing our prompts, and two blind passes labelled them. With prompts unchanged, Gemini flagged **8 of 8** leading questions in all 3 uncached runs (rules alone: 6/8, 0 false alarms; we didn't patch the rules afterwards), with 0 invented quotes. We don't report evidence recall on the holdout yet: the two blind passes agreed on only 7 evidence labels, too noisy to score against, so a human is labelling them.
+**Holdout check (data unseen by the agent's prompts):** a different model, our local open-weight gpt-oss-20b, wrote 4 new interviews from our own generation prompt, without ever seeing the agent's prompts, and two blind passes labelled them. With prompts unchanged, Gemini flagged **8 of 8** leading questions in all 3 uncached runs (rules alone: 6/8, 0 false alarms; we didn't patch the rules afterwards), with 0 invented quotes. We don't report evidence recall on the holdout yet: the two blind passes agreed on only 7 evidence labels, too noisy to score against, so a human is labelling them.
 
 ## Human Judgment by design
 
@@ -57,7 +57,8 @@ Contradicting evidence comes first because founders look for confirmation. The l
 | `llama3.1:8b` | Ollama, local | Runtime, offline | Free, open-weight | Measured: 8 calls, 13.8k–15.7k tokens |
 | Claude Code | Anthropic | Building: code, tests, synthetic data, docs, demo video | Not runtime | n/a |
 | ElevenLabs | ElevenLabs | Demo video AI voiceover | Free tier, not runtime | n/a |
-| `gpt-oss-20b` | LM Studio, local | Reviewed video subtitles, drafted text | Open-weight, not runtime | n/a |
+| `gpt-oss-20b` | LM Studio, local | Wrote the 4 holdout interviews and both blind labelling passes; checked video subtitles; drafted and fact-checked text | Open-weight, not runtime | n/a |
+| Claude in Chrome | Anthropic | Uploaded the video to YouTube and filled this Devpost page (team-approved) | Not runtime | n/a |
 | Playwright, ffmpeg | Open source | Recorded and edited the video (not AI) | Free | n/a |
 
 [TODO: teammates to list any other AI tools they used]
@@ -75,7 +76,7 @@ No paid credits or plans at runtime. Quote verification and question detection a
 
 **Measured time saving: [PENDING — timed baseline with ≥3 people in progress; will be added before the deadline]**
 
-**Agent time only (not a saving):** 38–57 s of analysis on the Gemini free tier, 3 uncached runs. Founder review time is extra.
+**Agent time only (not a saving):** 38–57 s of analysis on the Gemini free tier, 3 uncached runs (the replay demo's run took 98 s because the free tier was busy and the client retried 8 times). Founder review time is extra.
 
 **Quality check:** over those runs the agent found 19–22 of 22 labelled items, all in the right direction, including 9–11 of 11 contradicting ones, and showed 0 invented quotes. **In-sample:** we tuned the prompts on this small synthetic set.
 
@@ -97,7 +98,7 @@ No paid credits or plans at runtime. Quote verification and question detection a
 
 ## Accomplishments we're proud of
 
-- 0 invented quotes reached the founder across 6 measured runs (3 Gemini, 3 Ollama): the verifier drops any quote it can't find word-for-word.
+- 0 invented quotes reached the founder across 9 measured runs (3 Gemini in-sample, 3 Gemini on the holdout, 3 Ollama): the verifier drops any quote it can't find word-for-word.
 - An agent with no vote, by design.
 - €0 runtime, with an offline mode.
 - We published our weak first result and Ollama's lower recall alongside the good numbers.

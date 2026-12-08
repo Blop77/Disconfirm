@@ -12,10 +12,10 @@
 | Model | Provider | Role in the agent | Plan | Calls per run (5 interviews, 3 hypotheses) | Tokens per run |
 |---|---|---|---|---|---|
 | **`gemini-3.5-flash-lite`** (tested, default for Gemini) | Google AI Studio | draft hypotheses, extract evidence, map evidence, next-interview questions | Gemini API **free tier** | **measured: 8–9 for analysis + 1 for the interview guide** (+1 if the founder asks for drafted hypotheses) | **measured: 17.5k–22.6k for analysis + about 0.8k for the guide** (3 runs, see `eval/results/`) |
-| `llama-3.3-70b-versatile` (Meta Llama, open-weight) | Groq | same role (alternative provider) | Groq **free tier** | about 10 (estimate) | `[TODO: not yet run]` |
+| `llama-3.3-70b-versatile` (Meta Llama, open-weight) | Groq | same role (alternative provider) | Groq **free tier** | **not evaluated yet** (no Groq key) | **not evaluated yet** |
 | `llama3.1:8b` (open-weight) | Ollama, local | same role, fully offline | free, open-weight | **measured: 8 for analysis** | **measured: 13.8k–15.7k for analysis**, 257–313 s on a laptop (3 runs, 2026-12-06; recall is lower than Gemini, see `eval/results/README.md`) |
 
-Measured on 2026-12-01, uncached, on the synthetic sample: analysis took 38–57 s of wall time (including free-tier latency and retries).
+Measured on 2026-12-01, uncached, on the synthetic sample: analysis took 38–57 s of wall time (including free-tier latency and retries). The replay demo's recorded run (2026-12-08) took 98 s because Gemini's free tier was busy and the client retried 8 times; latency on the free tier varies with load.
 Model availability note: `gemini-2.5-flash` returned 404 for our free key on 2026-12-01, and the larger Gemini and Gemma models returned 503 (overloaded) or timed out in that test, so we pinned `gemini-3.5-flash-lite`. The client retries on 429, 503 and timeouts with backoff, then shows a clear message.
 
 Non-AI components: quote verification (RapidFuzz string matching), rule-based leading-question detection (regular expressions), Streamlit UI. **No paid credits, paid plans or subscriptions are used at runtime.**
@@ -24,7 +24,8 @@ Non-AI components: quote verification (RapidFuzz string matching), rule-based le
 ### AI-assisted building (declared as required by the rules)
 - **Claude Code (Anthropic)** was used to help write code, tests, synthetic sample interviews and documentation, and to record and edit the demo video. `[TODO: list any other tools the team used, e.g. ChatGPT or Copilot, or any used for the "unslop/impeccable" landing-page passes]`
 - **ElevenLabs** (free tier, voice "Harper Lawson", model `eleven_multilingual_v2`) generated the **AI voiceover of the demo video**. The video credits it on its end card. It is not part of the agent's runtime.
-- **`openai/gpt-oss-20b`** (open-weight, run locally in LM Studio) checked the demo video's subtitles and captions against the script and the measured numbers. It is not part of the agent's runtime.
+- **`openai/gpt-oss-20b`** (open-weight, run locally in LM Studio) was used for: checking the demo video's subtitles and captions; drafting the YouTube description; fact-checking the Devpost text against our docs; and **writing the 4 holdout interviews and both blind labelling passes** for the holdout check (`eval/make_holdout.py`). It is not part of the agent's runtime.
+- **Claude in Chrome** (Anthropic's browser extension, driven by Claude Code) uploaded the demo video to YouTube and filled in this Devpost page, with the team's approval at each step.
 - **Playwright + headless Chromium** recorded the demo video, and **ffmpeg** edited it. These are not AI tools.
 - All AI-written code was reviewed by the team. `[TODO: confirm]`
 
@@ -38,8 +39,10 @@ Non-AI components: quote verification (RapidFuzz string matching), rule-based le
 | Measured time | `[TODO: median of N people timing a manual synthesis of samples/shiftloop]` | Agent time `[TODO]` s + founder review time `[TODO]` min (both shown in the app's decision log) |
 | Time saved | `[TODO]` | |
 
-**Method:** `[TODO: who did the manual baseline (≥ 3 people), with a timer, on the same 5 synthetic interviews. Then the same people used Disconfirm. Report every individual time, not only the best.]`
+**Method (counterbalanced):** at least 3 people. Each does one interview set by hand and the other set with Disconfirm (Set A = 5 sample interviews, Set B = 4 holdout interviews), with the order alternated, so nobody uses the tool on interviews they've already read. We compare minutes per interview and count how many labelled contradicting quotes each method surfaced. Protocol and script: `submission/time-study/`. `[TODO: run it and paste the table from tools/time_study.py]`
 **Quality check:** the evaluation script scores how much labelled evidence the agent surfaces, so the time saved isn't bought with missed evidence. Over 3 runs on the synthetic sample (in-sample, see caveats in `eval/results/README.md`), the agent found **19–22 of 22** labelled evidence items, all of them in the right direction, including **9–11 of 11 contradicting** items. It invented **0** quotes.
+
+**Holdout check (data unseen by the agent's prompts):** 4 synthetic interviews written by our local gpt-oss-20b (`samples/holdout/`). In 3 uncached Gemini runs with unchanged prompts, the agent flagged **8 of 8** leading questions every time (rules alone: 6/8, 0 false alarms) and invented 0 quotes. Evidence recall on the holdout is **not reported yet**: the model-made evidence labels were too noisy (two blind passes agreed on 7 items, Jaccard 0.16), so a human is labelling them. Details: `eval/results/README.md`.
 
 ## Human Judgment
 
@@ -47,7 +50,7 @@ Non-AI components: quote verification (RapidFuzz string matching), rule-based le
 
 **What the founder decides:**
 1. **Which hypotheses to test** (Checkpoint 1). Nothing is analysed until they are approved.
-   - Optionally, a **gut call on each hypothesis before seeing any evidence**. It locks once the analysis runs, and the decision log shows whether the evidence changed the founder's mind ("changed on 1 of 3").
+   - Optionally, a **gut call on each hypothesis before seeing any evidence**. It locks once the analysis runs, and the decision log shows whether the evidence changed the founder's mind (in the demo run: "changed on 2 of 3").
 2. **Whether each piece of evidence is relevant and in which direction.** Every link can be flipped or rejected, and the number of overrides is recorded in the decision log.
 3. **The verdict on every hypothesis** (Checkpoint 2): validated, invalidated or need more data, with a **written rationale** and an optional "what would change my mind".
 
