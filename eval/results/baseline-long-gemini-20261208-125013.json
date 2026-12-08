@@ -1,0 +1,40 @@
+{
+  "method": "single-prompt baseline (eval/run_baseline.py, untuned prompt)",
+  "sample": "long",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "evidence_total": 0,
+  "evidence_found": 0,
+  "evidence_correct_stance": 0,
+  "contradicting_found_correct": "0/0",
+  "supporting_found_correct": "0/0",
+  "quotes_given": 17,
+  "quotes_not_in_transcript": 0,
+  "quotes_wrong_line_number": 0,
+  "interviewer_lines_as_evidence": 1,
+  "items_unusable": 0,
+  "links_judged": 0,
+  "links_off_topic": 0,
+  "leading_questions_flagged": "0/0",
+  "leading_flags_total": 10,
+  "notes_verdict_phrases": [
+    "is supported",
+    "strongly supported"
+  ],
+  "notes": "H1 is well-supported by Paul (3+ hours/week), partially supported/contradicted by Nadia (contradicts on spending 3+ hours specifically on last-minute shift changes, as she mentions freeing up 30 mins a week or saving 1-2 hours), and contradicted by Ines (only spends 3-4 hours per *month*). H2 is strongly supported across all interviews regarding the pain of WhatsApp and text group chats. H3 is supported by Nadia and Paul at the 30 EUR price point, but strongly rejected by Ines, who prefers a lower price around 15-20 EUR. Interviewer frequently uses leading and hypothetical phrasing (e.g., 'If such an app existed, how much would you be willing to pay?').",
+  "invented_examples": [],
+  "wrong_line_examples": [],
+  "interviewer_examples": [
+    {
+      "transcript": "10_Nadia_TapasBar",
+      "line": 35,
+      "quote": "If you had an app that could do all that, would you pay 30 euros per month?"
+    }
+  ],
+  "seconds_wall": 7.6,
+  "llm_calls": 1,
+  "cached_calls": 0,
+  "prompt_tokens": 8383,
+  "completion_tokens": 2002,
+  "retries": 0
+}

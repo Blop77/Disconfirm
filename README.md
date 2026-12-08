@@ -125,6 +125,18 @@ flowchart TD
 | Invented quotes shown | **0** |
 | Evidence recall | *not reported yet:* the model-made labels were too noisy (two blind passes agreed on only 7 items), so a human labels them first |
 
+**Versus one prompt on the same model** (untuned, 3 uncached runs, `eval/run_baseline.py`):
+
+| | One prompt | Disconfirm |
+|---|---|---|
+| Labelled evidence found (in-sample) | 11–12 / 22 | **19–22 / 22** |
+| Contradicting evidence found (in-sample) | 5 / 11 | **9–11 / 11** |
+| Volunteered a verdict | 7 of 9 runs | never |
+| Off-topic links | **0** | 8–13 |
+| Cost | **1 call · ~3k tokens · 4–11 s** | 8–9 calls · 17.5k–22.6k tokens · 38–57 s |
+
+One prompt is precise and cheap, but finds about half the evidence against the idea and suggests the verdict. On unseen interviews it also returned about half as many verified quotes.
+
 > [!IMPORTANT]
 > The first table is **in-sample**: the prompts were revised after inspecting misses on that same small, synthetic set, and one team wrote the interviews, the labels and the prompts. The holdout above covers leading questions; evidence recall on unseen data and the timed manual baseline are still to come (protocol in `submission/time-study/`). Up to 13 of 35 checked links went to a hypothesis our labels didn't assign; most of these sit where two hypotheses overlap.
 

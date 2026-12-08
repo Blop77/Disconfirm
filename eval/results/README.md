@@ -61,3 +61,39 @@ Same script, same prompts (v3), same synthetic set, 3 uncached runs: `ollama-202
 | Leading-question flags | 18. **Not scored:** there are no reliable labels for this set, and 18 may include over-flagging. |
 
 **Why there's no recall here:** we tried labelling with 3 blind passes of the local 20B model (majority vote) on the holdout, and agreement was too low to trust (pairwise Jaccard 0.08–0.42; see `samples/holdout/README.md`). Long-set recall needs human labels.
+
+## Single-prompt baseline: is a pipeline worth it? (2026-12-08)
+
+**What we compared.** `eval/run_baseline.py` sends **one plain prompt** to the **same model** (`gemini-3.5-flash-lite`, free tier, same client and temperature): the hypotheses, the transcripts **with line numbers**, and a request for supporting and contradicting quotes, leading questions and "any notes". The prompt was written once and **not tuned**. Giving it line numbers is generous: a founder pasting raw text into a chat tool usually has none. It is scored against the same gold labels: 3 uncached runs per set, files `baseline-*`.
+
+**Caveat:** on the ShiftLoop set Disconfirm's prompts were tuned and the baseline's weren't, so that comparison favours Disconfirm. The holdout and long sets have no reliable evidence labels, so only quote counts and quote accuracy are compared there.
+
+| ShiftLoop set (in-sample) | Single prompt | Disconfirm (v3) |
+|---|---|---|
+| Evidence found (/22), all in the right direction | 11–12 | **19–22** |
+| Contradicting found (/11) | 5 | **9–11** |
+| Supporting found (/11) | 6–7 | 10–11 |
+| Off-topic links* | **0 of 11–12 judged** | 8–13 of 28–35 judged |
+| Quotes not in the transcripts | 0 | 0 shown (0 needed rejecting) |
+| Wrong line numbers | 0 (it was given numbered lines) | n/a: computed by code |
+| Leading questions flagged | 5/5 (5 flags) | 5/5 (6 flags) |
+| Volunteers a verdict in its notes | 1 of 3 runs ("H3 has mixed validation") | never, by design |
+| Calls · tokens · time | **1 · 3.1k–3.2k · 4–11 s** | 8–9 · 17.5k–22.6k · 38–57 s |
+
+| Unseen sets | Single prompt | Disconfirm |
+|---|---|---|
+| Holdout (4 interviews): verified quotes | 13–15 | 28 |
+| Holdout: leading questions flagged | 8/8 | 8/8 |
+| Long (3 interviews, 5,615 words): verified quotes | 12–17 | 26 (1 run) |
+| Long: interviewer lines offered as customer evidence | 1 in 1 of 3 runs (the interviewer's own "would you pay 30 euros per month?") | 0: interviewer lines are excluded in code |
+| Quotes not in the transcripts, wrong line numbers | 0, 0 | 0 |
+| Volunteers a verdict in its notes | 6 of 6 runs (e.g. "H1 is mostly contradicted", "H2 is strongly supported") | never |
+
+**What this shows.**
+- A single prompt on the same model is **precise and fast**. In these runs it invented no quotes and gave correct line numbers. A founder who only wants a few strong quotes gets them in seconds.
+- It surfaces **about half the evidence**, and **about half the contradicting evidence** (5 of 11 versus 9–11), which is the evidence this product exists to find. On the unseen sets it returned roughly half as many verified quotes. Disconfirm pays for this recall with 8–9 calls, about 6× the tokens and more off-topic links, which the founder then rejects at checkpoint 2.
+- Asked for "notes", it **volunteered a judgment on a hypothesis in 7 of 9 runs**. Disconfirm is built never to do that: the founder writes every verdict.
+- What the baseline did better: precision (no off-topic links), cost, and one useful insight outside the hypotheses (staff adoption) in its notes.
+- In these runs, the verifier and code-computed line numbers didn't change the outcome, because the model quoted accurately. They are guarantees for messier transcripts and weaker models, not something this test measured.
+
+The verdict count comes from reading the notes field of each run; the files keep the full text.

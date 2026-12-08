@@ -52,6 +52,8 @@ Groq retired our first Groq model, `llama-3.3-70b-versatile`, on 2026-08-16 (Gro
 
 **Holdout check (data unseen by the agent's prompts):** 4 synthetic interviews written by our local gpt-oss-20b (`samples/holdout/`). In 3 uncached Gemini runs with unchanged prompts, the agent flagged **8 of 8** leading questions every time (rules alone: 6/8, 0 false alarms) and invented 0 quotes. **Long interviews** (`samples/long/`, 3 synthetic transcripts, 5,615 words): one uncached Gemini run took 34 s, 7 calls, 23.2k tokens, with 0 invented quotes and 0 errors. Evidence recall on the holdout is **not reported yet**: the model-made evidence labels were too noisy (two blind passes agreed on 7 items, Jaccard 0.16), so a human is labelling them. Details: `eval/results/README.md`.
 
+**Compared with a single prompt (same model, untuned, 3 uncached runs per set; `eval/run_baseline.py`):** one prompt found 11–12 of 22 labelled items and **5 of 11 contradicting** ones (Disconfirm: 19–22 and 9–11, in-sample, favouring Disconfirm's tuned prompts). It returned about half as many verified quotes on the unseen holdout (13–15 vs 28) and long sets (12–17 vs 26), and volunteered a judgment on a hypothesis in 7 of 9 runs. It was more precise (0 off-topic links), cheaper (1 call, ~3k tokens) and faster (4–11 s), and it invented no quotes. Details: `eval/results/README.md`.
+
 ## Human Judgment
 
 **What the agent does:** drafts hypotheses (only if asked), finds and verifies quotes, proposes whether each quote supports or contradicts a hypothesis, flags leading interview questions, drafts the next interview guide.

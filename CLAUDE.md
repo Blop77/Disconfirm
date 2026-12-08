@@ -212,4 +212,10 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
     - the time study bans the replay demo and scores Set B only against human labels.
   - Site check: 0 overlaps and 0 overflow at 375/768/1024/1280/1440. Added a `site` entry to `.claude/launch.json`.
   - Still open: the video voiceover says "written by our team" (the disclosure covers it); the YouTube description needs the same edit as `submission/youtube.md`.
+- **2026-12-08: single-prompt baseline** (`eval/run_baseline.py`; one untuned prompt on the same Gemini model; 3 uncached runs per set; `eval/results/baseline-*`)
+  - In-sample: evidence 11–12/22, contradicting 5/11 (Disconfirm 19–22, 9–11); 0 off-topic links; 1 call, about 3k tokens, 4–11 s.
+  - Unseen sets: about half as many verified quotes (holdout 13–15 vs 28; long 12–17 vs 26).
+  - In all 9 runs: 0 invented quotes and 0 wrong line numbers (it was given numbered lines).
+  - It volunteered a judgment on a hypothesis in 7 of 9 runs, counted by hand from the notes. Once it offered the interviewer's own question as evidence.
+  - Written up in eval/results/README.md, the README, SUBMISSION.md and a new "Why not just ask a chatbot?" section in the Devpost story. Other tools are described, not tested.
 

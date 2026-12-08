@@ -37,6 +37,23 @@ Python, Streamlit, pydantic, RapidFuzz, and the `openai` SDK pointed at OpenAI-c
 
 **Holdout check (data unseen by the agent's prompts):** a different model, our local open-weight gpt-oss-20b, wrote 4 new interviews from our own generation prompt, without ever seeing the agent's prompts, and two blind passes labelled them. With prompts unchanged, Gemini flagged **8 of 8** leading questions in all 3 uncached runs (rules alone: 6/8, 0 false alarms; we didn't patch the rules afterwards), with 0 invented quotes. On **long interviews** (3 synthetic transcripts, 5,615 words, also written by the local model), one Gemini run took **34 s, 7 calls, 23k tokens**, with 0 invented quotes and 0 errors: cost barely grows with transcript length. We don't report evidence recall on the holdout yet: the two blind passes agreed on only 7 evidence labels, too noisy to score against, so a human is labelling them.
 
+## Why not just ask a chatbot?
+
+We measured it. One plain, untuned prompt to the **same free model**, given the same interviews (with line numbers) and hypotheses (3 uncached runs per set, `eval/run_baseline.py`):
+
+| | One prompt | Disconfirm |
+|---|---|---|
+| Labelled evidence found (/22, in-sample) | 11–12 | **19–22** |
+| **Contradicting** evidence found (/11, in-sample) | 5 | **9–11** |
+| Verified quotes, unseen holdout / long interviews | 13–15 / 12–17 | 28 / 26 |
+| Off-topic links | **0** | 8–13 of 28–35 |
+| Volunteered a verdict ("H1 is mostly contradicted") | 7 of 9 runs | never, by design |
+| Cost | **1 call, ~3k tokens, 4–11 s** | 8–9 calls, 17.5k–22.6k tokens, 38–57 s |
+
+The single prompt is precise, cheap and fast, and in these runs it invented no quotes. But it finds about **half the contradicting evidence**, and it tells the founder what to conclude. Disconfirm trades about 6× the tokens (still €0) for roughly twice the evidence against the idea, then leaves the conclusion to the founder. The in-sample rows favour Disconfirm, whose prompts were tuned on that set; full results and caveats are in `eval/results/README.md`.
+
+**Other tools (not tested by us):** general chat and notebook tools (ChatGPT, Claude, NotebookLM) answer whatever you ask, and nothing stops them from giving a verdict. Research repositories (Dovetail, Condens, Looppanel) are built for teams tagging many studies over time. Disconfirm is narrower: one founder, one sitting, their own hypotheses, with the evidence against shown first, a locked gut call, a critique of their own questions, and a verdict only they can write.
+
 ## Human Judgment by design
 
 | The agent does | The founder decides | Why |
