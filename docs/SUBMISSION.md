@@ -12,22 +12,30 @@
 | Model | Provider | Role in the agent | Plan | Calls per run (5 interviews, 3 hypotheses) | Tokens per run |
 |---|---|---|---|---|---|
 | **`gemini-3.5-flash-lite`** (tested, default for Gemini) | Google AI Studio | draft hypotheses, extract evidence, map evidence, next-interview questions | Gemini API **free tier** | **measured: 8–9 for analysis + 1 for the interview guide** (+1 if the founder asks for drafted hypotheses) | **measured: 17.5k–22.6k for analysis + about 0.8k for the guide** (3 runs, see `eval/results/`) |
-| `llama-3.3-70b-versatile` (Meta Llama, open-weight) | Groq | same role (alternative provider) | Groq **free tier** | **not evaluated yet** (no Groq key) | **not evaluated yet** |
+| `openai/gpt-oss-120b` (open-weight) | Groq | same role (alternative provider) | Groq **free tier** | **not evaluated yet** (no Groq key) | **not evaluated yet** |
 | `llama3.1:8b` (open-weight) | Ollama, local | same role, fully offline | free, open-weight | **measured: 8 for analysis** | **measured: 13.8k–15.7k for analysis**, 257–313 s on a laptop (3 runs, 2026-12-06; recall is lower than Gemini, see `eval/results/README.md`) |
 
 Measured on 2026-12-01, uncached, on the synthetic sample: analysis took 38–57 s of wall time (including free-tier latency and retries). The replay demo's recorded run (2026-12-08) took 98 s because Gemini's free tier was busy and the client retried 8 times; latency on the free tier varies with load.
 Model availability note: `gemini-2.5-flash` returned 404 for our free key on 2026-12-01, and the larger Gemini and Gemma models returned 503 (overloaded) or timed out in that test, so we pinned `gemini-3.5-flash-lite`. The client retries on 429, 503 and timeouts with backoff, then shows a clear message.
 
 Non-AI components: quote verification (RapidFuzz string matching), rule-based leading-question detection (regular expressions), Streamlit UI. **No paid credits, paid plans or subscriptions are used at runtime.**
-`[TODO: confirm each provider's free-tier limits and model availability on the provider pages on the day of submission]`
+**Free-tier limits and model availability, checked 2026-12-08** (re-check on submission day; providers change these):
+
+| Provider and model | Free-tier limits | Availability check | What it means for a run (8–10 calls, up to about 23k tokens) |
+|---|---|---|---|
+| Gemini `gemini-3.5-flash-lite` | 15 requests/min, 250K tokens/min, 500 requests/day (AI Studio rate-limit page, free tier) | Listed by the API, and a live test call answered in 2.0 s | About 50 analyses a day per project. Requests/day reset at midnight Pacific time. |
+| Groq `openai/gpt-oss-120b` | 30 requests/min, 1K requests/day, 8K tokens/min, 200K tokens/day (Groq's published free-plan table) | **Not tested:** we have no valid Groq key | The 8K tokens/min cap is below one run's total, so a run will wait between calls (the client retries on 429). Up to about 8 analyses a day. |
+| Ollama `llama3.1:8b` | No limits (local) | Tested 2026-12-06 (3 runs) | Limited only by the laptop's speed (257–313 s a run). |
+
+Groq retired our first Groq model, `llama-3.3-70b-versatile`, on 2026-08-16 (Groq deprecations page). We found this during the check and switched to `openai/gpt-oss-120b`, Groq's recommended replacement.
 
 ### AI-assisted building (declared as required by the rules)
-- **Claude Code (Anthropic)** was used to help write code, tests, synthetic sample interviews and documentation, and to record and edit the demo video. `[TODO: list any other tools the team used, e.g. ChatGPT or Copilot, or any used for the "unslop/impeccable" landing-page passes]`
+- **Claude Code (Anthropic)** was used to help write code, tests, synthetic sample interviews and documentation, and to record and edit the demo video. The team used no other AI tools (confirmed 2026-12-08).
 - **ElevenLabs** (free tier, voice "Harper Lawson", model `eleven_multilingual_v2`) generated the **AI voiceover of the demo video**. The video credits it on its end card. It is not part of the agent's runtime.
 - **`openai/gpt-oss-20b`** (open-weight, run locally in LM Studio) was used for: checking the demo video's subtitles and captions; drafting the YouTube description; fact-checking the Devpost text against our docs; and **writing the 4 holdout interviews and both blind labelling passes** for the holdout check (`eval/make_holdout.py`). It is not part of the agent's runtime.
 - **Claude in Chrome** (Anthropic's browser extension, driven by Claude Code) uploaded the demo video to YouTube and filled in this Devpost page, with the team's approval at each step.
 - **Playwright + headless Chromium** recorded the demo video, and **ffmpeg** edited it. These are not AI tools.
-- All AI-written code was reviewed by the team. `[TODO: confirm]`
+- All AI-written code was reviewed by the team before it was committed (confirmed 2026-12-08).
 
 ## Time-Saved Report
 
@@ -36,7 +44,7 @@ Non-AI components: quote verification (RapidFuzz string matching), rule-based le
 | | Before (manual) | After (Disconfirm) |
 |---|---|---|
 | What the founder does | Re-read every transcript, highlight quotes, sort them under each hypothesis, decide | Approve hypotheses, review the proposed evidence, override mistakes, decide |
-| Measured time | `[TODO: median of N people timing a manual synthesis of samples/shiftloop]` | Agent time `[TODO]` s + founder review time `[TODO]` min (both shown in the app's decision log) |
+| Measured time | `[TODO: median of N people timing a manual synthesis of samples/shiftloop]` | Agent time **38–57 s** (measured: Gemini free tier, 3 uncached runs) + founder review time `[TODO: from the time study]` min |
 | Time saved | `[TODO]` | |
 
 **Method (counterbalanced):** at least 3 people. Each does one interview set by hand and the other set with Disconfirm (Set A = 5 sample interviews, Set B = 4 holdout interviews), with the order alternated, so nobody uses the tool on interviews they've already read. We compare minutes per interview and count how many labelled contradicting quotes each method surfaced. Protocol and script: `submission/time-study/`. `[TODO: run it and paste the table from tools/time_study.py]`

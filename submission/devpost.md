@@ -53,7 +53,7 @@ Contradicting evidence comes first because founders look for confirmation. The l
 | Tool | Provider | Role | Plan | Per run |
 |---|---|---|---|---|
 | `gemini-3.5-flash-lite` | Google AI Studio | **Runtime (default):** draft, extract, map, guide | Free tier | Measured: 8–9 calls, 17.5k–22.6k tokens (analysis); +1 call, ~0.8k tokens (guide) |
-| `llama-3.3-70b-versatile` | Groq | Runtime alternative | Free tier | **Supported, not evaluated** |
+| `openai/gpt-oss-120b` | Groq | Runtime alternative | Free tier | **Supported, not evaluated** |
 | `llama3.1:8b` | Ollama, local | Runtime, offline | Free, open-weight | Measured: 8 calls, 13.8k–15.7k tokens |
 | Claude Code | Anthropic | Building: code, tests, synthetic data, docs, demo video | Not runtime | n/a |
 | ElevenLabs | ElevenLabs | Demo video AI voiceover | Free tier, not runtime | n/a |
@@ -61,7 +61,7 @@ Contradicting evidence comes first because founders look for confirmation. The l
 | Claude in Chrome | Anthropic | Uploaded the video to YouTube and filled this Devpost page (team-approved) | Not runtime | n/a |
 | Playwright, ffmpeg | Open source | Recorded and edited the video (not AI) | Free | n/a |
 
-[TODO: teammates to list any other AI tools they used]
+The team used no other AI tools. All AI-written code was reviewed by the team before it was committed.
 
 No paid credits or plans at runtime. Quote verification and question detection are plain code.
 

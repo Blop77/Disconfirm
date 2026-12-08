@@ -18,7 +18,7 @@ PROVIDERS: dict[str, dict[str, str]] = {
     "groq": {
         "label": "Groq (free tier)",
         "base_url": "https://api.groq.com/openai/v1",
-        "model": "llama-3.3-70b-versatile",
+        "model": "openai/gpt-oss-120b",  # Groq retired llama-3.3-70b-versatile on 2026-08-16; this is its recommended replacement
         "key_env": "GROQ_API_KEY",
     },
     "gemini": {

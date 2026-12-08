@@ -59,7 +59,7 @@ Read this first. It tells you what has been built, what is still open, the decis
 4. **Free hosted demo for judges.** Only the landing page is hosted, not the Streamlit app. Options: a Hugging Face Space or Streamlit Community Cloud with a pre-warmed sample cache, labelled "replayed run". Uploads are already kept off the disk cache.
    - ⚠️ **Don't host it on the free Gemini key.** Gemini's terms (checked 2026-12-06) say: "You may use only Paid Services when making API Clients available to users in the European Economic Area, Switzerland, or the United Kingdom." The judges are at a Paris school. Use a Groq key for the hosted app, or serve only the replayed sample run.
 5. **Submission writeup** (pitch-writer): the Devpost page is still to write. **Demo video: done** (`submission/disconfirm-demo.mp4`, 2:55); uploaded to YouTube as Unlisted on 2026-12-07: https://youtu.be/PMNwBKJ6c2I. See `submission/video-work/NEXT.md`.
-6. Fill the remaining `[TODO]`s in `docs/SUBMISSION.md`: AI tools list, code-review confirmation, provider free-tier rate limits on submission day. (Data-use terms are done.)
+6. `docs/SUBMISSION.md` TODOs: AI tools, code review and provider limits were filled on 2026-12-08. Only the time-study numbers remain. Re-check provider limits on submission day.
 7. **Upload `docs/assets/social-preview.png`** in repo Settings → General → Social preview. There's no API for it, so a human has to do it.
 8. Smaller items flagged by demo-tester:
    - Refreshing the browser resets the wizard.
@@ -195,4 +195,9 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
       - Gemini handled it in 34 s, 7 calls, 23.2k tokens, 0 invented quotes, 0 errors.
       - 18 leading flags, not scored.
       - Added to the time study as a time-only set. `tools/time_study.py` now handles empty recall.
+- **2026-12-08 (later): TODOs filled**
+  - Pushed; the replay demo is live. Devpost draft updated with the new story and the demo link (not submitted).
+  - Provider check: Gemini 3.5 Flash-Lite free tier is 15 RPM / 250K TPM / 500 RPD, and a live call worked. **Groq retired `llama-3.3-70b-versatile` on 2026-08-16**, so the Groq default is now `openai/gpt-oss-120b` (free plan 30 RPM / 1K RPD / 8K TPM / 200K TPD; not tested, no valid Groq key).
+  - The user confirmed: no other AI tools were used by the team, and the team reviewed all AI-written code.
+  - The local gpt-oss-20b fact-checked the new section (one false alarm, nothing wrong). Only the time study remains open.
 
