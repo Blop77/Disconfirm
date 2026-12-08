@@ -263,7 +263,7 @@ def step_interviews() -> None:
 
     if S.transcripts:
         if S.sample:
-            st.caption("🧪 Sample data: these interviews are **synthetic** and written by the Disconfirm team for the demo.")
+            st.caption("🧪 Sample data: these interviews are **synthetic** and written by the Disconfirm team with Claude Code for the demo.")
         words = sum(len(t.text.split()) for t in S.transcripts)
         st.dataframe([{"Interview": t.name, "Lines": len(t.lines), "Words": len(t.text.split())} for t in S.transcripts],
                      width="stretch", hide_index=True)
@@ -316,7 +316,7 @@ def step_board() -> None:
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("Verified quotes", len(res.observations))
     m2.metric("Proposed evidence links", len(res.mappings))
-    m3.metric("Quotes discarded", res.rejected_quotes, help="The model quoted something that is not in your transcripts word-for-word, so it was dropped.")
+    m3.metric("Quotes discarded", res.rejected_quotes, help="The model quoted something that is not in your transcripts (not even a near-exact match within one line), so it was dropped.")
     cached = res.seconds < 1 and S.llm is not None and S.llm.usage.cached_calls > 0
     m4.metric("Analysis time", "cached" if cached else f"{res.seconds:.0f}s",
               help="Answers replayed from the local cache: 0 new tokens." if cached else None)

@@ -24,7 +24,7 @@ Non-AI components: quote verification (RapidFuzz string matching), rule-based le
 | Provider and model | Free-tier limits | Availability check | What it means for a run (8–10 calls, up to about 23k tokens) |
 |---|---|---|---|
 | Gemini `gemini-3.5-flash-lite` | 15 requests/min, 250K tokens/min, 500 requests/day (AI Studio rate-limit page, free tier) | Listed by the API, and a live test call answered in 2.0 s | About 50 analyses a day per project. Requests/day reset at midnight Pacific time. |
-| Groq `openai/gpt-oss-120b` | 30 requests/min, 1K requests/day, 8K tokens/min, 200K tokens/day (Groq's published free-plan table) | **Not tested:** we have no valid Groq key | The 8K tokens/min cap is below one run's total, so a run will wait between calls (the client retries on 429). Up to about 8 analyses a day. |
+| Groq `openai/gpt-oss-120b` | 30 requests/min, 1K requests/day, 8K tokens/min, 200K tokens/day (Groq's published free-plan table) | **Not tested:** we have no valid Groq key | The 8K tokens/min cap is below one run's total, so a run will wait between calls (the client retries on 429). Estimate: up to about 8 analyses a day at Gemini's token counts; fewer if gpt-oss-120b's reasoning adds tokens. |
 | Ollama `llama3.1:8b` | No limits (local) | Tested 2026-12-06 (3 runs) | Limited only by the laptop's speed (257–313 s a run). |
 
 Groq retired our first Groq model, `llama-3.3-70b-versatile`, on 2026-08-16 (Groq deprecations page). We found this during the check and switched to `openai/gpt-oss-120b`, Groq's recommended replacement.
@@ -32,7 +32,7 @@ Groq retired our first Groq model, `llama-3.3-70b-versatile`, on 2026-08-16 (Gro
 ### AI-assisted building (declared as required by the rules)
 - **Claude Code (Anthropic)** was used to help write code, tests, synthetic sample interviews and documentation, and to record and edit the demo video. The team used no other AI tools (confirmed 2026-12-08).
 - **ElevenLabs** (free tier, voice "Harper Lawson", model `eleven_multilingual_v2`) generated the **AI voiceover of the demo video**. The video credits it on its end card. It is not part of the agent's runtime.
-- **`openai/gpt-oss-20b`** (open-weight, run locally in LM Studio) was used for: checking the demo video's subtitles and captions; drafting the YouTube description; fact-checking the Devpost text against our docs; and **writing the 4 holdout interviews and both blind labelling passes** for the holdout check (`eval/make_holdout.py`). It is not part of the agent's runtime.
+- **`openai/gpt-oss-20b`** (open-weight, run locally in LM Studio) was used for: checking the demo video's subtitles and captions; drafting the YouTube description; fact-checking the Devpost text against our docs; and **writing the 4 holdout interviews and both blind labelling passes** for the holdout check (`eval/make_holdout.py`), **writing the 3 long interviews** (`eval/make_long_set.py`, `samples/long/`), and a **3-pass majority labelling attempt** (`eval/label_majority.py`), which was too noisy to use. It is not part of the agent's runtime.
 - **Claude in Chrome** (Anthropic's browser extension, driven by Claude Code) uploaded the demo video to YouTube and filled in this Devpost page, with the team's approval at each step.
 - **Playwright + headless Chromium** recorded the demo video, and **ffmpeg** edited it. These are not AI tools.
 - All AI-written code was reviewed by the team before it was committed (confirmed 2026-12-08).
@@ -58,7 +58,7 @@ Groq retired our first Groq model, `llama-3.3-70b-versatile`, on 2026-08-16 (Gro
 
 **What the founder decides:**
 1. **Which hypotheses to test** (Checkpoint 1). Nothing is analysed until they are approved.
-   - Optionally, a **gut call on each hypothesis before seeing any evidence**. It locks once the analysis runs, and the decision log shows whether the evidence changed the founder's mind (in the demo run: "changed on 2 of 3").
+   - Optionally, a **gut call on each hypothesis before seeing any evidence**. It locks once the analysis runs, and the decision log shows whether the evidence changed the founder's mind (the demo video's "changed on 2 of 3" comes from gut calls chosen for the script: an illustration, not a result).
 2. **Whether each piece of evidence is relevant and in which direction.** Every link can be flipped or rejected, and the number of overrides is recorded in the decision log.
 3. **The verdict on every hypothesis** (Checkpoint 2): validated, invalidated or need more data, with a **written rationale** and an optional "what would change my mind".
 
@@ -71,7 +71,7 @@ Groq retired our first Groq model, `llama-3.3-70b-versatile`, on 2026-08-16 (Gro
 
 ## Responsible AI
 
-**Data used.** Only the transcripts the founder uploads. The sample project is entirely **synthetic** (fictional people and businesses, written by the team). Disconfirm has no database. Analysis results live in the browser session. **Uploaded interviews are never written to disk:** the response cache (`.cache/llm`) is only used for the synthetic sample, so the demo can replay it without spending free-tier quota. An automated test checks that a run on uploaded interviews has the cache turned off.
+**Data used.** Only the transcripts the founder uploads. The sample project is entirely **synthetic** (fictional people and businesses, written by the team with Claude Code). Disconfirm has no database. Analysis results live in the browser session. **Uploaded interviews are never written to disk:** the response cache (`.cache/llm`) is only used for the synthetic sample, so the demo can replay it without spending free-tier quota. An automated test checks that a run on uploaded interviews has the cache turned off.
 
 **Privacy.** Real interview transcripts contain personal data about interviewees. Founders should get consent and remove names or identifying details before uploading. Text sent to Groq or Gemini is processed under that provider's terms, and the free tiers differ (checked 2026-12-06 on the provider pages):
 - **Gemini API, unpaid tier** ([terms](https://ai.google.dev/gemini-api/terms), effective 2026-03-23): Google uses prompts and responses "to provide, improve, and develop Google products and services and machine learning technologies", and "human reviewers may read, annotate, and process your API input and output" (after disconnecting it from the account). Google's own advice: "Do not submit sensitive, confidential, or personal information to the Unpaid Services." In the EEA, Switzerland and the UK, the paid data-use terms apply even to free usage, so prompts are not used to improve products there.

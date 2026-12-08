@@ -10,12 +10,12 @@ We wanted an agent that does the slow part, finding and sorting quotes, shows th
 
 1. **Checkpoint 1.** The founder writes hypotheses (or asks the agent to draft them). Nothing runs until they approve.
 2. **Gut call (optional).** A verdict per hypothesis *before* any evidence. It locks when analysis starts.
-3. **Verified evidence.** The agent extracts quotes. **Code checks each one word-for-word** against the transcript and computes its line number. Invented quotes are dropped and counted.
+3. **Verified evidence.** The agent extracts quotes. **Code checks each one against the transcript** and computes its line number: an exact match, or a near-exact match (≥90% similar) within one line, shown as "approximate". Anything else is dropped and counted.
 4. **Evidence board.** Contradicting quotes first, then supporting. The founder's own leading questions ("Would you pay 30 euros a month?") are flagged with a rewrite.
 5. **Checkpoint 2.** The founder flips or rejects any link, picks a verdict and **must write why**. The agent never proposes a verdict.
 6. **Output.** A Markdown decision log (verdicts, reasons, quotes, overrides, whether the gut call changed) and a next-interview guide checked by the same leading-question rules.
 
-The demo uses ShiftLoop: a **synthetic** startup with 5 **synthetic** interviews written by our team.
+The demo uses ShiftLoop: a **synthetic** startup with 5 **synthetic** interviews written by our team with Claude Code.
 
 **Try it with no install and no key:** https://blop77.github.io/Disconfirm/demo/ is the full founder flow (both checkpoints, overrides, verdicts, a downloadable decision log) in your browser, replaying a real run recorded on Gemini's free tier on 2026-12-08 (9 calls, 18.8k tokens). No AI runs in the browser, and the page says so.
 
@@ -46,7 +46,7 @@ Python, Streamlit, pydantic, RapidFuzz, and the `openai` SDK pointed at OpenAI-c
 | Nothing | The verdict and a written reason (Checkpoint 2) | A suggested verdict would anchor the founder |
 | Flags the founder's leading questions | How to interview next | "Would you pay?" gets polite answers, not evidence |
 
-Contradicting evidence comes first because founders look for confirmation. The locked gut call lets the log show whether the founder actually updated (in the demo: "the evidence changed the founder's mind on 2 of 3").
+Contradicting evidence comes first because founders look for confirmation. The locked gut call lets the log show whether the founder actually updated (the demo video's gut calls were chosen to show this, so its "changed the founder's mind on 2 of 3" is a scripted illustration, not a result).
 
 ## AI Disclosure Statement
 
@@ -57,7 +57,7 @@ Contradicting evidence comes first because founders look for confirmation. The l
 | `llama3.1:8b` | Ollama, local | Runtime, offline | Free, open-weight | Measured: 8 calls, 13.8k–15.7k tokens |
 | Claude Code | Anthropic | Building: code, tests, synthetic data, docs, demo video | Not runtime | n/a |
 | ElevenLabs | ElevenLabs | Demo video AI voiceover | Free tier, not runtime | n/a |
-| `gpt-oss-20b` | LM Studio, local | Wrote the 4 holdout interviews and both blind labelling passes; checked video subtitles; drafted and fact-checked text | Open-weight, not runtime | n/a |
+| `gpt-oss-20b` | LM Studio, local | Wrote the 4 holdout interviews and the 3 long interviews; ran the blind labelling passes (2-pass and 3-pass majority, both too noisy to score evidence against); checked video subtitles; drafted and fact-checked text | Open-weight, not runtime | n/a |
 | Claude in Chrome | Anthropic | Uploaded the video to YouTube and filled this Devpost page (team-approved) | Not runtime | n/a |
 | Playwright, ffmpeg | Open source | Recorded and edited the video (not AI) | Free | n/a |
 
@@ -98,7 +98,7 @@ No paid credits or plans at runtime. Quote verification and question detection a
 
 ## Accomplishments we're proud of
 
-- 0 invented quotes reached the founder across 9 measured runs (3 Gemini in-sample, 3 Gemini on the holdout, 3 Ollama): the verifier drops any quote it can't find word-for-word.
+- In every recorded run (13 eval runs on Gemini and Ollama, the long-interview run and the demo recording), no quote needed rejecting: the models quoted accurately. The verifier is a guarantee for when they don't; it is covered by tests but hasn't had to fire in a real run yet.
 - An agent with no vote, by design.
 - €0 runtime, with an offline mode.
 - We published our weak first result and Ollama's lower recall alongside the good numbers.

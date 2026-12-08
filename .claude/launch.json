@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    {"name": "disconfirm", "runtimeExecutable": ".venv/bin/streamlit", "runtimeArgs": ["run", "app.py", "--server.headless", "true", "--server.port", "8501"], "port": 8501}
+    {"name": "disconfirm", "runtimeExecutable": ".venv/bin/streamlit", "runtimeArgs": ["run", "app.py", "--server.headless", "true", "--server.port", "8501"], "port": 8501},
+    {"name": "site", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8765", "--directory", "site"], "port": 8765}
   ]
 }

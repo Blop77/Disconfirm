@@ -181,7 +181,7 @@ textarea{min-height:84px;resize:vertical}
 <div class="banner" role="note" aria-label="About this demo">
   <div class="wrap">
     <p id="bannerText">Loading the recorded run…</p>
-    <p>The five interviews are <b>synthetic</b> (a fictional startup, "ShiftLoop"), written by the Disconfirm team. Source: <a href="https://github.com/Blop77/Disconfirm">github.com/Blop77/Disconfirm</a>.</p>
+    <p>The five interviews are <b>synthetic</b> (a fictional startup, "ShiftLoop"), written by the Disconfirm team with Claude Code. Source: <a href="https://github.com/Blop77/Disconfirm">github.com/Blop77/Disconfirm</a>.</p>
   </div>
 </div>
 <div class="wrap">
@@ -272,7 +272,7 @@ function s2(){
   <div class="panel tscroll"><table><thead><tr><th>Interview</th><th>Lines</th><th>Words</th><th><span class="sr">Open</span></th></tr></thead><tbody>
   ${D.transcripts.map(t=>`<tr><td>${esc(t.name)}</td><td class="num">${t.lines.length}</td><td class="num">${words(t)}</td><td><button class="linkbtn" data-open="${esc(t.id)}" type="button">Open transcript<span class="sr"> ${esc(t.name)}</span></button></td></tr>`).join("")}
   </tbody></table></div>
-  <p class="cap" style="margin-top:8px">🧪 Sample data: these interviews are <b>synthetic</b> and written by the Disconfirm team for the demo.</p>
+  <p class="cap" style="margin-top:8px">🧪 Sample data: these interviews are <b>synthetic</b> and written by the Disconfirm team with Claude Code for the demo.</p>
   <h3 style="margin:28px 0 4px">Before you see the evidence: your gut call</h3>
   <p class="cap" style="margin-bottom:8px">Optional. Write down what you believe now. The decision log will show whether the evidence changed your mind.${locked?" Locked: you have already seen the evidence.":""}</p>
   <div class="panel">${hs.map(h=>`<fieldset class="gut"><legend><b>${h.id}</b> ${esc(h.text)}</legend><div class="seg">${seg("pred-"+h.id,Object.entries(LABELS),S.preds[h.id],{disabled:locked,id:"pred-"+h.id+"-"})}</div></fieldset>`).join("")}</div>
@@ -325,7 +325,7 @@ function s3(){
   <div class="metrics">
    <div class="metric"><b>${D.observations.length}</b><span>Verified quotes</span></div>
    <div class="metric"><b>${D.mappings.length}</b><span>Proposed evidence links</span></div>
-   <div class="metric"><b>${D.rejected_quotes}</b><span>Quotes discarded (not word-for-word)</span></div>
+   <div class="metric"><b>${D.rejected_quotes}</b><span>Quotes discarded (not found in the transcripts)</span></div>
    <div class="metric"><b>${Math.round(r.analysis_seconds)}s</b><span>Recorded analysis time</span></div>
   </div>
   <p class="cap" id="ovc"></p>
@@ -407,7 +407,7 @@ function buildLog(){
   out.push("## Run details","",`- Model: ${r.provider} / ${r.model} (recorded ${r.date}; replayed in your browser, no model ran here)`,
    `- LLM calls: ${r.llm_calls}`,`- Tokens: ${fmt(tot)}`,`- Agent analysis time: ${r.analysis_seconds} s`,`- Retries during the recorded run: ${r.retries}`,
    `- Interviews: ${D.transcripts.length} (synthetic sample)`);
-  if(D.rejected_quotes)out.push(`- Quotes discarded because they were not found word-for-word in the transcripts: ${D.rejected_quotes}`);
+  if(D.rejected_quotes)out.push(`- Quotes discarded because they were not found in the transcripts: ${D.rejected_quotes}`);
   if(D.errors.length)out.push("- Errors: "+D.errors.join("; "));
   return out.join("\n")+"\n";
 }
@@ -450,7 +450,7 @@ function b4(){
 fetch("run.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
   D=d;d.observations.forEach(o=>OBS[o.id]=o);d.transcripts.forEach(t=>TR[t.id]=t);
   const r=d.recorded;
-  $("#bannerText").innerHTML=`<b>Replay of a real run</b> recorded on ${esc(r.date)} on Gemini's free tier (${esc(r.model)}): ${r.llm_calls} calls, ${fmt(r.prompt_tokens+r.completion_tokens)} tokens, ${r.analysis_seconds} s. No AI runs in your browser. To run it live on your own interviews, see the <a href="${REPO}#run-it">README</a>.`;
+  $("#bannerText").innerHTML=`<b>Replay of a real run</b> recorded on ${esc(r.date)} on Gemini's free tier (${esc(r.model)}): ${r.llm_calls} calls, ${fmt(r.prompt_tokens+r.completion_tokens)} tokens, ${r.analysis_seconds} s. No AI runs in your browser. To run it live on your own interviews, see the <a href="${REPO}#-run-it-in-2-minutes">README</a>.`;
   render();
 }).catch(e=>{$("#bannerText").textContent="Could not load run.json ("+e.message+"). Serve this folder over HTTP, for example with python3 -m http.server.";});
 </script>

@@ -1,6 +1,6 @@
 # Sample project: ShiftLoop (SYNTHETIC)
 
-Everything in this folder is **fictional**. It was written by the Disconfirm team to demo and evaluate the agent.
+Everything in this folder is **fictional**. It was written by the Disconfirm team, with Claude Code, to demo and evaluate the agent.
 The people, businesses and quotes are invented. Any resemblance to real people is coincidental.
 
 ShiftLoop is a made-up startup idea: an app that lets independent restaurants handle last-minute shift swaps.

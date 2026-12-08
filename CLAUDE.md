@@ -200,4 +200,16 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
   - Provider check: Gemini 3.5 Flash-Lite free tier is 15 RPM / 250K TPM / 500 RPD, and a live call worked. **Groq retired `llama-3.3-70b-versatile` on 2026-08-16**, so the Groq default is now `openai/gpt-oss-120b` (free plan 30 RPM / 1K RPD / 8K TPM / 200K TPD; not tested, no valid Groq key).
   - The user confirmed: no other AI tools were used by the team, and the team reviewed all AI-written code.
   - The local gpt-oss-20b fact-checked the new section (one false alarm, nothing wrong). Only the time study remains open.
+- **2026-12-08: judge-simulator rerun and fixes**
+  - Score: about 7.2/10 as-is (a stricter panel than this morning's 7.4). Projected 7.6–7.8 with an honest time study; 8.0–8.2 also needs human holdout labels, a Groq eval and a single-prompt baseline.
+  - Fixed:
+    - the AI disclosure now lists gpt-oss-20b's long interviews and 3-pass labelling;
+    - the docs say the verifier also accepts ≥90% near-exact matches on one line;
+    - the demo's "changed on 2 of 3" is labelled scripted;
+    - the "0 invented quotes" claim became "no quote needed rejecting in any recorded run";
+    - "written by our team with Claude Code";
+    - site holdout line and calls row; the README `#-run-it-in-2-minutes` anchor in 3 links;
+    - the time study bans the replay demo and scores Set B only against human labels.
+  - Site check: 0 overlaps and 0 overflow at 375/768/1024/1280/1440. Added a `site` entry to `.claude/launch.json`.
+  - Still open: the video voiceover says "written by our team" (the disclosure covers it); the YouTube description needs the same edit as `submission/youtube.md`.
 

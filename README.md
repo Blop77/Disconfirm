@@ -53,7 +53,7 @@ Founders run customer interviews to test their assumptions, then spend hours re-
 <td width="33%" valign="top">
 
 **🔒 Quotes you can trust**<br>
-<sub>Code checks every quote word-for-word against the transcript. Anything the model invents is discarded and counted.</sub>
+<sub>Code checks every quote against the transcript: exact, or a near-exact match (≥90%) within one line, marked "approximate". Anything else is discarded and counted.</sub>
 
 </td>
 <td width="33%" valign="top">
@@ -99,7 +99,7 @@ flowchart TD
 |---|---|---|
 | Hypotheses | **Founder** approves (the agent can only draft) | Nothing runs before approval |
 | Gut call (optional) | **Founder** | Recorded before any evidence is shown and locked after. The decision log says whether the evidence changed the founder's mind. |
-| Evidence extraction | Agent | Quotes not found word-for-word in the transcript are **discarded and counted**. Line numbers come from code, not the model. Interviewer lines can't count as evidence. |
+| Evidence extraction | Agent | Quotes not found in the transcript (exactly, or ≥90% similar within one line, marked "approximate") are **discarded and counted**. Line numbers come from code, not the model. Interviewer lines can't count as evidence. |
 | Evidence mapping | Agent proposes | Unknown IDs and labels are dropped. Contradicting evidence is shown first. A thin-evidence warning appears below 3 interviewees. |
 | Verdict | **Founder only** | The agent never pre-selects a verdict. A written rationale is required. "What would change your mind?" prompt. |
 | Next questions | Agent drafts | Its own questions pass through the same leading-question rules it applies to the founder |
@@ -172,7 +172,7 @@ In the app, click **Try the sample**, then **Approve hypotheses**, then **Use sa
 .venv/bin/python -m eval.run_eval --provider gemini   # scores the agent against hand-written labels
 ```
 
-`eval/run_eval.py` compares the agent's output on the synthetic interviews with `samples/shiftloop/gold.json` (22 labelled evidence items, 5 leading questions). It reports evidence found, the share with the right direction (supporting or contradicting), off-topic links, questions flagged, discarded quotes, calls and tokens. The label set is small and was written by the team, so treat it as a sanity check, not a benchmark.
+`eval/run_eval.py` compares the agent's output on the synthetic interviews with `samples/shiftloop/gold.json` (22 labelled evidence items, 5 leading questions). It reports evidence found, the share with the right direction (supporting or contradicting), off-topic links, questions flagged, discarded quotes, calls and tokens. The label set is small and was written by the team with Claude Code, so treat it as a sanity check, not a benchmark.
 
 </details>
 

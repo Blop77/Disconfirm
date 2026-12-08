@@ -27,11 +27,11 @@ Each person does the manual method on one set and Disconfirm on the other. This 
    - a verdict and a one-line reason.
    Stop the timer when all 3 verdicts are written.
 3. **Disconfirm task:** start the timer when the app is open on step 1. Approve the hypotheses, load the set, analyse, review the board, override any wrong links, and save all 3 verdicts with reasons. Stop the timer at the decision log.
-   - Use the Gemini free tier, or the replay demo for Set A only.
+   - Use the live app on the Gemini free tier. **Don't use the replay demo for timed tasks:** it skips the model wait and the editing, so it would make the tool look faster.
    - The model's waiting time counts; it's part of the real cost.
 4. **Write one row per task in `results.csv`:**
    - minutes;
-   - how many of the set's *contradicting* gold items the person cited. The gold labels are in the set's `gold.json`. Count after the task, and don't look at them before.
+   - how many of the set's *contradicting* labelled items the person cited. Count after the task, and don't look at the labels before. **Set A:** `samples/shiftloop/gold.json`. **Set B:** use only the human labels (`samples/holdout/human_labels.csv`, from `LABELLING.md`); the model-made evidence labels in its `gold.json` are unreliable. Until human labels exist, record the cited quotes and score them later.
    - the 3 verdicts;
    - whether any verdict differs from the gut call.
 
