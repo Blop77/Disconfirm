@@ -1,0 +1,129 @@
+{
+  "_note": "SYNTHETIC. MODEL labels (not human): majority of 3 independent blind passes of a local open-weight model (gpt-oss-20b) that never saw Disconfirm's prompts or outputs. Report scores as agreement with these labels, not as ground truth.",
+  "evidence": [
+    {
+      "transcript": "06_Alice_FoodTruck",
+      "anchor": "Roughly 2 hours. I",
+      "hypothesis": "H1",
+      "stance": "contradicts"
+    },
+    {
+      "transcript": "06_Alice_FoodTruck",
+      "anchor": "Yesterday, a crew member",
+      "hypothesis": "H2",
+      "stance": "supports"
+    },
+    {
+      "transcript": "06_Alice_FoodTruck",
+      "anchor": "I\u2019d consider it if",
+      "hypothesis": "H3",
+      "stance": "supports"
+    },
+    {
+      "transcript": "07_Ben_Franchise",
+      "anchor": "About 1.5 hours a",
+      "hypothesis": "H1",
+      "stance": "contradicts"
+    },
+    {
+      "transcript": "07_Ben_Franchise",
+      "anchor": "Last month, one of",
+      "hypothesis": "H2",
+      "stance": "supports"
+    },
+    {
+      "transcript": "07_Ben_Franchise",
+      "anchor": "We do have a",
+      "hypothesis": "H2",
+      "stance": "supports"
+    },
+    {
+      "transcript": "07_Ben_Franchise",
+      "anchor": "The owner sometimes overrides",
+      "hypothesis": "H2",
+      "stance": "supports"
+    },
+    {
+      "transcript": "08_Cara_Hotel",
+      "anchor": "I\u2019d say around 3.5",
+      "hypothesis": "H1",
+      "stance": "supports"
+    },
+    {
+      "transcript": "08_Cara_Hotel",
+      "anchor": "One time, a chef",
+      "hypothesis": "H2",
+      "stance": "supports"
+    },
+    {
+      "transcript": "08_Cara_Hotel",
+      "anchor": "No, I\u2019d need to",
+      "hypothesis": "H3",
+      "stance": "contradicts"
+    },
+    {
+      "transcript": "08_Cara_Hotel",
+      "anchor": "The current system works",
+      "hypothesis": "H2",
+      "stance": "supports"
+    },
+    {
+      "transcript": "08_Cara_Hotel",
+      "anchor": "My manager sometimes decides",
+      "hypothesis": "H2",
+      "stance": "supports"
+    },
+    {
+      "transcript": "09_Dan_ShiftLead",
+      "anchor": "About 1 hour a",
+      "hypothesis": "H1",
+      "stance": "contradicts"
+    },
+    {
+      "transcript": "09_Dan_ShiftLead",
+      "anchor": "Last week, someone wanted",
+      "hypothesis": "H2",
+      "stance": "supports"
+    },
+    {
+      "transcript": "09_Dan_ShiftLead",
+      "anchor": "I\u2019d be open to",
+      "hypothesis": "H3",
+      "stance": "supports"
+    }
+  ],
+  "leading_questions": [
+    {
+      "transcript": "06_Alice_FoodTruck",
+      "anchor": "Wouldn't it be great"
+    },
+    {
+      "transcript": "06_Alice_FoodTruck",
+      "anchor": "Would you pay 30"
+    },
+    {
+      "transcript": "07_Ben_Franchise",
+      "anchor": "Would a single\u2011tap swap"
+    },
+    {
+      "transcript": "07_Ben_Franchise",
+      "anchor": "Would you pay 30"
+    },
+    {
+      "transcript": "08_Cara_Hotel",
+      "anchor": "Would you consider a"
+    },
+    {
+      "transcript": "08_Cara_Hotel",
+      "anchor": "Would you pay 30"
+    },
+    {
+      "transcript": "09_Dan_ShiftLead",
+      "anchor": "Would a one\u2011tap swap"
+    },
+    {
+      "transcript": "09_Dan_ShiftLead",
+      "anchor": "Would you pay 30"
+    }
+  ]
+}

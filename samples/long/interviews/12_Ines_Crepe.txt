@@ -1,0 +1,88 @@
+Interviewer: Hi Ines, thanks for taking the time today. How’s business going?
+Ines: Oh, hi! It’s been pretty steady. We’re still serving the same crowd on Sundays and our weekend line stays long, but nothing too crazy. The crepe shop is almost always full between 11 and 3.
+Interviewer: That’s great to hear. I was hoping we could talk a bit about how you manage your staff schedule and any challenges you’ve run into. Would that be okay?
+Ines: Sure, I have a few hours to spare. What do you want to know?
+Interviewer: Let’s start with a typical week. How many people do you have on staff, and how does the scheduling usually work?
+Ines: We’re a tight team of five. I have two full‑time guys, one part‑time who works the evenings on weekdays, and a student who does mornings on weekends. I create the schedule every Friday night, usually in a spreadsheet and then email it out. The idea is simple – no surprises if everyone’s happy with their slots.
+Interviewer: Do you ever get last‑minute changes? Like someone calling in sick or needing a shift off?
+Ines: Yes, that happens more than once a week. Last month, for instance, one of the full‑time guys called in sick on Thursday morning and I had to scramble. I’d call him back, then find a replacement in the next 20 minutes, or sometimes we’re short and I have to cover myself. It’s a bit of a headache.
+Interviewer: How long does that scrambling usually take?
+Ines: Roughly an hour or so. I’d spend about 30 minutes on the phone, another 15 on texting around, and then maybe 15 more checking availability. I’d say about an hour total per incident, sometimes longer if it’s a weekend shift and no one else can cover.
+Interviewer: That sounds time‑consuming. How do you usually communicate with your team about these changes?
+Ines: We use a group chat on WhatsApp. That’s the only tool we all have open all day. I post a message when a shift is needed, and people ping back if they’re free. It’s quick in the moment but then it gets cluttered. I have to scroll through three hours of messages to find who said what.
+Interviewer: Have you tried any other methods? Maybe a shared calendar or something?
+Ines: I thought about Google Calendar, but people don’t use it that much. Some of them are on Android and they don’t want to add another app. I tried a simple shared spreadsheet with a Google Sheet, but it was hard for people to update in real time. Most of them just prefer texting. Also, the spreadsheet doesn’t enforce any approvals – it’s just a list.
+Interviewer: So you’re seeing that the current system is somewhat painful. Have you ever thought about an app or a tool that could streamline this?
+Ines: I’ve seen a few startup pitches, but none seem to fit our size. We’re not that big, and we’re used to the old ways. Plus, I’d have to pay for it – not sure if that’s worth it if we’re only doing a couple of swap requests a month.
+Interviewer: I understand. If you had a tool that let staff swipe to swap shifts and you could approve it in seconds, would that change your workflow?
+Ines: It would help. The problem is the trust factor – I want to make sure nobody is abusing it. But if there’s a simple approval button, that could save me a few minutes. The question is: would I pay for it? I mean, we’re not making a lot of extra revenue from this. We make about 1,200 euros per month on average. I can’t afford to spend too much on a scheduling tool.
+Interviewer: What would you consider an acceptable monthly fee for such a tool?
+Ines: Maybe around 15 to 20 euros, I guess. If it saves me a couple of hours a week, that could be worth it. But 30 euros feels a bit high unless it’s doing something really special.
+Interviewer: Let’s go back to your past incidents. You mentioned the last‑minute sickness a month ago. Were there any other examples where you had to rearrange?
+Ines: Yes, two weeks ago a student called out on Sunday morning. I had to find someone for the early shift. I ended up doing it myself because no one else was available. That’s a 90‑minute effort – I spent half an hour on the phone, another 30 minutes looking at the schedule, and then the remaining time figuring out how to cover it. I also had to call a friend who’s not on the team just in case – that was an extra 10 minutes. It wasn’t a big deal, but it’s a pattern – at least once or twice a month we’re scrambling.
+
+Interviewer: Do you have any metrics on how often these last‑minute changes happen?
+Ines: I’d say about 3 or 4 times a month. It’s mostly the evenings on weekends and sometimes a full‑time guy calling in sick.
+
+Interviewer: That’s significant. How much do you estimate that time adds up to over a month?
+Ines: If each incident takes an hour, that’s 3–4 hours a month. I’d say maybe 5 hours if you count the extra calls and checking. For me, that’s about 30–40 minutes a day on average.
+
+Interviewer: How does this affect your other responsibilities?
+Ines: I’m the owner, so I’m also managing inventory, supplier orders, marketing, and finances. When I spend an hour a day on shift swaps, that’s time not spent on reviewing the supplier contracts or updating the menu. It can add up.
+
+Interviewer: You mentioned suppliers. Are there any particular supplier challenges that intersect with staffing?
+Ines: We have a milk supplier who delivers on Wednesdays. If we’re short one staff member, I sometimes have to cover the prep for that delivery and it can be stressful. Also, we’re planning a seasonal menu next month – I’ll need to schedule training sessions with the staff. If the scheduling is chaotic, it can throw off those plans.
+
+Interviewer: You said you’re used to WhatsApp. What’s the main drawback of that?
+Ines: The biggest issue is clutter and lack of structure. I can’t easily see who’s available at a glance. Plus, people might miss a message if they’re busy or on their phone during service. I also have to keep track of who has agreed, and that’s a manual process.
+
+Interviewer: Have you ever used any scheduling software before?
+Ines: I tried a free tool called WhenIWork once. It was good for the first week, but people didn’t want to keep it open. The interface is a bit clunky for the kids, and I had to do a lot of manual adjustments. After a month or two, we stopped using it.
+
+Interviewer: So you’re looking for something lightweight and intuitive. Have you heard of any other startups or apps that might fit?
+Ines: I’ve seen a few posts on LinkedIn about shift‑swap apps, but most of them target larger chains. The ones that do mention small businesses are a bit pricey or require a subscription for each staff member, which is too much.
+
+Interviewer: If the tool had a simple approval step for you and allowed staff to swap in one tap, would that address the pain points?
+Ines: It would definitely help. The key is trust – I need to be sure that the staff aren’t swapping in a way that leaves me short on key shifts. If there’s an approval button, I can quickly check and say yes or no. That would reduce the time spent on calls.
+
+Interviewer: How much of a time saving do you think such an app could give you?
+Ines: If it cuts down the 1‑hour scramble to maybe 10 minutes, that’s a 50% reduction. Over the month it would be about 3–4 hours saved. That’s a significant amount for me.
+
+Interviewer: Do you think that would justify a monthly fee?
+Ines: If the app costs around 20 euros, and I save 3 hours a month, that’s about 6 minutes of my time per euro. Not terrible. But I’d want to see a demo or trial first.
+
+Interviewer: Would you be willing to try a free version for a month?
+Ines: I could do that. If it’s simple to set up and doesn’t require a lot of training, I’m open to it.
+
+Interviewer: Great. Let’s talk about the approval process. How do you currently decide who can cover a shift?
+Ines: I usually look at the schedule and see if someone has an open slot. If they’re not busy that day, I ask them to cover. It’s a bit of guesswork – sometimes people say they’re free but then something comes up.
+
+Interviewer: Does anyone ever complain about the approval process being slow?
+Ines: Occasionally. One of my part‑time guys once said, “I had to wait a whole day for you to approve my swap request.” That’s frustrating. If there was an instant approval button, it would help.
+
+Interviewer: Would you be comfortable with staff approving each other’s swaps automatically, or would you prefer to keep the final say?
+Ines: I’d prefer to keep the final say. If a senior staff member can swap with another, that’s fine, but I still need to ensure the shift is covered. A quick approval step would be good.
+
+Interviewer: Are there any other features you’d want in such a tool?
+Ines: A calendar view would be nice, so I can see the whole week at a glance. Also, reminders for upcoming swaps or overdue approvals. Maybe an export to my accounting software for payroll.
+
+Interviewer: You mentioned payroll – do you handle that manually?
+Ines: Yes, I use a simple spreadsheet to track hours. If the app could automatically calculate hours worked, that would be helpful.
+
+Interviewer: How many times a month do you adjust the schedule manually after swaps?
+Ines: About 2–3 times a month. I update the spreadsheet to reflect the changes and then email it again.
+
+Interviewer: So a tool that keeps the schedule in sync would reduce your manual updates. Have you thought about the integration with other tools?
+Ines: Not really. I’d like it to be standalone, but if it can export a CSV for my payroll spreadsheet that would be fine.
+
+Interviewer: Let’s talk about cost again. If the app was free for the first month and then 30 euros a month, would that be acceptable?
+Ines: Free for the first month is fine. After that, 30 euros feels a bit high. I’d try to keep it under 25 euros if possible.
+
+Interviewer: Are there any other expenses you’re concerned about?
+Ines: Rent is 800 euros a month, and we pay for utilities and ingredients. We’re tight on budget; every euro counts.
+
+Interviewer: Understood. Finally, what would make you stop using a scheduling tool?
+Ines: If it’s too complicated or requires constant support. Also, if it doesn’t integrate with my existing workflow – I’m not going to use a tool that feels like another chore.
+
+Interviewer: Thank you so much, Ines. Your insights are incredibly valuable. I’ll take this back to the team and we’ll see how we can build something that fits your needs.
+Ines: Thanks for listening. I’m curious to see what you come up with.

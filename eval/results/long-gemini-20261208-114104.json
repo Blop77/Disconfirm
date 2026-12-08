@@ -1,0 +1,21 @@
+{
+  "set": "long (3 interviews, 5,615 words)",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 34.0,
+  "calls": 7,
+  "retries": 1,
+  "tokens": 23211,
+  "observations": 26,
+  "links": 23,
+  "links_by_stance": {
+    "H1/contradicts": 5,
+    "H1/supports": 1,
+    "H2/supports": 10,
+    "H2/contradicts": 1,
+    "H3/supports": 2,
+    "H3/contradicts": 4
+  },
+  "leading_flags": 18,
+  "quotes_discarded_unverifiable": 0,
+  "errors": []
+}

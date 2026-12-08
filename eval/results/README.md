@@ -48,3 +48,16 @@ Same script, same prompts (v3), same synthetic set, 3 uncached runs: `ollama-202
 | Cost | 7 calls, 15.5k tokens, 29–52 s |
 
 **Evidence recall on the holdout is not reported.** The two blind labelling passes agreed on only 7 evidence items (Jaccard 0.16), and some are questionable, so scoring against them would be misleading. The `evidence_*` fields in the holdout result files exist but are not a measurement. Human labels are pending (`samples/holdout/LABELLING.md`).
+
+## Long interviews (robustness on length), 2026-12-08
+
+**Set:** `samples/long/`, 3 **synthetic** interviews of 1,514–2,199 words (5,615 in total), written by the local gpt-oss-20b (`eval/make_long_set.py`). One uncached Gemini free-tier run (`long-gemini-*.json`):
+
+| Measure | Result |
+|---|---|
+| Time · calls · tokens | **34 s · 7 calls · 23.2k tokens** (1 retry) |
+| Verified quotes · links | 26 quotes · 23 links (contradicting links: 10) |
+| Invented quotes shown · errors | **0 · 0** |
+| Leading-question flags | 18. **Not scored:** there are no reliable labels for this set, and 18 may include over-flagging. |
+
+**Why there's no recall here:** we tried labelling with 3 blind passes of the local 20B model (majority vote) on the holdout, and agreement was too low to trust (pairwise Jaccard 0.08–0.42; see `samples/holdout/README.md`). Long-set recall needs human labels.

@@ -1,0 +1,76 @@
+Interviewer: Hi Nadia, thanks for taking the time to chat today. How’s your tapas bar doing this week?
+Nadia: Oh, you know, the usual rush. We’re open on both locations now, so it’s a bit hectic. The weekend shift at the new spot is always full of people waiting for tables.
+Interviewer: That sounds busy! How many staff do you have across both locations?
+Nadia: We’ve got fourteen people on the roster. Most of them are students, so they’re flexible but also a bit unpredictable. I have to juggle a lot of last‑minute changes.
+Interviewer: Can you walk me through how you currently handle shift swaps?
+Nadia: Sure. We’re basically on WhatsApp for everything now. Each day, I create a group chat with all the staff, post the schedule, and if someone needs to swap, they text me or the manager. I have to confirm it in a chat thread, sometimes with a quick call if there’s confusion.
+Interviewer: How long does that usually take?
+Nadia: It depends. If it’s a simple swap, maybe five minutes of back‑and‑forth. But if someone is late or there's a double booking, I can spend up to thirty minutes just making sure everyone’s on the same page. That includes calling the owner of the other location sometimes, since we’re in two spots now.
+Interviewer: That sounds time consuming. Have you ever had to cancel a shift because no one could swap?
+Nadia: Yes, twice last month. One of our bartenders had a sudden family emergency, and we couldn’t find a replacement in time. I ended up covering the shift myself and had to stay until closing, which cost us about 10 euros in overtime. It was a scramble and it disrupted the service flow.
+Interviewer: Do you have any tools or software that helps with scheduling?
+Nadia: We’re on a basic spreadsheet that we share via Google Drive. It’s not really live—people have to update it manually, and I still end up checking the file every day. It’s clunky, especially when someone cancels on a Friday night and we’re already full.
+Interviewer: What would be the ideal way to handle shift swaps?
+Nadia: I’d love a single tap solution. Imagine an app where I just hit approve and the swap goes through instantly, and both locations get notified. No more endless texting or spreadsheet edits.
+Interviewer: If such an app existed, how much would you be willing to pay for it?
+Nadia: Hmm. We’re a small business, so budgets are tight. But if it saves me an hour or two a week, I’d consider something like 30 euros per month. That’s about the same as our current software subscription for the point‑of‑sale system.
+Interviewer: Have you tried any other scheduling tools?
+Nadia: I looked at a few—like WhenIWork and Deputy. They’re great for bigger chains, but the pricing is a bit steep for us, and they don’t integrate with our own POS. Plus, the interface feels more suited to corporate environments than a tapas bar vibe.
+Interviewer: You mentioned students—do they prefer certain methods of communication?
+Nadia: Absolutely. Most of them are glued to their phones, so WhatsApp is natural. But the problem is that the chat can get cluttered; I lose track of who’s swapping and when. Also, some of the older staff prefer emails or text messages—so we’re stuck in a multi‑platform mess.
+Interviewer: How do you handle approvals when shifts cross locations?
+Nadia: I have to call the manager of the other location, which is sometimes in a different time zone if we expand further. We’re currently both in Madrid, but once we open the third spot out of town, that will add another layer of coordination. I’m basically the gatekeeper for every swap now.
+Interviewer: What’s the biggest pain point you face with shift swapping?
+Nadia: The lack of visibility. I can’t see at a glance who’s available across all locations, and there are no reminders. Someone might say they’ll swap, but then forget to confirm. It creates a domino effect of cancellations that cost us money and time.
+Interviewer: Do you think an app could solve the visibility issue?
+Nadia: Yes, if it shows a real‑time calendar for each staff member. I could see who’s free and approve on the spot. Plus, if it automatically sends a confirmation to both parties, that would reduce the back‑and‑forth. It would also give me a log of swaps for HR purposes—useful if we need to track overtime or compliance.
+Interviewer: How do you currently keep track of swap history?
+Nadia: I scribble notes in a notebook and occasionally jot down on my phone. It’s not formal, so if an audit comes up or we need to verify hours, I’m in a bind. An app that logs everything would be a relief.
+Interviewer: Have you had any incidents where a shift swap caused financial loss?
+Nadia: Yes, last month we had a customer complaint because the barista was overworked—she was doing two shifts back‑to‑back due to a swap that wasn’t properly communicated. We ended up paying a small fine from the local health inspector for not following labor regulations. That was around 200 euros, and it hurt our reputation.
+Interviewer: What’s your process for approving a swap?
+Nadia: I check the schedule, see if there are any conflicts, and then call or message both staff members. If they’re okay, I approve via the chat. That can take a few minutes if there’s any doubt. In some cases, I have to talk to the other location’s manager because we don’t want one spot understaffed while the other is overstaffed.
+Interviewer: Do you think an app could reduce that approval time?
+Nadia: Definitely. If the app had built‑in rules—like not allowing more than a certain number of staff per shift, or auto‑notifying the other manager—then I could approve with a tap. That would free up at least 30 minutes per week, maybe more during peak seasons.
+Interviewer: If you had an app that could do all that, would you pay 30 euros per month?
+Nadia: I’d be open to it. Right now, we spend about 15 euros on miscellaneous software subscriptions—POS, inventory management, etc. Adding 30 euros for a scheduling tool that cuts out hours of admin work seems reasonable. I’d also consider volume discounts if we have more locations.
+Interviewer: Are there any features you would absolutely need?
+Nadia: Real‑time availability, auto‑approval with rules, notifications to both staff and managers, a log for HR compliance, and an easy way to pull reports. Also, it should be mobile‑friendly because everyone uses phones. A desktop version would be nice for the admin side, but most of my staff are on Android or iOS.
+Interviewer: What about security and privacy?
+Nadia: That’s a concern. We don’t want our staff data floating in the cloud without proper safeguards. The app would need GDPR compliance and secure login—maybe single sign‑on with our existing staff accounts. I’d also like to control who can see what—like limiting managers to only their own location’s data unless we grant cross‑location access.
+Interviewer: Have you considered the cost of training staff on a new system?
+Nadia: Training is minimal if it’s intuitive. We’ve used simple tools like Google Sheets, so I think a tutorial video and a quick walkthrough would suffice. We’d need to make sure the interface is friendly for students who may not be tech‑savvy.
+Interviewer: How do you handle last‑minute emergencies—like a staff member calling out at 3 PM?
+Nadia: I usually have a backup list of part‑time workers we can call, but coordinating that is stressful. I’d have to contact them via text or phone and confirm availability. An app could push a “call‑out” request to the backup pool, which would reduce my workload dramatically.
+Interviewer: Do you think such a system could help with your expansion plans?
+Nadia: Absolutely. As we add more locations, the coordination becomes exponentially harder. A centralized platform that handles all swaps and approvals would scale with us. It would also give me a bird’s‑eye view of staffing across the chain, which is crucial for budgeting and compliance.
+Interviewer: You mentioned students—do you think they’d be receptive to using a new app?
+Nadia: I’m not sure. Some are very comfortable with apps, but others might find it an extra hassle. We’d need to make the onboarding process quick and show them how it saves time—like getting paid earlier or avoiding overtime penalties. That could be a selling point.
+Interviewer: Have you ever had to pay overtime because of staffing issues?
+Nadia: Yes, multiple times. For example, last month I had to cover a full night shift myself because we couldn’t find a replacement. That cost us about 50 euros in overtime, plus the lost service quality. If an app could prevent that by making swaps smoother, it’s a direct cost saving.
+Interviewer: What would be the biggest hurdle to adopting such an app?
+Nadia: Cost is one, but also trust—making sure the system works reliably and that we can still have manual overrides if needed. Another hurdle is ensuring all staff are on board; sometimes they’re resistant to change, especially if they think it adds more work. We’d need clear communication about the benefits.
+Interviewer: If you could design your ideal scheduling app, what would it look like?
+Nadia: I’d want a clean dashboard showing all shifts for both locations. Each staff member would have a profile with availability and preferences—like “I can only work evenings.” The app would auto‑suggest swaps that fit those constraints. I’d get a single tap to approve, and both parties would receive an instant notification. It should also sync with our POS for payroll purposes.
+Interviewer: Do you think an app could replace your current spreadsheet?
+Nadia: Yes, I’d love to get rid of the Google Sheet. It’s a pain point—no version control, people edit it at random times, and errors happen. An app would centralize everything, reduce mistakes, and give me analytics on staff hours and coverage gaps.
+Interviewer: Have you talked to any other restaurant owners about this idea?
+Nadia: I chatted with a friend who runs a small pizza place. She also uses WhatsApp and has similar pain points. We joked that we need a better system, but she hasn’t found anything yet. Maybe we’re all in the same boat.
+Interviewer: Do you think a subscription model would work for small restaurants?
+Nadia: It could, as long as the price is justified. If the app saves us an hour a week, that’s worth about 10 euros in labor cost. So 30 euros per month might be acceptable if the ROI is clear. Alternatively, a freemium model with basic features and paid upgrades could be appealing initially.
+Interviewer: What would convince you to try it out?
+Nadia: A free trial for a month, clear case studies showing time saved, and a simple onboarding process. If I can see the benefits in real terms—like cutting my admin time from 3 hours to less than an hour—that would be compelling.
+Interviewer: How do you currently handle payroll after shifts?
+Nadia: We track hours manually on paper, then input them into a payroll system. It’s tedious and prone to errors. If the scheduling app could export hours directly into payroll, that would be a huge plus.
+Interviewer: Have you faced any legal or regulatory issues because of shift management?
+Nadia: The health inspector once mentioned we weren’t following the minimum rest period between shifts for staff. We had to adjust our schedule, but it was chaotic because we didn’t have a clear log of when each staff member worked. An app that enforces rest periods automatically would help avoid fines.
+Interviewer: What’s your biggest frustration with the current system?
+Nadia: The constant back‑and‑forth communication. It eats into my time, and I feel like I’m always on call for shift changes. It also creates a lot of anxiety among staff—they’re not sure if their swap will be approved, and that uncertainty can affect morale.
+Interviewer: Do you think a more transparent system would improve staff morale?
+Nadia: Definitely. If they can see the schedule ahead of time and know exactly when they’re free, it reduces last‑minute stress. Plus, if swaps are handled quickly and fairly, they’ll feel more respected and likely stay longer.
+Interviewer: Have you tried any automated shift scheduling before?
+Nadia: We looked at a simple script that generated shifts based on availability, but it was too rigid and didn’t account for real‑time changes. We ended up discarding it after a few weeks because it wasn’t practical in our fast‑paced environment.
+Interviewer: If you could set one priority for a new scheduling tool, what would it be?
+Nadia: Speed and reliability. The app needs to approve swaps instantly, without glitches, and it should be dependable during peak hours when we’re already stretched thin.
+Interviewer: Any final thoughts on what would make this app indispensable?
+Nadia: Integration with our existing POS and payroll, a mobile‑first design that works on all phones, clear analytics for staff hours, and an intuitive approval workflow. If it can reduce my admin time by a couple of hours per week, I’ll definitely pay for it.

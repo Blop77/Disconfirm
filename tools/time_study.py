@@ -33,17 +33,20 @@ def main(path: str) -> None:
         tpi = float(t["minutes"]) / int(t["interviews"])
         saving = 1 - tpi / mpi
         savings.append(saving)
-        rm = int(m["contradicting_cited"]) / int(m["contradicting_gold"])
-        rt = int(t["contradicting_cited"]) / int(t["contradicting_gold"])
-        rec_m.append(rm); rec_t.append(rt)
+        def rec(r):  # Set C (long) has no reliable gold labels: recall left empty
+            return int(r["contradicting_cited"]) / int(r["contradicting_gold"]) if r.get("contradicting_gold", "").strip() else None
+        rm, rt = rec(m), rec(t)
+        if rm is not None and rt is not None:
+            rec_m.append(rm); rec_t.append(rt)
         ch = sum(t[f"verdict_h{i}"].strip() != t[f"gut_h{i}"].strip() for i in (1, 2, 3))
         moved += ch; total_verdicts += 3
         out.append(f"| {p} | {m.get('role', '')} | {m['set']}: {mpi:.1f} | {t['set']}: {tpi:.1f} | {saving:+.0%} | "
-                   f"{rm:.0%} / {rt:.0%} | {ch} of 3 |")
+                   f"{(f'{rm:.0%}' if rm is not None else 'n/a')} / {(f'{rt:.0%}' if rt is not None else 'n/a')} | {ch} of 3 |")
     if savings:
+        recall = (f"Contradicting-evidence recall, median: manual {statistics.median(rec_m):.0%}, "
+                  f"Disconfirm {statistics.median(rec_t):.0%}. ") if rec_m else ""
         out += ["", f"**Median time saving per interview: {statistics.median(savings):.0%}** "
-                    f"(range {min(savings):.0%} to {max(savings):.0%}, n={len(savings)}). "
-                    f"Contradicting-evidence recall, median: manual {statistics.median(rec_m):.0%}, Disconfirm {statistics.median(rec_t):.0%}. "
+                    f"(range {min(savings):.0%} to {max(savings):.0%}, n={len(savings)}). " + recall +
                     f"Verdicts that moved from the gut call after using Disconfirm: {moved} of {total_verdicts}.",
                 "Counterbalanced: each person did one set by hand and the other with Disconfirm. Synthetic, short interviews; "
                 "do not extrapolate to long real transcripts."]

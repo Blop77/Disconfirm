@@ -1,0 +1,23 @@
+{
+  "labeller": "openai/gpt-oss-20b (LM Studio, local), independent blind passes",
+  "passes": 3,
+  "majority_threshold": 2,
+  "evidence_per_pass": [
+    21,
+    13,
+    15
+  ],
+  "leading_per_pass": [
+    8,
+    8,
+    8
+  ],
+  "evidence_majority": 15,
+  "leading_majority": 8,
+  "pairwise_jaccard_evidence": [
+    0.417,
+    0.161,
+    0.077
+  ],
+  "unanimous_evidence": 1
+}

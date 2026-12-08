@@ -5,6 +5,7 @@ This study produces the **measured** numbers for the Time-Saved Report (25% of t
 ## Materials
 - **Set A:** `samples/shiftloop/interviews/` (5 synthetic interviews).
 - **Set B:** `samples/holdout/interviews/` (4 synthetic interviews, written by a different model, unseen by our prompts).
+- **Set C (optional, recommended):** `samples/long/interviews/`, 3 long synthetic interviews (5,615 words). Use it to show whether the saving holds on long transcripts. It records **time only**: there are no reliable labels for contradicting recall, so leave those columns empty.
 - **Hypotheses**, the same for both sets: see `samples/shiftloop/project.json` (H1 time, H2 chat pain, H3 pays 30 EUR).
 - A timer (phone stopwatch) and `results.csv` from this folder.
 

@@ -1,0 +1,82 @@
+{
+  "_note": "SYNTHETIC holdout. Interviews written by a local open-weight model (gpt-oss-20b) that never saw Disconfirm's prompts. LEADING-QUESTION labels: both blind labelling passes agreed on all 8 (reliable). EVIDENCE labels: the two passes agreed on only 7 items (Jaccard 0.16) and some are questionable, so they are NOT used for any reported score; human labels are pending (see LABELLING.md).",
+  "evidence": [
+    {
+      "transcript": "06_Alice_FoodTruck",
+      "anchor": "We mostly use WhatsApp.",
+      "hypothesis": "H2",
+      "stance": "supports"
+    },
+    {
+      "transcript": "07_Ben_Franchise",
+      "anchor": "We use a shared",
+      "hypothesis": "H2",
+      "stance": "supports"
+    },
+    {
+      "transcript": "07_Ben_Franchise",
+      "anchor": "I\u2019d say no unless",
+      "hypothesis": "H3",
+      "stance": "contradicts"
+    },
+    {
+      "transcript": "07_Ben_Franchise",
+      "anchor": "We do have a",
+      "hypothesis": "H2",
+      "stance": "supports"
+    },
+    {
+      "transcript": "08_Cara_Hotel",
+      "anchor": "I\u2019d say around 3.5",
+      "hypothesis": "H1",
+      "stance": "supports"
+    },
+    {
+      "transcript": "08_Cara_Hotel",
+      "anchor": "I\u2019d say around 3.5",
+      "hypothesis": "H2",
+      "stance": "supports"
+    },
+    {
+      "transcript": "08_Cara_Hotel",
+      "anchor": "No, I\u2019d need to",
+      "hypothesis": "H3",
+      "stance": "contradicts"
+    }
+  ],
+  "leading_questions": [
+    {
+      "transcript": "06_Alice_FoodTruck",
+      "anchor": "Wouldn't it be great"
+    },
+    {
+      "transcript": "06_Alice_FoodTruck",
+      "anchor": "Would you pay 30"
+    },
+    {
+      "transcript": "07_Ben_Franchise",
+      "anchor": "Would a single\u2011tap swap"
+    },
+    {
+      "transcript": "07_Ben_Franchise",
+      "anchor": "Would you pay 30"
+    },
+    {
+      "transcript": "08_Cara_Hotel",
+      "anchor": "Would you consider a"
+    },
+    {
+      "transcript": "08_Cara_Hotel",
+      "anchor": "Would you pay 30"
+    },
+    {
+      "transcript": "09_Dan_ShiftLead",
+      "anchor": "Would a one\u2011tap swap"
+    },
+    {
+      "transcript": "09_Dan_ShiftLead",
+      "anchor": "Would you pay 30"
+    }
+  ],
+  "evidence_status": "unreliable: do not report scores from these; awaiting human labels"
+}

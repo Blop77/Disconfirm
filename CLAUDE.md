@@ -188,4 +188,11 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
     - pushing to GitHub;
     - updating the Devpost draft with the new story;
     - Submit.
+  - **Judge-simulator (2026-12-08):** about 7.4/10 if submitted as-is; 8.0–8.2 with the time study and the AI-tools line done. It found **gaps in the AI disclosure**: the local model's holdout and labelling work, and Claude in Chrome, were not listed. These are fixed, along with all the doc inconsistencies (commit a0c2080).
+  - **Local-model work, same day:**
+    - **3-pass majority holdout labels:** agreement was still too low (pairwise Jaccard 0.08–0.42, 1/15 unanimous), with some labels plainly wrong. Conclusion: gpt-oss-20b is **not a reliable evidence annotator**. Holdout evidence recall waits for human labels; the attempt is kept in `samples/holdout/gold-3pass-majority.json`.
+    - **Set C, long interviews:** `samples/long/`, 3 × 1.5–2.2k words, written by the local model.
+      - Gemini handled it in 34 s, 7 calls, 23.2k tokens, 0 invented quotes, 0 errors.
+      - 18 leading flags, not scored.
+      - Added to the time study as a time-only set. `tools/time_study.py` now handles empty recall.
 
