@@ -350,3 +350,12 @@ def test_first_name_matches_full_speaker_name():
     t = Transcript(id="x", name="x", text="Ishaan Singh: Would you pay?\nMarco: No.\nIshaana: hi")
     t2, n = relabel_interviewer(t, ["Ishaan"])
     assert n == 1 and t2.lines[0].startswith("Interviewer:") and t2.lines[2] == "Ishaana: hi"
+
+
+def test_near_copy_that_flips_a_negation_is_rejected():
+    from disconfirm.verify import locate_quote
+    lines = ["Interviewer: Would you pay?", "Marco: I would pay for it if it saved me two hours a week on swaps."]
+    assert locate_quote("I would pay for it if it saved me two hours a week on swaps", lines)[3] == "exact"
+    assert locate_quote("I would pay for it if it saved me two hours a weeek on swaps", lines)[3] == "fuzzy"  # typo: fine
+    assert locate_quote("I wouldn't pay for it if it saved me two hours a week on swaps", lines) is None
+    assert locate_quote("I would not pay for it if it saved me two hours a week on swaps", lines) is None

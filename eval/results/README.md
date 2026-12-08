@@ -112,3 +112,26 @@ Same script, prompts v3 unchanged (not tuned for this model), same synthetic set
 
 **What this means:** the Groq path works end to end on the free plan, but it is **weaker and less stable than Gemini**: contradicting recall is 5–9 of 11 (Gemini 9–11), and one run over-linked (64 links from 36 quotes). Runs take 96–108 s because the client waits for the tokens/minute window. It's a reasonable choice where Gemini's free tier isn't allowed (EEA/UK/Switzerland) or for privacy, but skim the transcripts for objections it missed. The prompts were tuned on Gemini, not on this model.
 
+## Verifier stress test (2026-12-08)
+
+The models quoted accurately in every recorded run, so `verify.locate_quote` never had to reject anything there. `eval/verifier_stress.py` makes it fire on purpose. It takes 60 interviewee lines (12+ words, seed 7) from all four synthetic sets and builds quotes from them: some mechanically, some written by the local gpt-oss-20b in batches of 10. File: `verifier-stress-20261208-182001.json`, which includes the local model's raw output.
+
+| Quote given to the verifier | n | Result |
+|---|---|---|
+| Exact span of a real line | 60 | 60 accepted (exact) |
+| One word dropped | 60 | 40 accepted as "approximate", 20 rejected |
+| Two letters swapped (typo) | 56 | 56 accepted as "approximate" |
+| A negation flipped ("would" → "wouldn't") | 12 | **12 rejected** (before the fix below: 12 of 12 *accepted*) |
+| Two content words replaced | 52 | 52 rejected |
+| Paraphrase: same meaning, different words (local model) | 42 | **42 rejected** |
+| Invented: plausible but never said (local model) | 60 | **60 rejected** |
+| A "paraphrase" that mostly reused the speaker's words (Jaccard ≥ 0.5) | 18 | 12 accepted (9 exact, 3 approximate), 6 rejected |
+| The interviewer's own line, quoted exactly | 15 | 15 rejected as evidence |
+| Accepted, but the text shown is not the transcript's own | | **0** |
+
+**What it found:** a near-copy that flips one negation is over 90% similar as a string, so the fuzzy match accepted all 12. The founder would still have seen the transcript's real words, because the app stores and maps the source text, never the model's wording. But the model had misread the line. `verify.py` now compares negation parity on the aligned span and rejects such matches. A regression test covers it, and the mechanical cases above are unchanged.
+
+**Regression check after the fix:** one uncached Gemini run (`gemini-20261208-182224`) found 22/22 evidence items, 11/11 contradicting, 5/5 leading questions, and 0 discarded quotes. It made 11 off-topic links of 33 judged. It took 136 s because the free tier was busy (8 retries).
+
+**Limits:** these are synthetic lines and a 20B model's paraphrases. Paraphrases are rejected by design (the founder sees only words the interviewee said), which also means a correct but loose quote from a model is dropped and counted.
+

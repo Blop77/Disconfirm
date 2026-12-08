@@ -38,7 +38,7 @@
 
 ## ⚡ Why
 
-Founders run customer interviews to test their assumptions, then spend hours re-reading notes. They also tend to remember the quotes that agree with them.
+Founders run customer interviews to test their assumptions, then re-read their notes to decide. They also tend to remember the quotes that agree with them.
 
 **Disconfirm** reads the interviews and pulls out **verified, word-for-word quotes**. It lays out the evidence **for and against** each hypothesis, with *contradicting evidence first*, and flags the founder's own leading questions. Then it stops: **the founder reviews every link and writes every verdict.**
 
@@ -114,6 +114,7 @@ flowchart TD
 | Contradicting evidence found | **9–11 / 11** (the first prompt version found 4) |
 | Leading questions flagged | **5 / 5** (1 extra flag per run) |
 | Invented quotes shown | **0** |
+| Verifier stress test (375 quotes) | **60/60 invented** and **42/42 paraphrased** quotes rejected; exact and typo copies accepted ([details](eval/results/README.md)) |
 | Cost per analysis | **8–9 calls · 17.5k–22.6k tokens · €0** |
 
 **Holdout: 4 interviews unseen by the agent's prompts,** written by a different model (our local open-weight gpt-oss-20b) from our own generation prompt. 3 uncached Gemini runs, prompts unchanged:
@@ -177,7 +178,7 @@ In the app, click **Try the sample**, then **Approve hypotheses**, then **Use sa
 <br>
 
 ```bash
-.venv/bin/pytest -q                                   # 23 offline tests (incl. a full app run), fake LLM, no key
+.venv/bin/pytest -q                                   # 36 offline tests (incl. full app runs), fake LLM, no key
 ```
 
 ```bash

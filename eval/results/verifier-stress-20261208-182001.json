@@ -1,0 +1,190 @@
+{
+  "seed": 7,
+  "lines_sampled": 60,
+  "sets": [
+    "shiftloop",
+    "holdout",
+    "long",
+    "long_d"
+  ],
+  "summary": {
+    "exact": {
+      "accepted (exact)": 60
+    },
+    "drop_word": {
+      "accepted (fuzzy)": 40,
+      "rejected": 20
+    },
+    "typo": {
+      "accepted (fuzzy)": 56
+    },
+    "negated": {
+      "rejected": 12
+    },
+    "swapped": {
+      "rejected": 52
+    },
+    "near_copy_by_model": {
+      "rejected": 6,
+      "accepted (fuzzy)": 3,
+      "accepted (exact)": 9
+    },
+    "paraphrase": {
+      "rejected": 42
+    },
+    "invented": {
+      "rejected": 60
+    },
+    "interviewer": {
+      "rejected (interviewer line)": 15
+    }
+  },
+  "accepted_but_displayed_text_not_source": 0,
+  "examples": {
+    "exact|accepted (exact)": [
+      {
+        "quote": "really live\u2014people have to update it manually, and I still end up checking",
+        "file": "10_Nadia_TapasBar",
+        "line": 12
+      },
+      {
+        "quote": "I can\u2019t be on the truck all day, so it\u2019s a",
+        "file": "06_Alice_FoodTruck",
+        "line": 4
+      }
+    ],
+    "drop_word|accepted (fuzzy)": [
+      {
+        "quote": "really have to update it manually, and I still end up checking",
+        "file": "10_Nadia_TapasBar",
+        "line": 12
+      },
+      {
+        "quote": "I can\u2019t on the truck all day, so it\u2019s a",
+        "file": "06_Alice_FoodTruck",
+        "line": 4
+      }
+    ],
+    "typo|accepted (fuzzy)": [
+      {
+        "quote": "really live\u2014people have to udpate it manually, and I still end up checking",
+        "file": "10_Nadia_TapasBar",
+        "line": 12
+      },
+      {
+        "quote": "I can\u2019t be on the trcuk all day, so it\u2019s a",
+        "file": "06_Alice_FoodTruck",
+        "line": 4
+      }
+    ],
+    "swapped|rejected": [
+      {
+        "quote": "cheap live\u2014people have to update it manually, and I still end up everyone",
+        "file": "10_Nadia_TapasBar",
+        "line": 12
+      },
+      {
+        "quote": "Make the swap approval nobody in one place so I stop never screenshots.",
+        "file": "03_tom_bistro",
+        "line": 15
+      }
+    ],
+    "drop_word|rejected": [
+      {
+        "quote": "would be awesome, but I\u2019m not sure if worth the",
+        "file": "06_Alice_FoodTruck",
+        "line": 7
+      },
+      {
+        "quote": "that he come. I posted in the WhatsApp",
+        "file": "01_marco_pizzeria",
+        "line": 6
+      }
+    ],
+    "negated|rejected": [
+      {
+        "quote": "wouldn't be awesome, but I\u2019m not sure if it\u2019s worth the",
+        "file": "06_Alice_FoodTruck",
+        "line": 7
+      },
+      {
+        "quote": "time. Also, an audit trail so I can't see who swapped with whom and",
+        "file": "14_Claire_Bistro",
+        "line": 42
+      }
+    ],
+    "interviewer|rejected (interviewer line)": [
+      {
+        "quote": "Do you think an integrated system could help?",
+        "file": "13_Omar_Burger",
+        "line": 97
+      },
+      {
+        "quote": "What do you pay for today?",
+        "file": "05_sanjay_two_restaurants",
+        "line": 10
+      }
+    ],
+    "paraphrase|rejected": [
+      {
+        "quote": "We rely on a shared Google Sheet that people update manually; I still have to review it daily, which is cumbersome when a last\u2011minute cancellation occurs on an ",
+        "file": "10_Nadia_TapasBar",
+        "line": 12
+      },
+      {
+        "quote": "I can only spend about two hours on the truck, so I\u2019m not able to stay there all day.",
+        "file": "06_Alice_FoodTruck",
+        "line": 4
+      }
+    ],
+    "invented|rejected": [
+      {
+        "quote": "We\u2019re considering moving to a real\u2011time dashboard that auto\u2011updates when staff log their shifts, so I won\u2019t have to pull the file every day.",
+        "file": "10_Nadia_TapasBar",
+        "line": 12
+      },
+      {
+        "quote": "Ideally, I\u2019d like a system that lets me manage bookings remotely so I don\u2019t need to be on the truck for more than an hour.",
+        "file": "06_Alice_FoodTruck",
+        "line": 4
+      }
+    ],
+    "near_copy_by_model|rejected": [
+      {
+        "quote": "A waiter texted me at 7\u202fam that he couldn\u2019t make it, so I posted in the WhatsApp group and waited\u2014no one replied for two hours.",
+        "file": "01_marco_pizzeria",
+        "line": 6
+      },
+      {
+        "quote": "I\u2019d love a tool that shows all swap requests at a glance and lets me approve or decline with one click.",
+        "file": "15_Yusuf_Bakery",
+        "line": 26
+      }
+    ],
+    "near_copy_by_model|accepted (fuzzy)": [
+      {
+        "quote": "A system would cut the risk of forgetting to approve or double\u2011booking a shift.",
+        "file": "14_Claire_Bistro",
+        "line": 40
+      },
+      {
+        "quote": "I\u2019m not a tech wizard but I\u2019ve learned enough to use Excel and Google apps; a user\u2011friendly interface is essential.",
+        "file": "15_Yusuf_Bakery",
+        "line": 68
+      }
+    ],
+    "near_copy_by_model|accepted (exact)": [
+      {
+        "quote": "Honestly, no. We\u2019re already looking to expand our menu and maybe open a third shop. The family can\u2019t keep up with all the shifts, so we\u2019ll need to hire more sta",
+        "file": "15_Yusuf_Bakery",
+        "line": 34
+      },
+      {
+        "quote": "We\u2019re a tight team of five. I have two full\u2011time guys, one part\u2011time who works the evenings on weekdays, and a student who does mornings on weekends. I create t",
+        "file": "12_Ines_Crepe",
+        "line": 6
+      }
+    ]
+  },
+  "local_model_raw_output": "0\tWe rely on a shared Google Sheet that people update manually; I still have to review it daily, which is cumbersome when a last\u2011minute cancellation occurs on an already full Friday night.\tWe\u2019re considering moving to a real\u2011time dashboard that auto\u2011updates when staff log their shifts, so I won\u2019t have to pull the file every day.  \n1\tI can only spend about two hours on the truck, so I\u2019m not able to stay there all day.\tIdeally, I\u2019d like a system that lets me manage bookings remotely so I don\u2019t need to be on the truck for more than an hour.  \n2\tI want all swap approvals handled in a single place so I stop chasing screenshots around the office.\tIf we had a built\u2011in approval workflow, it would cut down on email clutter and reduce the time I spend following up.  \n3\tIt sounds great, but I\u2019m not sure if it\u2019s worth the expense.\tI'm leaning towards a freemium model first; we can upgrade once it proves its value.  \n4\tA waiter texted me at 7\u202fam that he couldn\u2019t make it, so I posted in the WhatsApp group and waited\u2014no one replied for two hours.\tWhen a shift falls through, I usually have to call each staff member individually until someone steps up.  \n5\tI\u2019d love a tool that shows all swap requests at a glance and lets me approve or decline with one click.\tIf the interface could auto\u2011suggest suitable replacements, that would save me even more time.  \n6\tI\u2019d estimate the cost to be around \u20ac25\u2013\u20ac35; anything higher feels like a stretch for us.\tWe\u2019ve budgeted about \u20ac30 per month for any new service, but we\u2019ll need to see a clear ROI before committing.  \n7\tI won\u2019t use a tool that\u2019s too complicated, requires constant support, or doesn\u2019t fit my existing workflow.\tCompatibility with our current POS system is a must; otherwise, it\u2019s just another chore.  \n8\tThe landlord wants to raise rent by 5% next year; I\u2019m debating whether to negotiate or accept, depending on my margins.\tIf the increase is over 6%, I\u2019ll consider looking for a new location to keep costs down.  \n9\tThey told me in the spring, about a month before the wedding.\tI\u2019ll need to confirm the exact date and venue details as soon as possible so we can lock in the reservation.\n\n0\tTotaling up the time spent on calls, texts, and late\u2011night planning, I estimate about four hours weekly, sometimes more during exam periods.\tWhen we hit the busiest weeks, I find myself spending up to six hours juggling schedules and last\u2011minute changes.  \n1\tI want a clear overview of who\u2019s on each shift, plus the ability to see if swapping would break coverage rules\u2014like never having fewer than five kitchen staff on duty\u2014and a record of every swap.\tI\u2019d also like alerts when a swap would bring us below the minimum staff threshold so I can intervene immediately.  \n2\tI keep a roster of part\u2011time workers ready for short notice; I call them to check availability, and they often decline because of other gigs.\tOccasionally I reach out via text instead of a call, but the response rate drops by about 20\u202f%.  \n3\tYes, if staff could view upcoming shifts and swap with a colleague, it would cut down on confusion.\tI\u2019d also appreciate a feature that suggests optimal swap partners based on skill sets and past performance.  \n4\tThe business is steady; Sundays still draw the same crowd, weekend lines remain long but manageable, and the crepe shop is almost always full between 11\u202fam and 3\u202fpm.\tWe\u2019ve seen a slight uptick in foot traffic during the holiday season, but overall sales are flat compared to last year.  \n5\tThe owner occasionally signs off on Slack, which isn\u2019t ideal; a dedicated app could streamline approvals.\tI\u2019d like the app to also send me push notifications when a new approval request pops up.  \n6\tWe use a paper board in the break room to list weekly shifts; everyone checks it daily, but swapping requires remembering who covers and following the manual process we discussed.\tThe board works for basic scheduling, but it doesn\u2019t support the approval workflow for swaps.\tI\u2019d also love a way to flag when a shift is double\u2011booked so we can resolve it immediately.  \n7\tA system would cut the risk of forgetting to approve or double\u2011booking a shift.\tI\u2019d also want an audit trail that shows who approved and when, so we can trace any errors.  \n8\tI\u2019m not a tech wizard but I\u2019ve learned enough to use Excel and Google apps; a user\u2011friendly interface is essential.\tI would also appreciate short video tutorials that walk me through new features step by step.  \n9\tI spoke with a friend who runs a small pizza place; she also uses WhatsApp and shares similar pain points, joking we all need better systems but haven\u2019t found one yet.\tMight be worth exploring a shared platform that both our businesses could use for scheduling and inventory management.\n\n0\tIf the system could notify the list and let them confirm with one tap, it would streamline the process.\tAn automated reminder could also send a follow\u2011up if no response is received within 15 minutes.  \n1\tOne assistant was unsure of her Tuesday shift because the WhatsApp alert arrived late, so she had to come early and that cost her time.\tWe might need a buffer period in the notification system so staff aren\u2019t forced to over\u2011arrive.  \n2\tShe simply opens the shared Google Sheet, checks the pending approvals, and ticks a box\u2014no extra screens or learning curves.\tAny feature that requires multiple steps would be rejected outright by her.  \n3\tA short tutorial video and a quick walkthrough should be enough, given the tool is intuitive and we\u2019re already using Google Sheets.\tWe could also offer a live demo session for new hires to reduce onboarding time.  \n4\tI\u2019m willing to pay extra; we already spend about \u20ac15 on various subscriptions, so an additional \u20ac30 for a scheduling tool that saves admin hours seems fair.\tI\u2019d also look into bulk pricing if we expand to more locations.  \n5\tReducing the scramble from an hour to about ten minutes saves roughly 3\u20134 hours a month, which is substantial for me.\tIf it could cut that time to five minutes, the savings would be even more impressive.  \n6\tWe pay \u20ac25 monthly for that POS and already have many tools; I\u2019d need a clear return on investment before adding more.\tI\u2019d also want to see comparative cost data from similar restaurants.  \n7\tI draft the schedule once a month, taking about fifteen minutes; changes are infrequent.\tIf any shift needed to be altered, I could do it in under five minutes with a better system.  \n8\tWe\u2019ve looked at options like ShiftSync and FlexiShift, but they target larger chains and charge per user plus a monthly fee, which is too costly for us.\tOther smaller vendors offer flat\u2011rate pricing that might fit our budget better.  \n9\tI receive texts or WhatsApp pings, read the request, check coverage, and reply\u2014works when there are no conflicts but gets messy in the evenings.\tIf an automated conflict checker were available, it would reduce my workload.\n\n0\tHe relies on the grid and Excel export for payroll, using SMS reminders; the live approval tool is seldom used as swaps are done manually.\tHe wishes he could automate swaps but finds the current system too cumbersome for that purpose.  \n1\tThe software costs about \u20ac80 a month and includes scheduling, but users find it clunky on mobile and ignore it.\tHe thinks a lighter app would boost adoption among staff.  \n2\tHis biggest problem is the lack of clear structure; he can\u2019t quickly see who\u2019s free, and staff may miss alerts while busy. He also manually tracks approvals.\tHis team often forgets to confirm shifts, leading to last\u2011minute changes.  \n3\tPrice is the primary concern; he also resists learning a new system that would overhaul his spreadsheet workflow.\tHis main worry is that the tool might replace features he relies on in Excel.  \n4\tHe estimates a budget of \u20ac15\u201320, valuing time saved; \u20ac30 feels steep unless the solution offers unique benefits.\tHis ideal tool would cut his weekly admin time by at least two hours.  \n5\tUnpredictable staff availability causes constant stress; easier swap functionality would ease tension for both employees and owners.\tHis staff often cancel at the last minute, disrupting service flow.  \n6\tStaff changes happen 3\u20134 times a week, mainly Fridays and Saturdays; night shifts are the most unstable due to side gigs.\tHis weekend coverage is especially shaky because many workers leave early for other jobs.  \n7\tHe won\u2019t consider a new tool unless it saves at least an hour weekly; the current POS already costs \u20ac50 and handles reservations.\tHis priority is to avoid paying for redundant features.  \n8\tHe spends roughly an hour per incident: 30\u202fmin on the phone, 15\u202fmin texting, and 15\u202fmin checking schedules; weekends can extend this.\tHis typical response time spikes during peak service hours.  \n9\tTwo weeks ago a student called out on Sunday; he handled the shift himself after a 90\u2011minute scramble, including an extra call to a friend.\tThis recurring issue happens once or twice monthly, stressing the staff roster.\n\n0\tHonestly, no. We\u2019re already looking to expand our menu and maybe open a third shop. The family can\u2019t keep up with all the shifts, so we\u2019ll need to hire more staff.\tWe\u2019re already planning a new menu and possibly opening another location; the current family team can\u2019t manage all the upcoming shifts, so we\u2019ll have to bring in additional staff.  \n1\tI\u2019d like a straightforward approval screen for owners\u2014just a quick \u201cSwap approved?\u201d prompt, not a full HR system.\tI\u2019d prefer an owner approval pop\u2011up that simply asks \u201cIs this swap okay?\u201d rather than a complex HR interface.  \n2\tWe\u2019re a tight team of five. I have two full\u2011time guys, one part\u2011time who works the evenings on weekdays, and a student who does mornings on weekends. I create the schedule every Friday night, usually in a spreadsheet and then email it out. The idea is simple \u2013 no surprises if everyone\u2019s happy with their slots.\tI manage a five\u2011person crew, scheduling them each Friday night via spreadsheet and email to keep everyone clear on their shifts.  \n3\tWe\u2019ve got fourteen people on the roster. Most of them are students, so they\u2019re flexible but also a bit unpredictable. I have to juggle a lot of last\u2011minute changes.\tOur roster contains fourteen staff, mainly students who can adapt but often change plans at the last minute, so I constantly rearrange schedules.  \n4\tOh, absolutely. Last month we had a kitchen manager who wanted to swap with the front\u2011of\u2011house guy for a whole weekend. I had to check if it would affect our staffing numbers, talk to the manager about training for that role, and then confirm with the owner. That whole thing took about an hour.\tLast month a kitchen manager requested a weekend swap with the front\u2011of\u2011house staff; I verified staffing levels, discussed cross\u2011training, and got owner approval in roughly an hour.  \n5\tSure. I run \"Burgers & Beyond,\" a small burger joint in the city center. We\u2019ve got 11 staff on any given shift\u20143 cooks, 4 front\u2011desk guys, and a couple of servers.\tI operate Burgers & Beyond downtown with an 11\u2011person shift team: three cooks, four front desk staff, and a few servers.  \n6\tMost of them are comfortable with phones. They already use WhatsApp, so a dedicated app might feel like extra work unless it\u2019s really easy.\tThe staff are phone\u2011savvy and use WhatsApp, so a new app would only work if it\u2019s extremely simple.  \n7\tAutomatic conflict detection, backup suggestions, a simple approval button, and maybe the ability to set \u201cno\u2011swap\u201d periods for certain staff.\tI\u2019d want features like conflict alerts, backup options, a quick approval toggle, and the option to block swaps for specific employees.  \n8\tSure. We\u2019re basically on WhatsApp for everything now. Each day, I create a group chat with all the staff, post the schedule, and if someone needs to swap, they text me or the manager. I have to confirm it in a chat thread, sometimes with a quick call if there\u2019s confusion.\tI handle scheduling via daily WhatsApp groups; staff message me for swaps, and I confirm them in the thread or call if needed.  \n9\tMost of them are used to texting and WhatsApp. If the app is intuitive, I think they'd adopt it quickly. Some older staff might need a quick tutorial.\tI expect most employees will pick up a user\u2011friendly app fast, though older workers might need a brief walkthrough.\n\n0\tShift swaps are common, especially for longer blocks like 4\u20135 hours; a bartender who can\u2019t work Thursday night asked to trade with someone covering Friday\u2019s late shift, keeping the schedule balanced.\tWe sometimes let staff swap only a single hour if it\u2019s a quick change, but that happens almost never.  \n1\tThe owner keeps an Excel sheet for expenses and reviews it every Friday, approving new hires or vendor changes with a checkbox; she likes tools that can notify her and let her approve in one click to stay on budget.\tShe also sets a hard cap on monthly spending so any tool that automatically flags overspending gets her extra approval.  \n2\tFront\u2011desk staff rotate shifts each week, but the process is done by hand; an app could automate it and show employees their upcoming shifts ahead of time.\tIf the system could also suggest optimal pairings based on skill level, it would reduce scheduling conflicts.  \n3\tI\u2019d sign up if the price was about \u20ac30 a month, which is what we pay for our POS and other small utilities; saving a few hours weekly would offset agency costs, so I\u2019d try a free month first.\tIf the service offered a tier that included priority support, I\u2019d be even more inclined to commit.  \n4\tWe\u2019ve checked options like BambooHR and Deputy, but they\u2019re too expensive for a small bistro; we only need shift swapping, not full HR features.\tWe also considered a custom-built tool, but the development cost outweighed the benefits of off\u2011the\u2011shelf software.  \n5\tI maintain a Google Sheet that lists each day\u2019s schedule, updating it manually; it\u2019s not ideal for last\u2011minute changes because everyone has to check the sheet constantly.\tWhen someone cancels at the last minute, we often have to call everyone on the line to redistribute hours.  \n6\tStaff drop out or call in sick about two to three times a week on average, due to our high turnover.\tWe\u2019ve tried offering flexible hours to reduce absenteeism, but the results have been mixed.  \n7\tLast month a server wanted to swap with someone on vacation; I had to manually adjust the other shift, causing confusion and taking about 30 minutes, leaving the server unhappy.\tWe\u2019ve since added a small buffer of extra staff to cover such unexpected swaps more smoothly.  \n8\tI once used a Google Sheet, but it was clunky; everyone had to update it manually and errors were common.\tThe spreadsheet also didn\u2019t sync across devices, so staff on the floor couldn\u2019t see real\u2011time changes.  \n9\tCooks earn \u20ac12 and servers \u20ac10; we keep wages low to stay competitive with other burger spots.\tWe plan to raise the server wage by \u20ac1 next year if sales grow consistently.\n"
+}

@@ -33,7 +33,7 @@ Idea + customer --(LLM, optional)--> draft hypotheses
   -> 1 LLM call: next-interview guide -> decision log (.md)
 ```
 
-Python, Streamlit, pydantic, RapidFuzz, and the `openai` SDK pointed at OpenAI-compatible endpoints (Gemini, Groq, Ollama). No database. Retries on 429, 503 and timeouts with a visible notice; JSON repair; unknown IDs dropped. 23 offline tests with a fake LLM, including a full wizard run. `eval/run_eval.py` scores the agent against 22 hand-labelled evidence items and 5 leading questions.
+Python, Streamlit, pydantic, RapidFuzz, and the `openai` SDK pointed at OpenAI-compatible endpoints (Gemini, Groq, Ollama). No database. Retries on 429, 503 and timeouts with a visible notice; JSON repair; unknown IDs dropped. 36 offline tests with a fake LLM, including full wizard runs. `eval/run_eval.py` scores the agent against 22 hand-labelled evidence items and 5 leading questions.
 
 **Holdout check (data unseen by the agent's prompts):** a different model, our local open-weight gpt-oss-20b, wrote 4 new interviews from our own generation prompt, without ever seeing the agent's prompts, and two blind passes labelled them. With prompts unchanged, Gemini flagged **8 of 8** leading questions in all 3 uncached runs (rules alone: 6/8, 0 false alarms; we didn't patch the rules afterwards), with 0 invented quotes. On **long interviews** (3 synthetic transcripts, 5,615 words, also written by the local model), one Gemini run took **34 s, 7 calls, 23k tokens**, with 0 invented quotes and 0 errors: cost barely grows with transcript length. We don't report evidence recall on the holdout yet: the two blind passes agreed on only 7 evidence labels, too noisy to score against, so a human is labelling them.
 
@@ -115,7 +115,7 @@ No paid credits or plans at runtime. Quote verification and question detection a
 
 ## Accomplishments we're proud of
 
-- In every recorded run (13 eval runs on Gemini and Ollama, the long-interview run and the demo recording), no quote needed rejecting: the models quoted accurately. The verifier is a guarantee for when they don't; it is covered by tests but hasn't had to fire in a real run yet.
+- In every recorded run (16 eval runs on Gemini, Ollama and Groq, the long-interview run and the demo recording), no quote needed rejecting: the models quoted accurately. So we made the verifier fire on purpose (`eval/verifier_stress.py`, 375 quotes built from real interview lines): it rejected **60 of 60 invented** and **42 of 42 paraphrased** quotes (written by our local model), all 52 with swapped words and all 15 interviewer lines. It accepted every exact span and most typo or one-word-dropped copies, always showing the transcript's own text. The test also caught a real weakness: near-copies that flip a negation ("would" → "wouldn't") passed the 90% fuzzy match. We added a negation check, and now 12 of 12 are rejected.
 - An agent with no vote, by design.
 - €0 runtime, with an offline mode.
 - We published our weak first result and Ollama's lower recall alongside the good numbers.

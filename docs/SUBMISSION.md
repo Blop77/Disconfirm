@@ -44,11 +44,13 @@ Groq retired our first Groq model, `llama-3.3-70b-versatile`, on 2026-08-16 (Gro
 | | Before (manual) | After (Disconfirm) |
 |---|---|---|
 | What the founder does | Re-read every transcript, highlight quotes, sort them under each hypothesis, decide | Approve hypotheses, review the proposed evidence, override mistakes, decide |
-| Measured time | `[TODO: median of N people timing a manual synthesis of samples/shiftloop]` | Agent time **38–57 s** (measured: Gemini free tier, 3 uncached runs) + founder review time `[TODO: from the time study]` min |
-| Time saved | `[TODO]` | |
+| Measured time | `[TODO: from the counterbalanced study below: median minutes per interview, by hand]` | Agent time **38–57 s** (measured: Gemini free tier, 3 uncached runs) + founder review time: included in the study's minutes per interview with Disconfirm `[TODO]` |
+| Time saved | `[TODO: median saving per interview from tools/time_study.py]` | |
 
 **Method (counterbalanced):** at least 3 people. Each does one interview set by hand and the other set with Disconfirm (Set A = 5 sample interviews, Set B = 4 holdout interviews), with the order alternated, so nobody uses the tool on interviews they've already read. We compare minutes per interview and count how many labelled contradicting quotes each method surfaced. Protocol and script: `submission/time-study/`. `[TODO: run it and paste the table from tools/time_study.py]`
 **Quality check:** the evaluation script scores how much labelled evidence the agent surfaces, so the time saved isn't bought with missed evidence. Over 3 runs on the synthetic sample (in-sample, see caveats in `eval/results/README.md`), the agent found **19–22 of 22** labelled evidence items, all of them in the right direction, including **9–11 of 11 contradicting** items. It invented **0** quotes.
+
+**Verifier stress test** (`eval/verifier_stress.py`, 375 quotes from real interview lines): 60/60 invented and 42/42 paraphrased quotes (written by the local model) rejected, plus all swapped-word and interviewer-line cases; exact spans and typo copies accepted, always showing the transcript's own text. It exposed one weakness, near-copies flipping a negation, which is now fixed (12/12 rejected).
 
 **Holdout check (data unseen by the agent's prompts):** 4 synthetic interviews written by our local gpt-oss-20b (`samples/holdout/`). In 3 uncached Gemini runs with unchanged prompts, the agent flagged **8 of 8** leading questions every time (rules alone: 6/8, 0 false alarms) and invented 0 quotes. **Long interviews** (`samples/long/`, 3 synthetic transcripts, 5,615 words): one uncached Gemini run took 34 s, 7 calls, 23.2k tokens, with 0 invented quotes and 0 errors. Evidence recall on the holdout is **not reported yet**: the model-made evidence labels were too noisy (two blind passes agreed on 7 items, Jaccard 0.16), so a human is labelling them. Details: `eval/results/README.md`.
 

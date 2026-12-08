@@ -26,6 +26,25 @@ def _strip_speaker(line: str) -> str:
     return re.sub(r"^\s*[^:]{1,40}:\s*", "", line)
 
 
+NEGATION_RE = re.compile(r"\b(?:not|no|never|nothing|nobody|none|neither|nor|without)\b|n't\b")
+
+
+def _negations(s: str) -> int:
+    """Parity of negations. A near-copy that flips one ("would" vs "wouldn't") means the opposite, so it isn't a match."""
+    return len(NEGATION_RE.findall(s)) % 2
+
+
+def _aligned(q: str, body: str) -> str:
+    """The part of `body` that the fuzzy match lined up with `q` (all of it when the quote is the longer one)."""
+    if len(q) > len(body):
+        return body
+    al = fuzz.partial_ratio_alignment(q, body)
+    # widen to whole words so a negation like "n't" at the edge is not cut off
+    start = body.rfind(" ", 0, al.dest_start) + 1
+    end = body.find(" ", al.dest_end)
+    return body[start: end if end != -1 else len(body)]
+
+
 def locate_quote(quote: str, lines: list[str]) -> Optional[tuple[int, int, str, str]]:
     """Find `quote` in `lines`.
 
@@ -54,7 +73,7 @@ def locate_quote(quote: str, lines: list[str]) -> Optional[tuple[int, int, str, 
         score = fuzz.partial_ratio(q, b) if len(q) <= len(b) else fuzz.ratio(q, b)
         if score > best[0]:
             best = (score, i)
-    if best[0] >= FUZZY_THRESHOLD and best[1] >= 0:
+    if best[0] >= FUZZY_THRESHOLD and best[1] >= 0 and _negations(q) == _negations(_aligned(q, bodies[best[1]])):
         i = best[1]
         return i + 1, i + 1, _strip_speaker(lines[i]).strip(), "fuzzy"
     return None

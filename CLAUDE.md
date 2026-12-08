@@ -235,4 +235,11 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
   - **Set D:** `samples/long_d/`, 3 long interviews (5,229 words) by gpt-oss-20b, written as plain text because JSON kept breaking. It pairs with Set C to counterbalance long transcripts in the time study. The Set C/D READMEs no longer claim model labels.
   - YouTube description updated (Claude Code credit, demo link); GitHub social preview uploaded and verified byte-identical.
   - The time-study README has an example row; `results.csv` stays header-only until real testers fill it.
+- **2026-12-08: final judge run and verifier stress test**
+  - judge-simulator scored **7.5/10** as-is, about 8.2 with the time study and human holdout labels.
+  - Fixed stale numbers: 36 tests, 16 eval runs incl. Groq, TODO wording matches the protocol, no unmeasured "hours" claim.
+  - `eval/verifier_stress.py` (375 quotes from real lines; paraphrases and inventions by gpt-oss-20b): 60/60 invented and 42/42 paraphrased quotes rejected; exact and typo copies accepted; 0 accepted quotes show non-transcript text.
+  - It found that near-copies flipping a negation passed the fuzzy match (12/12). `verify.py` now checks negation parity on the aligned span (12/12 rejected), with a regression test.
+  - Gemini regression run after the fix: 22/22, 11/11, 0 discarded.
+  - The reading-load proxy was skipped on purpose (it could read as a time claim).
 
