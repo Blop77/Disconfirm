@@ -249,5 +249,5 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
 - **2026-12-09: time saving reported as "not measured"** (the user's decision)
   - The PENDING and TODO lines were replaced in devpost.md, SUBMISSION.md and the site caveat. There is no time-saving claim, and the protocol is described as designed, not run.
   - Site: 0 overlaps and 0 overflow at 5 widths. The local model found no remaining implied claim.
-  - The submitted Devpost story is updated.
+  - **The Devpost story is NOT updated yet** (Chrome disconnected): paste `submission/devpost.md` from commit f05e30b into the submitted entry and save.
 
