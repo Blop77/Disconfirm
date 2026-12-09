@@ -242,4 +242,8 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
   - It found that near-copies flipping a negation passed the fuzzy match (12/12). `verify.py` now checks negation parity on the aligned span (12/12 rejected), with a regression test.
   - Gemini regression run after the fix: 22/22, 11/11, 0 discarded.
   - The reading-load proxy was skipped on purpose (it could read as a time claim).
+- **2026-12-09: SUBMITTED on Devpost** (by Ishaan). Status "SUBMITTED, 5/5 steps", and the edit page still opens.
+  - The story still contains the Time-Saved **PENDING** line ("will be added before the deadline").
+  - Before the deadline (Thu 2026-12-18 17:00 Paris): run the human holdout labels and the time study, then update the story. If the study doesn't happen, replace PENDING with an honest "not measured" statement.
+  - Re-check provider limits on the final day.
 
