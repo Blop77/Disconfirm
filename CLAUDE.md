@@ -53,7 +53,7 @@ Read this first. It tells you what has been built, what is still open, the decis
 **Measured (Ollama `llama3.1:8b`, local, 3 uncached runs, 2026-12-06):** evidence 16–18/22, contradicting 6–8/11, leading 5/5 (13–14 flags), 0 invented quotes, 8 calls, 13.8k–15.7k tokens, 257–313 s on an M5 Pro. Works offline, but weaker on contradicting evidence.
 
 **Not done yet (priority order)**
-1. **Timed manual baseline** for the Time-Saved Report (25% of the score). At least 3 people, ideally outside the core team, time a manual synthesis against using Disconfirm. Needs humans.
+1. **Timed manual baseline**: decided on 2026-12-09 to report it as **not measured** (no study with real people). The protocol stays in `submission/time-study/`. If people do run it before the deadline, replace "not measured" everywhere with the real table.
 2. **Holdout set**: 3–4 interviews written and labelled by a teammate who hasn't seen the prompts. Report the results separately from the in-sample numbers.
 3. Groq evaluated on 2026-12-08 (see the log); Ollama too. Results are in `eval/results/README.md`.
 4. **Free hosted demo for judges.** Only the landing page is hosted, not the Streamlit app. Options: a Hugging Face Space or Streamlit Community Cloud with a pre-warmed sample cache, labelled "replayed run". Uploads are already kept off the disk cache.
@@ -246,4 +246,8 @@ Previous runs: judge-simulator (2026-12-01) scored about 6.1/10, with a plausibl
   - The story still contains the Time-Saved **PENDING** line ("will be added before the deadline").
   - Before the deadline (Thu 2026-12-18 17:00 Paris): run the human holdout labels and the time study, then update the story. If the study doesn't happen, replace PENDING with an honest "not measured" statement.
   - Re-check provider limits on the final day.
+- **2026-12-09: time saving reported as "not measured"** (the user's decision)
+  - The PENDING and TODO lines were replaced in devpost.md, SUBMISSION.md and the site caveat. There is no time-saving claim, and the protocol is described as designed, not run.
+  - Site: 0 overlaps and 0 overflow at 5 widths. The local model found no remaining implied claim.
+  - The submitted Devpost story is updated.
 

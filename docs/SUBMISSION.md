@@ -4,7 +4,7 @@
 
 **Free test path for judges:** https://blop77.github.io/Disconfirm/demo/ (no install, no key: replays a real Gemini free-tier run recorded 2026-12-08). Live: run locally with a free key or Ollama (README).
 
-> Items marked `[TODO]` must be filled with **real, measured** values before submitting. Do not estimate them from this file.
+> Nothing in this document is estimated. Anything we did not measure says **not measured**.
 
 ## AI Disclosure Statement
 
@@ -44,10 +44,10 @@ Groq retired our first Groq model, `llama-3.3-70b-versatile`, on 2026-08-16 (Gro
 | | Before (manual) | After (Disconfirm) |
 |---|---|---|
 | What the founder does | Re-read every transcript, highlight quotes, sort them under each hypothesis, decide | Approve hypotheses, review the proposed evidence, override mistakes, decide |
-| Measured time | `[TODO: from the counterbalanced study below: median minutes per interview, by hand]` | Agent time **38–57 s** (measured: Gemini free tier, 3 uncached runs) + founder review time: included in the study's minutes per interview with Disconfirm `[TODO]` |
-| Time saved | `[TODO: median saving per interview from tools/time_study.py]` | |
+| Measured time | **Not measured** (no timed study with real people was run) | Agent time **38–57 s** (measured: Gemini free tier, 3 uncached runs) + founder review time: **not measured** |
+| Time saved | **Not measured.** We make no time-saving claim. | |
 
-**Method (counterbalanced):** at least 3 people. Each does one interview set by hand and the other set with Disconfirm (Set A = 5 sample interviews, Set B = 4 holdout interviews), with the order alternated, so nobody uses the tool on interviews they've already read. We compare minutes per interview and count how many labelled contradicting quotes each method surfaced. Protocol and script: `submission/time-study/`. `[TODO: run it and paste the table from tools/time_study.py]`
+**Method, designed but not run:** at least 3 people. Each does one interview set by hand and the other set with Disconfirm (Set A = 5 sample interviews, Set B = 4 holdout interviews), with the order alternated, so nobody uses the tool on interviews they've already read. We compare minutes per interview and count how many labelled contradicting quotes each method surfaced. Protocol and script: `submission/time-study/` (it also covers the long Sets C and D). It was not run before the deadline, so there are no results.
 **Quality check:** the evaluation script scores how much labelled evidence the agent surfaces, so the time saved isn't bought with missed evidence. Over 3 runs on the synthetic sample (in-sample, see caveats in `eval/results/README.md`), the agent found **19–22 of 22** labelled evidence items, all of them in the right direction, including **9–11 of 11 contradicting** items. It invented **0** quotes.
 
 **Verifier stress test** (`eval/verifier_stress.py`, 375 quotes from real interview lines): 60/60 invented and 42/42 paraphrased quotes (written by the local model) rejected, plus all swapped-word and interviewer-line cases; exact spans and typo copies accepted, always showing the transcript's own text. It exposed one weakness, near-copies flipping a negation, which is now fixed (12/12 rejected).

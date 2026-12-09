@@ -89,9 +89,9 @@ No paid credits or plans at runtime. Quote verification and question detection a
 - **Before:** re-read every transcript, highlight, sort quotes under each hypothesis, decide.
 - **After:** approve hypotheses, review proposed evidence, override mistakes, decide.
 
-**Method (counterbalanced):** at least 3 people. Each does one interview set by hand and the *other* set with Disconfirm (Set A = 5 sample interviews, Set B = the 4 holdout interviews), with the order alternated, so nobody uses the tool on interviews they've already read. We time both, compare minutes per interview, and also count how many labelled contradicting quotes each method surfaced, so speed can't hide missed evidence. We report every person. Protocol and script: `submission/time-study/`.
+**Measured time saving: not measured.** We did not run a timed study with real people before the deadline, so we make **no time-saving claim**. We won't estimate one either: an unmeasured number would undercut everything else on this page.
 
-**Measured time saving: [PENDING — timed baseline with ≥3 people in progress; will be added before the deadline]**
+**How we would measure it (designed, not run):** a counterbalanced protocol in `submission/time-study/`. Each of at least 3 people does one interview set by hand and another with Disconfirm, in alternating order, so nobody uses the tool on interviews they've already read. It compares minutes per interview and how many labelled contradicting quotes each method surfaced, so speed can't hide missed evidence. Long-transcript sets (C and D, about 5,000+ words each) are included, and `tools/time_study.py` turns the results into a table.
 
 **Agent time only (not a saving):** 38–57 s of analysis on the Gemini free tier, 3 uncached runs (the replay demo's run took 98 s because the free tier was busy and the client retried 8 times). Founder review time is extra.
 
@@ -128,7 +128,7 @@ No paid credits or plans at runtime. Quote verification and question detection a
 
 ## What's next
 
-1. The timed baseline (≥3 people).
+1. Run the timed study with real founders (protocol ready, ≥3 people).
 2. Human evidence labels for the holdout, then report evidence recall on unseen data.
 3. Tune the prompts for Groq's gpt-oss-120b on the holdout set (it finds less contradicting evidence than Gemini).
 4. A live hosted version on a Groq key (the replay demo is already live).
